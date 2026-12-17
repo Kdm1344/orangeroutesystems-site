@@ -153,6 +153,7 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <main>
 
 <section id="v-hub" class="hub">
+<article class="box" id="digestBox" style="grid-column:1/-1"><h2>Today's check-in</h2><p class="note" id="digestWhen">Loading…</p><div id="digest"></div></article>
 <article class="biz">
 <p><span class="pill on">Running</span></p>
 <h2>Back Office Trades</h2>
@@ -925,6 +926,15 @@ let SNAP=null; // loaded after sign-in from the owner-only metrics row "hub-snap
 function snapAt(){if(!SNAP)return"";const d=new Date(SNAP.asOf);return d.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
 function wfRow(w){return `<li><span class="pill ${w.on?"on":"off"}">${w.on?"On":"Off"}</span> <b>${esc(w.name)}</b>${w.when?` · ${esc(w.when)}`:""}<br><small class="note">${esc(w.does||"")}${w.last?` Last ran ${esc(w.last)}.`:""}</small></li>`}
 function wfList(ws){return `<ul class="hist">${ws.map(wfRow).join("")}</ul>`}
+let DIGEST=null; // owner-only metrics row "daily-digest", written each morning by the n8n daily check-in
+function renderDigest(){
+ if(!$("digest"))return;const d=DIGEST;
+ if(!d){$("digestWhen").textContent="No check-in yet. It runs each morning at 5:30 once it's switched on.";$("digest").innerHTML="";return}
+ const at=d.generatedAt?new Date(d.generatedAt):null,c=d.counts||{};
+ $("digestWhen").textContent=d.status==="waiting"?(d.note||"Waiting for the first check-in."):`Checked ${at?at.toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"}):""}: ${c.total||0} emails in the last day, ${c.shown||0} worth a look`+(c.hiddenSecurity?`, ${c.hiddenSecurity} sign-in or security emails left out`:"")+".";
+ const it=Array.isArray(d.items)?d.items:[];
+ $("digest").innerHTML=it.length?it.map(x=>`<div class="act" style="cursor:default"><span class="k ${x.level==="high"?"late":""}">${esc(x.category)}</span><span><b>${esc(x.subject||"(no subject)")}</b><small>${esc(x.from)}${x.mailbox?" · to "+esc(x.mailbox):""}${x.when?" · "+esc(x.when):""}</small><br><small>${esc(x.gist)}</small><br><small><b style="display:inline">Next:</b> ${esc(x.next)}</small></span></div>`).join(""):(d.status==="waiting"?"":'<div class="msg">Nothing in your mail needs you today.</div>');
+}
 function renderSnap(){if(!SNAP)return;
  const all=SNAP.workflows.flatMap(g=>g.items),on=all.filter(w=>w.on).length;
  $("wfOn").textContent=on;$("wfAll").textContent=all.reduce((n,w)=>n+(w.count||1),0);
@@ -1024,7 +1034,7 @@ claude.use("db").then(d=>{
  db.collection("leads").onSnapshot(s=>{clearTimeout(timer);leads=s.docs.map(x=>({id:x.id,...x.data()}));loaded.leads=true;if(!curLead){const f=filtered();curLead=f[0]?f[0].id:null}render()},()=>{clearTimeout(timer);$("list").innerHTML='<div class="msg">Couldn\'t load leads. Try reloading.</div>'});
  sub("touches",r=>{touches=r});
  sub("clients",r=>{clients={};r.forEach(c=>{clients[c.id]=c})});
- sub("metrics",r=>{const s=r.find(x=>x.id==="hub-snapshot");if(s){SNAP=s;renderSnap()}metrics=r.filter(x=>x.id!=="hub-snapshot")});
+ sub("metrics",r=>{const s=r.find(x=>x.id==="hub-snapshot");if(s){SNAP=s;renderSnap()}DIGEST=r.find(x=>x.id==="daily-digest")||null;renderDigest();metrics=r.filter(x=>x.id!=="hub-snapshot"&&x.id!=="daily-digest")});
  sub("invoices",r=>{invoices=r});
  sub("expenses",r=>{expenses=r});
 });
