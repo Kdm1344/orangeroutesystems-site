@@ -119,6 +119,46 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 @media(max-width:900px){.grid2,.desk,.cols{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){form.f,form.f.three,.meta{grid-template-columns:minmax(0,1fr)}.bars .r{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.5em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.row{transition:border-color .15s}}
+/* ---------- redesign: picture cards, pages and details ---------- */
+header{background-color:var(--or);background-size:cover;background-position:center;transition:background-image .2s}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);align-items:center;max-width:none;padding-inline:max(16px,calc((100% - 1240px)/2 + 16px))}
+nav .homeb{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+nav .crumb{font-weight:700;padding:0 6px 0 4px;color:var(--orink)}
+nav .grp{display:flex;gap:6px;overflow-x:auto;max-width:100%}
+nav .grp button{flex:none}
+.sec{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:8px 0 12px}
+.sec h2{font-size:26px}.sec .note{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:30px}
+.tile{display:grid;gap:2px;text-align:start;border:1px solid var(--line);border-inline-start:6px solid var(--or);border-radius:12px;background:var(--card);color:var(--ink);padding:12px 14px;font:inherit;cursor:pointer}
+.tile b{font:800 32px/1.05 Archivo,sans-serif;font-stretch:112%}
+.tile span{font-weight:600}.tile small{color:var(--mute);font-size:13px}
+.tile.hot{border-inline-start-color:var(--bad)}.tile.hot b{color:var(--bad)}
+.tile.zero{border-inline-start-color:var(--line)}.tile.zero b{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-bottom:32px}
+.pcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.pimg{position:relative;aspect-ratio:16/9;background:var(--card);cursor:pointer;overflow:hidden}
+.pimg img{display:block;width:100%;height:100%;object-fit:cover}
+.pimg .pill{position:absolute;top:10px;inset-inline-start:10px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pcard.add .pimg{cursor:default}
+.pbody{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
+.pbody h3{margin:0;font-size:22px}
+.sum{margin:0 0 6px}
+.pbody .sum{color:var(--mute);font-size:15px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mini div{border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.mini b{display:block;font:800 21px/1.1 Archivo,sans-serif;overflow-wrap:anywhere}
+.mini span{font-size:12px;color:var(--mute)}
+.go{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.more{margin-top:12px}
+.det{margin-top:4px}
+#dlg{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 40px);border:1px solid var(--line);border-radius:16px;padding:0;background:var(--bg);color:var(--ink)}
+#dlg::backdrop{background:rgba(0,0,0,.55)}
+#dlg .dimg{height:150px;background:var(--card) center/cover}
+#dlg .dbody{padding:18px 20px 20px}
+#dlg h2{font-size:28px;margin-bottom:8px}
+#dlg h4{font:700 15px/1.3 Inter,sans-serif;margin:16px 0 4px}
+#dlg .go{position:sticky;bottom:0;background:var(--bg);padding:12px 0 0;margin-top:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.tile b{font-size:26px}#dlg .dimg{height:110px}.sec h2{font-size:22px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -135,110 +175,164 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <div><b id="fNet">–</b><span>net this month</span></div>
 </div>
 </div></header>
-<nav aria-label="Views">
-<button data-v="hub" aria-pressed="true">All businesses</button>
-<span class="sep">Back Office Trades</span>
+<nav aria-label="Views" id="topnav">
+<button data-v="hub" aria-pressed="true" class="homeb"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg> Home</button>
+<span id="crumb" class="crumb"></span>
+<span class="grp" data-g="bot" hidden>
 <button data-v="today" aria-pressed="false">Today</button>
 <button data-v="leads" aria-pressed="false">Leads</button>
 <button data-v="clients" aria-pressed="false">Clients</button>
 <button data-v="money" aria-pressed="false">Money</button>
 <button data-v="bot" aria-pressed="false">Pricing</button>
-<span class="sep">Orange Key Homes</span>
-<button data-v="okh" aria-pressed="false">Deals</button>
-<span class="sep">Kody in Kontrol</span>
+</span>
+<span class="grp" data-g="kik" hidden>
 <button data-v="kik" aria-pressed="false">Brand</button>
 <button data-v="pitch" aria-pressed="false">Pitches</button>
-<span class="sep">Systems</span>
+</span>
+<span class="grp" data-g="sys" hidden>
 <button data-v="wf" aria-pressed="false">Workflows</button>
+<button data-v="rdf" aria-pressed="false">Deal finder</button>
+<button data-v="mentor" aria-pressed="false">Mentor outreach</button>
 <button data-v="roadmap" aria-pressed="false">Roadmap</button>
+</span>
 </nav>
 <main>
 
-<section id="v-hub" class="hub">
-<article class="box" id="digestBox" style="grid-column:1/-1"><h2>Today's check-in</h2><p class="note" id="digestWhen">Loading…</p><div id="digest"></div></article>
-<article class="biz">
-<p><span class="pill on">Running</span></p>
-<h2>Back Office Trades</h2>
-<p>The back office for trade shops, run by Orange Route Systems LLC. Leads, client setup, invoices, receipts and results. Packages: Starter $300, Growth $1,200 and Full Service $3,000 a month.</p>
-<div class="mini">
-<div><b id="hOpen">–</b><span>open leads</span></div>
-<div><b id="hCli">–</b><span>clients</span></div>
-<div><b id="hMrr">–</b><span>signed per month</span></div>
-<div><b id="hNet">–</b><span>net this month</span></div>
+<section id="v-hub" class="home">
+<div class="sec"><h2>Needs you first</h2><p class="note">What's waiting on you right now. Tap one to go straight to it.</p></div>
+<div class="tiles" id="needTiles"><div class="msg">Loading…</div></div>
+
+<div class="sec"><h2>Your businesses</h2></div>
+<div class="cards">
+<article class="pcard" data-card="bot">
+<div class="pimg"><img src="img/bot.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span class="pill on">Running</span></div>
+<div class="pbody"><h3>Back Office Trades</h3>
+<p class="sum">The back office for trade shops: leads, client setup, invoices and results.</p>
+<div class="mini"><div><b id="hOpen">–</b><span>open leads</span></div><div><b id="hCli">–</b><span>clients</span></div><div><b id="hMrr">–</b><span>signed per month</span></div><div><b id="hNet">–</b><span>net this month</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="today">Open</button><button class="btn q" type="button" data-det="bot">Details</button></div></div>
+</article>
+<article class="pcard" data-card="trading">
+<div class="pimg"><img src="img/trading.svg" alt="" loading="lazy"><span class="pill off">Getting ready</span></div>
+<div class="pbody"><h3>Orange Route Trading</h3>
+<p class="sum">Your KODYINKONTROL car care store: products, suppliers, orders and the launch checklist.</p>
+<div class="go"><a class="btn" href="/trading/">Open</a><button class="btn q" type="button" data-det="trading">Details</button></div></div>
+</article>
+<article class="pcard" data-card="okh">
+<div class="pimg"><img src="img/okh.svg" alt="" loading="lazy"><span class="pill off">Built, switched off</span></div>
+<div class="pbody"><h3>Orange Key Homes</h3>
+<p class="sum">Section 8 and BRRRR rentals, with a go or no-go check on each house.</p>
+<div class="mini"><div><b id="okhOn">–</b><span>workflows on</span></div><div><b id="okhDeals">0</b><span>deals checked</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="okh">Open</button><button class="btn q" type="button" data-det="okh">Details</button></div></div>
+</article>
+<article class="pcard" data-card="kik">
+<div class="pimg"><img src="img/kik.jpg" alt="" loading="lazy" style="object-position:50% 55%"><span class="pill on">Posting</span></div>
+<div class="pbody"><h3>Kody in Kontrol</h3>
+<p class="sum">Your brand on Instagram, TikTok and YouTube, with reels reposting on their own.</p>
+<div class="mini"><div><b id="kikIg">–</b><span>Instagram followers</span></div><div><b id="kikQ">–</b><span>posts lined up</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="kik">Open</button><button class="btn q" type="button" data-det="kik">Details</button></div></div>
+</article>
 </div>
-<p class="note">Lead finders in n8n: the contractor gap finder (weekdays 6:15 AM) and the daily lead finder (weekdays 5:30 AM) are both on. The gap finder sends its new leads to this page after each run. The daily lead finder's leads still stay in n8n.</p>
-<div class="go"><button class="btn" type="button" data-to="today">Open Back Office Trades</button><button class="btn q" type="button" data-to="leads">Leads</button><button class="btn q" type="button" data-to="clients">Clients</button><button class="btn q" type="button" data-to="money">Money</button><button class="btn q" type="button" data-to="bot">Pricing and client log</button></div>
+
+<div class="sec"><h2>Daily work</h2></div>
+<div class="cards">
+<article class="pcard" data-card="mail">
+<div class="pimg"><img src="img/mail.svg" alt="" loading="lazy"><span class="pill on">5:30 AM</span></div>
+<div class="pbody"><h3>Mail check-in</h3>
+<p class="sum" id="mailSum">Your inboxes, read each morning, with only what's worth a look.</p>
+<div class="mini"><div><b id="mShown">–</b><span>worth a look</span></div><div><b id="mTotal">–</b><span>emails checked</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="mail">Open</button><button class="btn q" type="button" data-det="mail">Details</button></div></div>
 </article>
-<article class="biz">
-<p><span class="pill on">Running</span></p>
-<h2>Rental deal finder</h2>
-<p>Looks for rental houses to buy and emails you a daily report.</p>
-<ul>
-<li><b>Search:</b> daily at 4:00 AM.</li>
-<li><b>Report email:</b> daily at 4:45 AM.</li>
-<li><b>A good deal:</b> at least $500 a month cash flow, 12% cash on cash, and a DSCR of 1.25 when financed.</li>
-<li><b>Limit:</b> 45 RentCast lookups a month.</li>
-</ul>
-<p class="note">Error alerts aren't switched on yet. It never contacts sellers or agents. Its finds are kept on your older database account, so Orange Key Homes can't read them yet.</p>
+<article class="pcard" data-card="leads">
+<div class="pimg"><img src="img/leads.svg" alt="" loading="lazy"></div>
+<div class="pbody"><h3>Leads</h3>
+<p class="sum">Trade shops to call, with follow-up dates, call notes and quotes.</p>
+<div class="mini"><div><b id="dLOpen">–</b><span>open</span></div><div><b id="dLDue">–</b><span>follow-ups due</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="leads">Open</button><button class="btn q" type="button" data-det="leads">Details</button></div></div>
 </article>
-<article class="biz">
-<p><span class="pill off">Off</span></p>
-<h2>Mentor outreach</h2>
-<p>Finds business owners to connect with and drafts an intro for you to approve.</p>
-<ul>
-<li><b>Finding:</b> weekdays at 7 AM once switched on.</li>
-<li><b>Drafting:</b> weekdays at 8 AM, saved as drafts for you to read.</li>
-<li><b>Sending:</b> stays off until you say yes. Then at most 10 a day.</li>
-<li><b>Still needed:</b> your own words for the pitch to trade businesses.</li>
-</ul>
-<p class="note">All six steps are switched off today. Names and contact details stay in n8n and never show here.</p>
+<article class="pcard" data-card="clients">
+<div class="pimg"><img src="img/clients.svg" alt="" loading="lazy"></div>
+<div class="pbody"><h3>Clients</h3>
+<p class="sum">Signed shops, with setup and finish checklists and monthly results.</p>
+<div class="mini"><div><b id="dCAll">–</b><span>clients</span></div><div><b id="dCSet">–</b><span>still in setup</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="clients">Open</button><button class="btn q" type="button" data-det="clients">Details</button></div></div>
 </article>
-<article class="biz">
-<p><span class="pill off">Built, switched off</span></p>
-<h2>Orange Key Homes</h2>
-<p>Section 8 and BRRRR rentals. The property check works out rent, rehab, cash needed up front, DSCR, cash flow and a go or no-go for each house.</p>
-<div class="mini">
-<div><b id="okhOn">–</b><span>workflows on</span></div>
-<div><b id="okhDeals">0</b><span>deals checked</span></div>
+<article class="pcard" data-card="money">
+<div class="pimg"><img src="img/money.svg" alt="" loading="lazy"></div>
+<div class="pbody"><h3>Money</h3>
+<p class="sum">Invoices, receipts and your monthly books, with CSV export.</p>
+<div class="mini"><div><b id="dMUn">–</b><span>waiting to be paid</span></div><div><b id="dMNet">–</b><span>net this month</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="money">Open</button><button class="btn q" type="button" data-det="money">Details</button></div></div>
+</article>
+<article class="pcard" data-card="pricing">
+<div class="pimg"><img src="img/pricing.svg" alt="" loading="lazy"></div>
+<div class="pbody"><h3>Pricing and client log</h3>
+<p class="sum">What each package earns, and each client's real setup numbers.</p>
+<div class="go"><button class="btn" type="button" data-to="bot">Open</button><button class="btn q" type="button" data-det="pricing">Details</button></div></div>
+</article>
+<article class="pcard" data-card="pitch">
+<div class="pimg"><img src="img/pitches.svg" alt="" loading="lazy"></div>
+<div class="pbody"><h3>Pitches</h3>
+<p class="sum">Sponsor and affiliate pitches for Kody in Kontrol. You send them yourself.</p>
+<div class="mini"><div><b id="dPOpen">–</b><span>still open</span></div><div><b id="dPNext">–</b><span>next deadline</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="pitch">Open</button><button class="btn q" type="button" data-det="pitch">Details</button></div></div>
+</article>
 </div>
-<p class="note">The weekly screener, the intake form and the property check are built in n8n and switched off. The deal analyzer and the plan are on your Claude pages.</p>
-<div class="go"><button class="btn" type="button" data-to="okh">Open Orange Key Homes</button></div>
+
+<div class="sec"><h2>Running in the background</h2></div>
+<div class="cards">
+<article class="pcard" data-card="wf">
+<div class="pimg"><img src="img/workflows.svg" alt="" loading="lazy"></div>
+<div class="pbody"><h3>Workflows</h3>
+<p class="sum">Every n8n workflow across your businesses, on and off.</p>
+<div class="mini"><div><b id="wfOn">–</b><span>switched on</span></div><div><b id="wfAll">–</b><span>in total</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="wf">Open</button><button class="btn q" type="button" data-det="wf">Details</button></div></div>
 </article>
-<article class="biz">
-<p><span class="pill on">Posting</span></p>
-<h2>Kody in Kontrol</h2>
-<p>Your brand across Instagram, TikTok and YouTube. Reels repost to TikTok and YouTube Shorts through Metricool.</p>
-<div class="mini">
-<div><b id="kikIg">–</b><span>Instagram followers</span></div>
-<div><b id="kikQ">–</b><span>posts lined up</span></div>
+<article class="pcard" data-card="rdf">
+<div class="pimg"><img src="img/rdf.svg" alt="" loading="lazy"><span class="pill on">Running</span></div>
+<div class="pbody"><h3>Rental deal finder</h3>
+<p class="sum">Looks for rental houses to buy and emails you a report at 4:45 AM.</p>
+<div class="go"><button class="btn" type="button" data-to="rdf">Open</button><button class="btn q" type="button" data-det="rdf">Details</button></div></div>
+</article>
+<article class="pcard" data-card="mentor">
+<div class="pimg"><img src="img/mentor.svg" alt="" loading="lazy"><span class="pill off">Off</span></div>
+<div class="pbody"><h3>Mentor outreach</h3>
+<p class="sum">Finds owners to connect with and drafts intros for you to approve.</p>
+<div class="go"><button class="btn" type="button" data-to="mentor">Open</button><button class="btn q" type="button" data-det="mentor">Details</button></div></div>
+</article>
+<article class="pcard" data-card="roadmap">
+<div class="pimg"><img src="img/roadmap.svg" alt="" loading="lazy"></div>
+<div class="pbody"><h3>Roadmap</h3>
+<p class="sum">What the hub does today and what gets built next.</p>
+<div class="go"><button class="btn" type="button" data-to="roadmap">Open</button><button class="btn q" type="button" data-det="roadmap">Details</button></div></div>
+</article>
+<article class="pcard add">
+<div class="pimg"><img src="img/add.svg" alt="" loading="lazy"></div>
+<div class="pbody"><h3>Add a business</h3>
+<p class="sum">Room for the next one. Tell Claude what it is, and it gets its own card and page here.</p></div>
+</article>
 </div>
-<p class="note" id="kikNext"></p>
-<p class="note" id="kikPitch"></p>
-<div class="go"><button class="btn" type="button" data-to="kik">Open Kody in Kontrol</button><button class="btn q" type="button" data-to="pitch">Pitches</button></div>
-</article>
-<article class="biz">
-<p><span class="pill on">Running</span></p>
-<h2>Workflows</h2>
-<p>Every n8n workflow across your businesses, with what's on, what's off and when each one last ran.</p>
-<div class="mini">
-<div><b id="wfOn">–</b><span>switched on</span></div>
-<div><b id="wfAll">–</b><span>in total</span></div>
-</div>
-<p class="note" id="wfErr"></p>
-<div class="go"><button class="btn" type="button" data-to="wf">Open workflows</button></div>
-</article>
-<article class="biz">
-<p><span class="pill off">Getting ready</span></p>
-<h2>Orange Route Trading</h2>
-<p>Your KODYINKONTROL car care store: products and margins, supplier quotes, orders, wholesale, expenses, content ideas and the launch checklist. Uses the same sign-in as this page.</p>
-<p class="note">The store opens after the business bank account, the first samples and the Shopify account. The product trend finder is built in n8n and switched off.</p>
-<div class="go"><a class="btn" href="/trading/">Open Orange Route Trading</a></div>
-</article>
-<article class="biz add">
-<h2>Add a business</h2>
-<p>Room for the next one. Tell Claude what it is, and it gets its own card here.</p>
-</article>
-<p class="note" style="grid-column:1/-1" id="snapNote"></p>
+<p class="note" id="snapNote"></p>
+<p class="note" id="wfErr" hidden></p><p class="note" id="kikNext" hidden></p><p class="note" id="kikPitch" hidden></p>
+</section>
+
+<section id="v-mail" hidden>
+<div class="box"><h2>Today's check-in</h2><p class="note" id="digestWhen">Loading…</p><div id="digest"></div></div>
+<div class="box"><h2>How it works</h2><p class="sum">Runs at 5:30 AM and picks out the mail worth a look.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden>
+<ul><li>Reads the last day of mail in your connected inboxes every morning at 5:30 AM.</li><li>Shows only what's worth a look, sorted by how much it matters, with a suggested next step for each.</li><li>Sign-in codes and security emails are left out on purpose and only counted.</li><li>It never replies or sends anything for you.</li></ul></div></div>
+</section>
+
+<section id="v-rdf" hidden>
+<div class="box"><h2>At a glance</h2><p>Searches for rental houses to buy every day at 4:00 AM and emails you a report at 4:45 AM. It never contacts sellers or agents.</p>
+<div class="meta"><div><i>Search</i>Daily at 4:00 AM</div><div><i>Report email</i>Daily at 4:45 AM</div><div><i>A good deal</i>$500+ a month cash flow, 12% cash on cash, DSCR 1.25 financed</div><div><i>Limit</i>45 RentCast lookups a month</div></div></div>
+<div class="box"><h2>Workflows</h2><p class="sum" id="rdfWfSum">Loading…</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="rdfWf"></div></div></div>
+<div class="box"><h2>Loose ends</h2><p class="sum">2 things to fix before it's fully hands-off.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><ul><li>Error alerts aren't switched on yet.</li><li>Its finds are kept on your older database account, so Orange Key Homes can't read them yet.</li></ul></div></div>
+</section>
+
+<section id="v-mentor" hidden>
+<div class="box"><h2>At a glance</h2><p>Finds business owners to connect with and drafts an intro for you to approve. All of it is switched off today.</p>
+<div class="meta"><div><i>Finding</i>Weekdays at 7 AM once switched on</div><div><i>Drafting</i>Weekdays at 8 AM, saved as drafts for you</div><div><i>Sending</i>Off until you say yes, then at most 10 a day</div><div><i>Sends from</i>Your Orange Route Systems email</div></div></div>
+<div class="box"><h2>Workflows</h2><p class="sum" id="mentorWfSum">Loading…</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="mentorWf"></div></div></div>
+<div class="box"><h2>Still needed from you</h2><p class="sum">Your own words for the pitch to trade businesses.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>The intro drafts need your pitch in your own words before anything can go out. Names and contact details stay in n8n and never show on this page.</p></div></div>
 </section>
 
 <section id="v-today" class="grid2" hidden>
@@ -278,8 +372,12 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 </div>
 
 <div id="m-inv">
+<div class="box"><h2>Invoices</h2><div id="invList"></div></div>
 <div class="box">
 <h2>New invoice</h2>
+<p class="sum">Record an invoice. Nothing is emailed.</p>
+<button class="btn s det" type="button" aria-expanded="false">New invoice</button>
+<div class="more" hidden>
 <form class="f three" id="invF">
 <label>Client<select id="iCli"></select></label>
 <label>Bill to (if not a client yet)<input id="iTo" autocomplete="off"></label>
@@ -292,12 +390,15 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 </form>
 <p class="note">Saving here records the invoice. Nothing is emailed. Use Copy to paste it into an email or your invoicing app.</p>
 </div>
-<div class="box"><h2>Invoices</h2><div id="invList"></div></div>
+</div>
 </div>
 
 <div id="m-exp" hidden>
 <div class="box">
 <h2>Add a receipt or expense</h2>
+<p class="sum">Snap a receipt or type an expense.</p>
+<button class="btn s det" type="button" aria-expanded="false">Add a receipt</button>
+<div class="more" hidden>
 <form class="f three" id="expF">
 <label>Date<input id="eDate" type="date" required></label>
 <label>Paid to<input id="eVen" required autocomplete="off" placeholder="Store or company"></label>
@@ -309,6 +410,7 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <label class="full" id="eFileL">Receipt photo or PDF (optional)<input id="eFile" type="file" accept="image/*,application/pdf"></label>
 <div class="full"><button class="btn" type="submit">Save</button> <span class="note" id="eMsg" role="status"></span></div>
 </form>
+</div>
 </div>
 <div class="box"><h2>Receipts and expenses</h2><div id="expList"></div></div>
 </div>
@@ -331,31 +433,37 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <div>
 <div class="box">
 <h2>In this version</h2>
-<ul>
+<p class="sum">Leads, client setup, client results, invoices, receipts and books all work today.</p>
+<button class="btn q s det" type="button" aria-expanded="false">Details</button>
+<div class="more" hidden><ul>
 <li><b>Lead pipeline:</b> stages from New to Under contract, follow-up dates, call and email log, quotes.</li>
 <li><b>Client onboarding:</b> a 12-step setup checklist and an 8-step completion checklist for every signed client.</li>
 <li><b>Client results:</b> monthly leads, calls, jobs and reviews, compared with where they started.</li>
 <li><b>Invoices:</b> numbered, with due dates, sent and paid status and overdue flags.</li>
 <li><b>Receipts:</b> expenses by category with a photo or PDF of the receipt.</li>
 <li><b>Books:</b> money in, money out and net by month, with CSV export for your accountant.</li>
-</ul>
+</ul></div>
 </div>
 <div class="box">
 <h2>Next, in order</h2>
-<ol class="road">
+<p class="sum">Up next: lead finders feeding this page, then payment reminders with pay links.</p>
+<button class="btn q s det" type="button" aria-expanded="false">Details</button>
+<div class="more" hidden><ol class="road">
 <li><b>Lead finders feed this page.</b> Started: the gap finder's new leads land in Leads each weekday morning. The daily lead finder is next.</li>
 <li><b>Payment reminders and pay links.</b> Unpaid invoices get a polite reminder, with a card or bank link to pay.</li>
 <li><b>Missed-call text-back and call log.</b> Every missed call gets a text and shows up here. Needs a business phone line.</li>
 <li><b>Job calendar.</b> Jobs, estimates and site visits on one calendar, with online booking from the website.</li>
 <li><b>Estimate to job to invoice.</b> One record per job, with profit after materials and labor.</li>
 <li><b>Review requests.</b> A text after each finished job asking for a Google review, and a review count over time.</li>
-</ol>
+</ol></div>
 </div>
 </div>
 <div>
 <div class="box">
 <h2>Later</h2>
-<ol class="road" start="7">
+<p class="sum">Permits, license alerts, client logins, bank sync, crew hours and monthly client reports.</p>
+<button class="btn q s det" type="button" aria-expanded="false">Details</button>
+<div class="more" hidden><ol class="road" start="7">
 <li><b>Permits and inspections</b> tracked per job, with inspection dates on the calendar.</li>
 <li><b>License, insurance and certification expiry alerts</b> 60 and 30 days ahead.</li>
 <li><b>Client login on your own domain,</b> so each contractor sees only their own leads, calls, jobs and invoices.</li>
@@ -363,12 +471,16 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <li><b>Crew hours and job photos</b> from a phone on site.</li>
 <li><b>Service reminders</b> for generator maintenance and yearly checkups.</li>
 <li><b>Automatic monthly report</b> for each client from their numbers here.</li>
-</ol>
+</ol></div>
 </div>
 <div class="box">
 <h2>How the pieces connect</h2>
+<p class="sum">The gap finder feeds Leads. Only your email can sign in here.</p>
+<button class="btn q s det" type="button" aria-expanded="false">Details</button>
+<div class="more" hidden>
 <p><b>Lead finders.</b> The contractor gap finder sends its new leads here after each weekday run. The daily lead finder still saves to its own table in n8n and isn't joined up yet.</p>
-<p><b>Your own login.</b> This page now runs on its own database with an email and password sign-in that only your email can use. Client logins, where each contractor sees only their own data, come later.</p>
+<p><b>Your own login.</b> This page runs on its own database with an email and password sign-in that only your email can use. Client logins, where each contractor sees only their own data, come later.</p>
+</div>
 </div>
 </div>
 </div>
@@ -396,10 +508,10 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <div id="blList"></div></div></div>
 <div><div class="box"><h2>Real numbers against the estimates</h2><div id="blAvg"></div></div>
 <div class="box"><h2>Where the business stands</h2><div id="botSt"></div></div>
-<div class="box"><h2>What each package includes</h2><div id="botPk"></div><p class="note">The same packages as backofficetrades.com. Quotes you save on a lead use these.</p></div>
-<div class="box"><h2>Lead finders</h2><div id="botWf"></div></div></div>
+<div class="box"><h2>What each package includes</h2><p class="sum" id="botPkSum">The same packages as backofficetrades.com.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="botPk"></div><p class="note">The same packages as backofficetrades.com. Quotes you save on a lead use these.</p></div></div>
+<div class="box"><h2>Lead finders</h2><p class="sum" id="botWfSum">Loading…</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="botWf"></div></div></div></div>
 </div>
-<div class="box"><h2>The details behind the prices</h2><div id="botMore"></div></div>
+<div class="box"><h2>The details behind the prices</h2><p class="sum">How each price and cost was worked out.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="botMore"></div></div></div>
 </section>
 
 <section id="v-okh" hidden>
@@ -409,14 +521,14 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <li><a href="https://claude.ai/artifact/KmNudhGfb8nic2jqaMNTj1" target="_blank" rel="noopener">Deal analyzer</a>: run the numbers on one house.</li>
 <li><a href="https://claude.ai/artifact/7yvNA9nAGKtkYnbXpPpuVV" target="_blank" rel="noopener">Section 8 BRRRR plan</a>: how the business works, step by step.</li>
 </ul><p class="note">These open on claude.ai, signed in to your Claude account.</p></div></div>
-<div><div class="box"><h2>Workflows</h2><div id="okhWf"></div></div></div>
+<div><div class="box"><h2>Workflows</h2><p class="sum" id="okhWfSum">Loading…</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="okhWf"></div></div></div></div>
 </div>
 </section>
 
 <section id="v-kik" hidden>
 <div class="cols">
-<div><div class="box"><h2>Followers</h2><div id="kikStats"></div></div></div>
-<div><div class="box"><h2>Posting schedule</h2><div id="kikSched"></div></div></div>
+<div><div class="box"><h2>Followers</h2><p class="sum" id="kikStatsSum">Loading…</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="kikStats"></div></div></div></div>
+<div><div class="box"><h2>Posting schedule</h2><p class="sum" id="kikSchedSum">Loading…</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="kikSched"></div></div></div></div>
 </div>
 </section>
 
@@ -435,10 +547,11 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 </section>
 
 <section id="v-wf" hidden>
-<div class="box"><h2>Loose ends</h2><ul id="wfLoose"></ul></div>
+<div class="box"><h2>Loose ends</h2><p class="sum" id="wfLooseSum">Loading…</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><ul id="wfLoose"></ul></div></div>
 <div id="wfGroups"></div>
 </section>
 </main>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dimg"></div><div class="dbody"><h2 id="dlgT"></h2><div class="dtext"></div><div class="go"><span class="dopen"></span><button class="btn q" type="button" id="dlgX">Close</button></div></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>
@@ -683,6 +796,7 @@ function figs(){
  $("fNet").textContent=money(inFor(thisMonth)-outFor(thisMonth));
  $("hOpen").textContent=$("fOpen").textContent;$("hMrr").textContent=$("fMrr").textContent;$("hNet").textContent=$("fNet").textContent;
  $("hCli").textContent=loaded.leads?Object.keys(clients).length:"–";
+ renderHome();
 }
 
 /* ---------- today ---------- */
@@ -977,6 +1091,7 @@ function renderDigest(){
  const at=d.generatedAt?new Date(d.generatedAt):null,c=d.counts||{};
  $("digestWhen").textContent=d.status==="waiting"?"No check-in yet. The first one runs at 5:30 AM, and then every morning.":`Checked ${at?at.toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"}):""}: ${c.total||0} emails in the last day, ${c.shown||0} worth a look`+(c.hiddenSecurity?`, ${c.hiddenSecurity} sign-in or security emails left out`:"")+".";
  const it=Array.isArray(d.items)?d.items:[];
+ renderHome();
  $("digest").innerHTML=it.length?it.map(x=>`<div class="act" style="cursor:default"><span class="k ${x.level==="high"?"late":""}">${esc(x.category)}</span><span><b>${esc(x.subject||"(no subject)")}</b><small>${esc(x.from)}${x.mailbox?" · to "+esc(x.mailbox):""}${x.when?" · "+esc(x.when):""}</small><br><small>${esc(x.gist)}</small><br><small><b style="display:inline">Next:</b> ${esc(x.next)}</small></span></div>`).join(""):(d.status==="waiting"?"":'<div class="msg">Nothing in your mail needs you today.</div>');
 }
 function renderSnap(){if(!SNAP)return;
@@ -997,8 +1112,8 @@ function renderSnap(){if(!SNAP)return;
  const by={};up.forEach(p=>{const d=p.at.slice(0,10);(by[d]=by[d]||[]).push(p)});
  $("kikSched").innerHTML=`<p class="note">${up.length} posts waiting to go out on ${esc(k.networks)}, all set to publish on their own.</p><div class="scroll"><table class="stack"><thead><tr><th>Day</th><th>Time</th><th>Post</th></tr></thead><tbody>${Object.entries(by).map(([d,ps])=>ps.map((p,i)=>`<tr><td>${i?"":esc(nice(d))}</td><td>${esc(new Date(p.at).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))}</td><td>${esc(p.title)}</td></tr>`).join("")).join("")}</tbody></table></div>`;
  $("wfLoose").innerHTML=SNAP.loose.map(x=>`<li>${esc(x)}</li>`).join("");
- $("wfGroups").innerHTML=SNAP.workflows.map(gr=>`<div class="box"><h2>${esc(gr.group)}</h2>${wfList(gr.items)}</div>`).join("");
  $("botWf").innerHTML=wfList(g("Back Office Trades"));
+ renderSnapExtra();renderHome();
  $("botPk").innerHTML=`<table><thead><tr><th>Package</th><th class="n">A month</th><th>What's in it</th></tr></thead><tbody>${SNAP.bot.packages.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="n">${money(p.monthly)}</td><td>${esc(p.what)}</td></tr>`).join("")}</tbody></table><p class="note">${esc(SNAP.bot.note)}</p>`;
 }
 function renderBotStatus(){if(!$("botSt"))return;const open=leads.filter(isOpen).length,cl=Object.values(clients),mrr=cl.reduce((a,c)=>a+num(c.monthly),0);
@@ -1030,6 +1145,7 @@ function renderPitches(){
  const chips=[["open","Still open"],["all","All"],...P_ST.map(s=>[s,P_LBL[s]])];
  $("pChips").innerHTML=chips.map(([v,l])=>`<button class="chip" type="button" data-pst="${v}" aria-pressed="${pStF===v}">${esc(l)}</button>`).join("");
  const f=pFiltered();
+ renderHome();
  if(!pCur&&!pAdding&&f[0])pCur=f[0].id;
  $("pList").innerHTML=f.length?f.map(x=>`<button class="row" type="button" data-pid="${esc(x.id)}" aria-current="${x.id===pCur&&!pAdding}"><b>${esc(x.brand)}</b><small>${esc(x.program||"")}${x.program?" · ":""}${esc(x.route||"")}</small><br>${pPill(x.status)} ${pDue(x)} <span class="tag dim">${esc(x.kind||"")}</span></button>`).join(""):`<div class="msg">Nothing here.</div>`;
  const fo=document.activeElement;if(fo&&$("pDetail").contains(fo)&&/^(INPUT|TEXTAREA|SELECT)$/.test(fo.tagName))return;
@@ -1153,20 +1269,115 @@ $("botPrice").addEventListener("click",async e=>{const b=e.target.closest("[data
  const{id,...rest}=PRICING,v=num(b.dataset.xe);rest.extraEmployee=Object.assign({},rest.extraEmployee,{picked:num((PRICING.extraEmployee||{}).picked)===v?null:v});
  try{m.textContent="Saving…";await db.doc("metrics/bot-pricing").set(rest);say(m,"Saved.")}catch(err){m.textContent="Couldn't save. Try again."}});
 
-const VIEWS=["hub","today","leads","clients","money","bot","okh","kik","pitch","wf","roadmap"];
+
+/* ---------- home: what needs you first, picture card numbers, details ---------- */
+const AREA={hub:"",today:"Back Office Trades",leads:"Back Office Trades",clients:"Back Office Trades",money:"Back Office Trades",bot:"Back Office Trades",okh:"Orange Key Homes",kik:"Kody in Kontrol",pitch:"Kody in Kontrol",mail:"Mail check-in",wf:"Background systems",rdf:"Background systems",mentor:"Background systems",roadmap:"Background systems"};
+const GRP={today:"bot",leads:"bot",clients:"bot",money:"bot",bot:"bot",kik:"kik",pitch:"kik",wf:"sys",rdf:"sys",mentor:"sys",roadmap:"sys"};
+const HIMG={today:"bot.jpg",leads:"leads.svg",clients:"clients.svg",money:"money.svg",bot:"pricing.svg",okh:"okh.svg",kik:"kik.jpg",pitch:"pitches.svg",mail:"mail.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
+const setT=(id,t)=>{const e=$(id);if(e)e.textContent=t};
+function renderHome(){
+ const box=$("needTiles");if(!box)return;
+ const T=[];
+ if(DIGEST&&DIGEST.status!=="waiting"){const c=DIGEST.counts||{},n=c.shown||0;setT("mShown",n);setT("mTotal",c.total||0);
+  T.push({to:"mail",n,l:"emails worth a look",s:n?"From this morning's check-in":"Nothing in your mail today",hot:(DIGEST.items||[]).some(x=>x.level==="high")})}
+ if(loaded.leads){
+  const open=leads.filter(isOpen),due=open.filter(l=>l.followUp&&l.followUp<=today),late=due.filter(l=>l.followUp<today).length;
+  setT("dLOpen",open.length);setT("dLDue",due.length);
+  T.push({to:"today",n:due.length,l:"lead follow-ups due",s:late?late+" past due":due.length?"Due today":"None due today",hot:late>0});
+  const ac=activeCli(),setup=ac.filter(c=>c.status!=="Live"&&ONB.find(t=>!(c.onb||{})[t[0]]));
+  setT("dCAll",ac.length);setT("dCSet",setup.length);
+  T.push({to:"clients",n:setup.length,l:"clients in setup",s:setup.length?"Next steps are waiting":"No setup steps waiting"});
+  const od=invoices.filter(i=>invStatus(i)==="Overdue").length,sent=invoices.filter(i=>i.status==="Sent").length;
+  setT("dMUn",money(unpaid()));setT("dMNet",money(inFor(thisMonth)-outFor(thisMonth)));
+  T.push({to:"money",n:od||sent,l:od?"invoices past due":"invoices waiting to be paid",s:sent?money(unpaid())+" waiting":"All paid up",hot:od>0});
+ }
+ if(pitchLoaded){
+  const op=pitches.filter(pOpen),soon=op.filter(x=>pDays(x.deadline)!=null&&pDays(x.deadline)>=0).sort((a,b)=>pDays(a.deadline)-pDays(b.deadline)),two=soon.filter(x=>pDays(x.deadline)<=14);
+  setT("dPOpen",op.length);setT("dPNext",soon[0]?nice(soon[0].deadline):"None");
+  T.push({to:"pitch",n:two.length,l:"pitch deadlines in 2 weeks",s:two[0]?"Next: "+two[0].brand+", "+nice(two[0].deadline):"No deadlines coming up",hot:two.some(x=>pDays(x.deadline)<=3)});
+ }
+ if(SNAP)T.push({to:"wf",n:SNAP.loose.length,l:"loose ends to finish",s:"In your workflows and systems"});
+ if(!T.length){box.innerHTML='<div class="msg">Loading what needs you…</div>';return}
+ T.sort((a,b)=>(b.hot-a.hot)||((b.n>0)-(a.n>0)));
+ box.innerHTML=T.map(t=>`<button class="tile${t.hot?" hot":t.n?"":" zero"}" type="button" data-to="${t.to}"><b>${esc(t.n)}</b><span>${esc(t.l)}</span><small>${esc(t.s)}</small></button>`).join("");
+}
+function snapGroup(n){return SNAP?(SNAP.workflows.find(x=>x.group===n)||{items:[]}).items:[]}
+function onOf(ws){return ws.filter(w=>w.on).length+" of "+ws.length+" switched on"}
+function renderSnapExtra(){if(!SNAP)return;
+ const k=SNAP.kik,up=k.schedule.filter(p=>new Date(p.at)>Date.now()),nx=up[0];
+ setT("kikStatsSum",`${k.instagram.followers} followers on Instagram and ${k.youtube.subs} on YouTube.`);
+ setT("kikSchedSum",nx?`${up.length} posts lined up. Next: "${nx.title}" on ${nice(nx.at.slice(0,10))}.`:"Nothing lined up right now.");
+ setT("okhWfSum",onOf(snapGroup("Orange Key Homes"))+".");
+ setT("wfLooseSum",SNAP.loose.length?`${SNAP.loose.length} things to finish before your systems run hands-off.`:"Nothing left to finish.");
+ setT("botWfSum",onOf(snapGroup("Back Office Trades"))+".");
+ setT("botPkSum",SNAP.bot.packages.map(p=>p.name+" "+money(p.monthly)).join(", ")+" a month.");
+ const rd=snapGroup("Rental deal finder"),me=snapGroup("Mentor outreach");
+ setT("rdfWfSum",onOf(rd)+".");if($("rdfWf"))$("rdfWf").innerHTML=wfList(rd);
+ setT("mentorWfSum",onOf(me)+".");if($("mentorWf"))$("mentorWf").innerHTML=wfList(me);
+ $("wfGroups").innerHTML=SNAP.workflows.map(gr=>`<div class="box"><h2>${esc(gr.group)}</h2><p class="sum">${esc(onOf(gr.items))}.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden>${wfList(gr.items)}</div></div>`).join("");
+}
+const DET={bot:"Back Office Trades",trading:"Orange Route Trading",okh:"Orange Key Homes",kik:"Kody in Kontrol",mail:"Mail check-in",leads:"Leads",clients:"Clients",money:"Money",pricing:"Pricing and client log",pitch:"Pitches",wf:"Workflows",rdf:"Rental deal finder",mentor:"Mentor outreach",roadmap:"Roadmap"};
+const DIMG={bot:"bot.jpg",trading:"trading.svg",okh:"okh.svg",kik:"kik.jpg",mail:"mail.svg",leads:"leads.svg",clients:"clients.svg",money:"money.svg",pricing:"pricing.svg",pitch:"pitches.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
+const DGO={bot:"today",okh:"okh",kik:"kik",mail:"mail",leads:"leads",clients:"clients",money:"money",pricing:"bot",pitch:"pitch",wf:"wf",rdf:"rdf",mentor:"mentor",roadmap:"roadmap"};
+const meta=rows=>`<div class="meta">${rows.map(([a,b])=>`<div><i>${esc(a)}</i>${esc(b)}</div>`).join("")}</div>`;
+const wfs=n=>{const w=snapGroup(n);return w.length?`<h4>Workflows (${esc(onOf(w))})</h4>`+wfList(w):""};
+const later=()=>SNAP?"":'<p class="note">More shows here once your data loads.</p>';
+function detBody(k){
+ const t=id=>($(id)||{}).textContent||"–";
+ switch(k){
+ case"bot":return`<p>The back office for trade shops, run by Orange Route Systems LLC. Leads, client setup, invoices, receipts and results. Packages: Starter $300, Growth $1,200 and Full Service $3,000 a month.</p>${meta([["Open leads",t("hOpen")],["Clients",t("hCli")],["Signed per month",t("hMrr")],["Net this month",t("hNet")]])}<p class="note">Lead finders in n8n: the contractor gap finder (weekdays 6:15 AM) and the daily lead finder (weekdays 5:30 AM). The gap finder sends its new leads to this page after each run. The daily lead finder's leads still stay in n8n.</p>${wfs("Back Office Trades")}<div class="go"><button class="btn q s" type="button" data-to="leads">Leads</button><button class="btn q s" type="button" data-to="clients">Clients</button><button class="btn q s" type="button" data-to="money">Money</button><button class="btn q s" type="button" data-to="bot">Pricing</button></div>`;
+ case"trading":return`<p>Your KODYINKONTROL car care store: products and margins, supplier quotes, orders, wholesale, expenses, content ideas and the launch checklist. It uses the same sign-in as this page.</p><p class="note">The store opens after the business bank account, the first samples and the Shopify account. The product trend finder is built in n8n and switched off.</p>${wfs("Orange Route Trading")}`;
+ case"okh":return`<p>Section 8 and BRRRR rentals. The property check works out rent, rehab, cash needed up front, DSCR, cash flow and a go or no-go for each house.</p>${meta([["Workflows on",t("okhOn")],["Deals checked",t("okhDeals")]])}<p class="note">The weekly screener, the intake form and the property check are built in n8n and switched off.${SNAP?" "+esc(SNAP.okh.note):""}</p>${wfs("Orange Key Homes")}<h4>Your plan and analyzer</h4><ul><li><a href="https://claude.ai/artifact/KmNudhGfb8nic2jqaMNTj1" target="_blank" rel="noopener">Deal analyzer</a>: run the numbers on one house.</li><li><a href="https://claude.ai/artifact/7yvNA9nAGKtkYnbXpPpuVV" target="_blank" rel="noopener">Section 8 BRRRR plan</a>: how the business works, step by step.</li></ul>`;
+ case"kik":return`<p>Your brand across Instagram, TikTok and YouTube. Reels repost to TikTok and YouTube Shorts through Metricool.</p>${meta([["Instagram followers",t("kikIg")],["Posts lined up",t("kikQ")]])}<p>${esc(t("kikNext"))}</p><p>${esc(t("kikPitch"))}</p>${SNAP?`<p class="note">${esc(SNAP.kik.note)}</p>`:later()}${wfs("Kody in Kontrol")}<div class="go"><button class="btn q s" type="button" data-to="pitch">Pitches</button></div>`;
+ case"mail":{const d=DIGEST,c=(d&&d.counts)||{},it=(d&&Array.isArray(d.items))?d.items:[];
+  return`<p>Every morning at 5:30 AM your connected inboxes are read and only the mail worth a look is kept, with a suggested next step for each. It never replies or sends anything for you.</p>${d&&d.status!=="waiting"?meta([["Emails checked",c.total||0],["Worth a look",c.shown||0],["Sign-in and security emails left out",c.hiddenSecurity||0],["Checked",d.generatedAt?new Date(d.generatedAt).toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"}):"–"]]):'<p class="note">No check-in yet. The first one runs at 5:30 AM.</p>'}${it.length?`<h4>Top of the list</h4><ul>${it.slice(0,3).map(x=>`<li><b>${esc(x.subject||"(no subject)")}</b>: ${esc(x.gist||"")}</li>`).join("")}</ul>`:""}`}
+ case"leads":{if(!loaded.leads)return'<p class="note">Your leads load after you sign in.</p>';
+  const open=leads.filter(isOpen),nx=open.filter(l=>l.followUp).sort((a,b)=>a.followUp.localeCompare(b.followUp)).slice(0,4);
+  return`<p>Trade shops to call, with follow-up dates, a call and email log, and quotes. New leads from the gap finder land here each weekday morning.</p>${meta(STAGES.map(s=>[s,leads.filter(l=>stageOf(l)===s).length]))}${nx.length?`<h4>Next follow-ups</h4><ul>${nx.map(l=>`<li><b>${esc(l.name)}</b>, ${esc(nice(l.followUp))}${l.followUp<today?" (past due)":""}</li>`).join("")}</ul>`:""}`}
+ case"clients":{if(!loaded.leads)return'<p class="note">Your clients load after you sign in.</p>';const ac=activeCli();
+  return`<p>Signed shops, with a 12-step setup checklist, an 8-step finish checklist and monthly results compared with where they started.</p>${ac.length?`<ul>${ac.map(c=>{const n=ONB.find(x=>!(c.onb||{})[x[0]]);return`<li><b>${esc(c.name)}</b>: ${esc(c.status||"Setup")}${c.status!=="Live"&&n?". Next: "+esc(n[1]):""}</li>`}).join("")}</ul>`:'<p class="note">No clients yet. A lead marked Under contract becomes a client.</p>'}`}
+ case"money":{if(!loaded.leads)return'<p class="note">Your money figures load after you sign in.</p>';
+  return`<p>Invoices, receipts and your monthly books, with CSV export for your accountant. Saving an invoice here records it. Nothing is emailed.</p>${meta([["Waiting to be paid",money(unpaid())],["Invoices past due",invoices.filter(i=>invStatus(i)==="Overdue").length],["Money in this month",money(inFor(thisMonth))],["Money out this month",money(outFor(thisMonth))],["Net this month",money(inFor(thisMonth)-outFor(thisMonth))],["Receipts on file",expenses.length]])}<div class="go"><button class="btn q s" type="button" data-to="money" data-mv="exp">Add a receipt</button><button class="btn q s" type="button" data-to="money" data-mv="books">Books</button></div>`}
+ case"pricing":{const x=(typeof PRICING!=="undefined"&&PRICING&&PRICING.extraEmployee)||{};
+  return`<p>What each package earns after your costs, and a log of each client's real setup time, setup cash and monthly costs, compared with the estimates. Prices and costs load only after you sign in.</p>${SNAP?meta(SNAP.bot.packages.map(p=>[p.name,money(p.monthly)+" a month"])):""}${x.picked?`<p>Full Service over 20 employees: ${esc(money(x.picked))} per extra employee, as you picked.</p>`:""}<p class="note">${typeof BOTLOG!=="undefined"&&BOTLOG.length?BOTLOG.length+" clients in the log.":"No clients in the log yet."} You can also tell Claude in chat, like "Al Gleeson took 30 days and $900 to set up", and Claude adds the line.</p>`}
+ case"pitch":{if(!pitchLoaded)return'<p class="note">Your pitches load after you sign in.</p>';const c={};pitches.forEach(x=>{const s=x.status||"drafted";c[s]=(c[s]||0)+1});
+  const soon=pitches.filter(x=>pOpen(x)&&pDays(x.deadline)!=null&&pDays(x.deadline)>=0).sort((a,b)=>pDays(a.deadline)-pDays(b.deadline)).slice(0,4);
+  return`<p>Sponsor, free gear and affiliate pitches for Kody in Kontrol. You send each one yourself, then mark it Sent here.</p>${meta(P_ST.map(s=>[P_LBL[s],c[s]||0]))}${soon.length?`<h4>Next deadlines</h4><ul>${soon.map(x=>`<li><b>${esc(x.brand)}</b>, ${esc(nice(x.deadline))}</li>`).join("")}</ul>`:""}`}
+ case"wf":{if(!SNAP)return later();const all=SNAP.workflows.flatMap(g=>g.items);
+  return`<p>Every n8n workflow across your businesses, with what's on, what's off and when each one last ran.</p>${meta(SNAP.workflows.map(g=>[g.group,onOf(g.items)]))}<p class="note">${esc(SNAP.errorsNote||"")}</p><h4>Loose ends</h4><ul>${SNAP.loose.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="note">${all.filter(w=>w.on).length} switched on in total. Snapshot from ${esc(snapAt())}.</p>`}
+ case"rdf":return`<p>Looks for rental houses to buy every day and emails you a report. It never contacts sellers or agents.</p>${meta([["Search","Daily at 4:00 AM"],["Report email","Daily at 4:45 AM"],["A good deal","$500+ a month cash flow, 12% cash on cash, DSCR 1.25 financed"],["Limit","45 RentCast lookups a month"]])}<p class="note">Error alerts aren't switched on yet. Its finds are kept on your older database account, so Orange Key Homes can't read them yet.</p>${wfs("Rental deal finder")}`;
+ case"mentor":return`<p>Finds business owners to connect with and drafts an intro for you to approve. All six steps are switched off today.</p>${meta([["Finding","Weekdays at 7 AM once on"],["Drafting","Weekdays at 8 AM, as drafts"],["Sending","Off until you say yes, then at most 10 a day"],["Still needed","Your own words for the pitch"]])}<p class="note">Names and contact details stay in n8n and never show here.</p>${wfs("Mentor outreach")}`;
+ case"roadmap":return`<p>What the hub does today and what gets built next.</p><h4>Next, in order</h4><ol><li>Lead finders feed this page (started).</li><li>Payment reminders and pay links.</li><li>Missed-call text-back and call log.</li><li>Job calendar.</li><li>Estimate to job to invoice.</li><li>Review requests.</li></ol>`;
+ }return""}
+function openDet(k){
+ const d=$("dlg");if(!d||!DET[k])return;
+ d.querySelector(".dimg").style.backgroundImage=`url(img/${DIMG[k]})`;
+ d.querySelector("h2").textContent=DET[k];
+ d.querySelector(".dtext").innerHTML=detBody(k);
+ d.querySelector(".dopen").innerHTML=k==="trading"?'<a class="btn" href="/trading/">Open Orange Route Trading</a>':`<button class="btn" type="button" data-to="${DGO[k]}">Open ${esc(DET[k])}</button>`;
+ if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute("open","");
+ d.scrollTop=0;
+}
+function closeDet(){const d=$("dlg");if(!d)return;if(d.close&&d.open)d.close();else d.removeAttribute("open")}
+
+const VIEWS=["hub","mail","today","leads","clients","money","bot","okh","kik","pitch","wf","rdf","mentor","roadmap"];
 function go(v,push=true){
  if(!VIEWS.includes(v))v="hub";view=v;
  const bot=["today","leads","clients","money","bot"].includes(v);$("figsBar").hidden=!bot;
- const T={hub:["Owner hub","Every business you run, in one place."],okh:["Orange Key Homes","Section 8 and BRRRR rentals."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. You send them yourself."],wf:["Workflows","Every n8n workflow, on and off."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
+ const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Orange Key Homes","Section 8 and BRRRR rentals."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. You send them yourself."],wf:["Workflows","Every n8n workflow, on and off."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
  $("hTitle").textContent=T[0];$("today").textContent=dayTxt+". "+T[1];
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
+ $("topnav").hidden=v==="hub";$("crumb").textContent=AREA[v]||"";
+ document.querySelectorAll("#topnav .grp").forEach(g=>g.hidden=g.dataset.g!==GRP[v]);
+ document.querySelector("header").style.backgroundImage=HIMG[v]?`linear-gradient(90deg,rgba(232,89,12,.97) 30%,rgba(232,89,12,.62)),url(img/${HIMG[v]})`:"";
+ closeDet();
  if(push&&location.hash!=="#"+v){try{history.replaceState(null,"","#"+v)}catch(e){}}
  if(v==="clients")renderClients();
 }
 function mv(m){mview=m;document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));["inv","exp","books"].forEach(x=>$("m-"+x).hidden=x!==m)}
 
-document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)});
+$("topnav").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b){go(b.dataset.v);window.scrollTo(0,0)}});
 document.querySelector("[aria-label='Money views']").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b)mv(b.dataset.m)});
 addEventListener("hashchange",()=>go(location.hash.slice(1),false));
 document.addEventListener("click",e=>{
@@ -1177,7 +1388,11 @@ document.addEventListener("click",e=>{
  else if(b.dataset.go==="money"){go("money");mv("inv")}
 });
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cp]");if(!b)return;const k=b.dataset.cp,em=emails[k],n=$("cpn-"+k);if(!em)return;navigator.clipboard.writeText("Subject: "+em.subject+"\n\n"+em.body).then(()=>{if(n)n.textContent="Copied."},()=>{if(n)n.textContent="Couldn't copy here. Select the text above instead."})});
-$("v-hub").addEventListener("click",e=>{const b=e.target.closest("[data-to]");if(b){go(b.dataset.to);window.scrollTo(0,0)}});
+$("v-hub").addEventListener("click",e=>{const d=e.target.closest("[data-det]");if(d){openDet(d.dataset.det);return}
+ const im=e.target.closest(".pimg");if(im){const o=im.closest(".pcard").querySelector(".go .btn:not(.q)");if(o)o.click();return}
+ const b=e.target.closest("[data-to]");if(b){go(b.dataset.to);window.scrollTo(0,0)}});
+$("dlg").addEventListener("click",e=>{if(e.target.id==="dlgX"||e.target===$("dlg")){closeDet();return}const b=e.target.closest("[data-to]");if(b){closeDet();go(b.dataset.to);if(b.dataset.mv)mv(b.dataset.mv);window.scrollTo(0,0)}});
+document.addEventListener("click",e=>{const b=e.target.closest(".det");if(!b)return;const m=b.nextElementSibling;if(!m||!m.classList.contains("more"))return;const open=m.hidden;m.hidden=!open;b.setAttribute("aria-expanded",open);if(!b.dataset.l)b.dataset.l=b.textContent;b.textContent=open?"Hide":b.dataset.l});
 $("q").addEventListener("input",renderList);$("st").addEventListener("change",renderList);
 $("stageChips").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){stageF=b.dataset.s;renderList()}});
 $("list").addEventListener("click",e=>{const b=e.target.closest(".row");if(!b)return;curLead=b.dataset.id;adding=false;renderList();renderDetail();if(innerWidth<900)$("detail").scrollIntoView({behavior:"smooth"})});
