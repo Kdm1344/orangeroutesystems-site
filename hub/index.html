@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Orange Route owner dashboard</title>
+<meta name="claude:search" content="An owner hub for a holding company, with one card per business: a contractor back office, a rental deal finder, a mentor outreach workflow and a planned rental housing business. A private back office for a small business that sells marketing and office systems to trade contractors. It holds a lead pipeline with stages, follow-ups, call logs and quotes, a client list with onboarding and completion checklists and monthly results, ready-to-copy intro, follow-up and welcome email drafts for each stage, plus invoices, receipts with photos and a simple monthly books summary with CSV export. Works like a lightweight CRM, job tracker and bookkeeping ledger in one page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#16181c,#eceae6);--mute:light-dark(#5b5f66,#a4a7ad);--line:light-dark(#e3e1dc,#2e2e2e);--card:light-dark(#faf8f5,#1b1b1b);--or:#e8590c;--orink:light-dark(#b3440a,#ff8a4c);--orbg:light-dark(#fff1e8,#2a1a10);--ok:light-dark(#18794e,#5fd49a);--okbg:light-dark(#e6f4ec,#13261c);--bad:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+a{color:var(--orink)}
+pre,.scroll{overflow-x:auto}
+header{background:var(--or);color:#fff;padding:20px 16px 18px}
+header .w,main,nav{max-width:1240px;margin:0 auto}
+header small{font-weight:600;opacity:.9}
+header h1{font-size:clamp(32px,5vw,50px);margin-top:2px}
+header p{margin:6px 0 0;opacity:.92}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.figs div{background:rgba(255,255,255,.15);border-radius:8px;padding:10px 12px}
+.figs b{display:block;font:800 28px/1.1 Archivo,sans-serif;font-stretch:112%;overflow-wrap:anywhere}
+.figs span{font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+nav button,.chip{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:8px;font:inherit}
+nav button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{min-height:38px;padding:0 12px;font-size:14px}
+main{padding:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);margin-bottom:20px}
+.box h2{font-size:24px;margin-bottom:10px}
+h3{font-size:19px;margin:20px 0 8px}
+.note{color:var(--mute);font-size:14px}
+.msg{padding:14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.act{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);padding:12px 0;font:inherit;cursor:pointer}
+.act:first-child{border-top:0}
+.k{flex:none;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--orbg);color:var(--orink);margin-top:2px;min-width:96px;text-align:center}
+.k.late{background:var(--bad);color:var(--bg)}.k.ok{background:var(--okbg);color:var(--ok)}
+.act b{display:block}.act small{color:var(--mute);font-size:14px}
+.bars{display:grid;gap:8px}
+.bars .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bars .t{height:14px;border-radius:99px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--or)}
+.bars .t i.in{background:var(--ok)}
+.bars .v{text-align:end;font-weight:600}
+.two{display:grid;gap:3px}
+.big{font:800 34px/1.1 Archivo,sans-serif;font-stretch:112%}
+.big+p{margin:2px 0 12px;color:var(--mute);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tools input[type=search]{flex:1 1 220px}
+.desk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:block;width:100%;text-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px;cursor:pointer;font:inherit}
+.row[aria-current=true]{border-color:var(--or);box-shadow:inset 4px 0 0 var(--or)}
+.row b{display:block}.row small{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--orbg);color:var(--orink);margin:4px 6px 0 0}
+.tag.dim{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+.detail{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
+.detail h2{font-size:clamp(26px,4vw,38px)}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:14px 0}
+.meta div{font-size:15px;overflow-wrap:anywhere}.meta i{display:block;font-style:normal;color:var(--mute);font-size:13px}
+.say{background:var(--orbg);border-radius:10px;padding:16px;margin:16px 0;font-size:18px;line-height:1.45}
+.say i{display:block;font-style:normal;font-size:13px;color:var(--orink);font-weight:600;margin-bottom:4px}
+ul{padding-inline-start:20px;margin:0}li{margin:4px 0}
+.gaps li::marker{color:var(--or)}
+pre{white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--or);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.q{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.s{min-height:36px;padding:0 12px;font-size:14px}
+form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+form.f.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+form.f label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+form.f .full{grid-column:1/-1}
+select,input,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.hist{list-style:none;padding:0}.hist li{border-top:1px solid var(--line);padding:8px 0;font-size:15px}
+.hist small{color:var(--mute)}
+.chk{list-style:none;padding:0;margin:0}.chk li{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:9px 0;margin:0}
+.chk input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--or)}
+.chk small{display:block;color:var(--mute);font-size:13px}
+.who{font-size:12px;font-weight:600;color:var(--orink)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;background:var(--or)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;border-top:0}
+td.n,th.n{text-align:end}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.pill.paid{background:var(--okbg);color:var(--ok);border-color:transparent}
+.pill.late{background:var(--bad);color:var(--bg);border-color:transparent}
+.pill.sent{background:var(--orbg);color:var(--orink);border-color:transparent}
+.road{counter-reset:s;list-style:none;padding:0}
+.road li{counter-increment:s;padding-inline-start:40px;position:relative;margin:12px 0}
+.road li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;font-weight:600;display:grid;place-items:center;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+[hidden]{display:none!important}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+.biz{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);border-top:6px solid #e8590c}
+.biz h2{margin-top:0}
+.biz.soon{border-top-color:var(--line)}
+.biz.add{border-style:dashed;border-top-width:1px}
+.biz .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.biz .mini div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.biz .mini b{display:block;font:800 22px/1.1 Archivo,sans-serif;overflow-wrap:anywhere}
+.biz .mini span{font-size:13px;color:var(--mute)}
+.biz ul{padding-inline-start:1.2em;margin:8px 0}
+.biz .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.pill.on{background:#2b8a3e;color:#fff;border-color:#2b8a3e}
+.pill.off{background:var(--line);color:var(--ink)}
+nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px}
+@media(max-width:900px){.grid2,.desk,.cols{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){form.f,form.f.three,.meta{grid-template-columns:minmax(0,1fr)}.bars .r{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.5em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.row{transition:border-color .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="w">
+<small>Orange Route Systems</small>
+<h1 id="hTitle">Owner hub</h1>
+<p id="today">Every business you run, in one place.</p>
+<div class="figs" id="figsBar">
+<div><b id="fOpen">–</b><span>open leads</span></div>
+<div><b id="fDue">–</b><span>follow-ups due</span></div>
+<div><b id="fMrr">–</b><span>signed per month</span></div>
+<div><b id="fUnpaid">–</b><span>waiting to be paid</span></div>
+<div><b id="fNet">–</b><span>net this month</span></div>
+</div>
+</div></header>
+<nav aria-label="Views">
+<button data-v="hub" aria-pressed="true">All businesses</button>
+<span class="sep">Back Office Trades</span>
+<button data-v="today" aria-pressed="false">Today</button>
+<button data-v="leads" aria-pressed="false">Leads</button>
+<button data-v="clients" aria-pressed="false">Clients</button>
+<button data-v="money" aria-pressed="false">Money</button>
+<button data-v="bot" aria-pressed="false">Packages</button>
+<span class="sep">Orange Key Homes</span>
+<button data-v="okh" aria-pressed="false">Deals</button>
+<span class="sep">Kody in Kontrol</span>
+<button data-v="kik" aria-pressed="false">Brand</button>
+<span class="sep">Systems</span>
+<button data-v="wf" aria-pressed="false">Workflows</button>
+<button data-v="roadmap" aria-pressed="false">Roadmap</button>
+</nav>
+<main>
+
+<section id="v-hub" class="hub">
+<article class="biz">
+<p><span class="pill on">Running</span></p>
+<h2>Back Office Trades</h2>
+<p>The back office for trade shops, run by Orange Route Systems LLC. Leads, client setup, invoices, receipts and results. Packages: Starter $300, Growth $1,200 and Full Service $3,000 a month.</p>
+<div class="mini">
+<div><b id="hOpen">–</b><span>open leads</span></div>
+<div><b id="hCli">–</b><span>clients</span></div>
+<div><b id="hMrr">–</b><span>signed per month</span></div>
+<div><b id="hNet">–</b><span>net this month</span></div>
+</div>
+<p class="note">Lead finders in n8n: the contractor gap finder (weekdays 6:15 AM) and the daily lead finder (weekdays 5:30 AM) are both on. Their new leads wait in n8n until the feed into this page is switched on.</p>
+<div class="go"><button class="btn" type="button" data-to="today">Open Back Office Trades</button><button class="btn q" type="button" data-to="leads">Leads</button><button class="btn q" type="button" data-to="clients">Clients</button><button class="btn q" type="button" data-to="money">Money</button><button class="btn q" type="button" data-to="bot">Packages</button></div>
+</article>
+<article class="biz">
+<p><span class="pill on">Running</span></p>
+<h2>Rental deal finder</h2>
+<p>Looks for rental houses to buy and emails you a daily report.</p>
+<ul>
+<li><b>Search:</b> daily at 4:00 AM.</li>
+<li><b>Report email:</b> daily at 4:45 AM.</li>
+<li><b>A good deal:</b> at least $500 a month cash flow, 12% cash on cash, and a DSCR of 1.25 when financed.</li>
+<li><b>Limit:</b> 45 RentCast lookups a month.</li>
+</ul>
+<p class="note">Error alerts aren't switched on yet. It never contacts sellers or agents. Its finds will feed Orange Key Homes once that's built.</p>
+</article>
+<article class="biz">
+<p><span class="pill off">Off</span></p>
+<h2>Mentor outreach</h2>
+<p>Finds business owners to connect with and drafts an intro for you to approve.</p>
+<ul>
+<li><b>Finding:</b> weekdays at 7 AM once switched on.</li>
+<li><b>Drafting:</b> weekdays at 8 AM, saved as drafts for you to read.</li>
+<li><b>Sending:</b> stays off until you say yes. Then at most 10 a day.</li>
+<li><b>Still needed:</b> your own words for the pitch to trade businesses.</li>
+</ul>
+<p class="note">All six steps are switched off today. Names and contact details stay in n8n and never show here.</p>
+</article>
+<article class="biz">
+<p><span class="pill off">Built, switched off</span></p>
+<h2>Orange Key Homes</h2>
+<p>Section 8 and BRRRR rentals. The property check works out rent, rehab, cash needed up front, DSCR, cash flow and a go or no-go for each house.</p>
+<div class="mini">
+<div><b id="okhOn">–</b><span>workflows on</span></div>
+<div><b id="okhDeals">0</b><span>deals checked</span></div>
+</div>
+<p class="note">The weekly screener, the intake form and the property check are built in n8n and switched off. The deal analyzer and the plan are on your Claude pages.</p>
+<div class="go"><button class="btn" type="button" data-to="okh">Open Orange Key Homes</button></div>
+</article>
+<article class="biz">
+<p><span class="pill on">Posting</span></p>
+<h2>Kody in Kontrol</h2>
+<p>Your brand across Instagram, TikTok and YouTube. Reels repost to TikTok and YouTube Shorts through Metricool.</p>
+<div class="mini">
+<div><b id="kikIg">–</b><span>Instagram followers</span></div>
+<div><b id="kikQ">–</b><span>posts lined up</span></div>
+</div>
+<p class="note" id="kikNext"></p>
+<div class="go"><button class="btn" type="button" data-to="kik">Open Kody in Kontrol</button></div>
+</article>
+<article class="biz">
+<p><span class="pill on">Running</span></p>
+<h2>Workflows</h2>
+<p>Every n8n workflow across your businesses, with what's on, what's off and when each one last ran.</p>
+<div class="mini">
+<div><b id="wfOn">–</b><span>switched on</span></div>
+<div><b id="wfAll">–</b><span>in total</span></div>
+</div>
+<p class="note" id="wfErr"></p>
+<div class="go"><button class="btn" type="button" data-to="wf">Open workflows</button></div>
+</article>
+<article class="biz add">
+<h2>Add a business</h2>
+<p>Room for the next one. Tell Claude what it is, and it gets its own card here.</p>
+</article>
+<p class="note" style="grid-column:1/-1" id="snapNote"></p>
+</section>
+
+<section id="v-today" class="grid2" hidden>
+<div>
+<div class="box"><h2>Do these today</h2><div id="acts"><div class="msg">Loading…</div></div></div>
+</div>
+<div>
+<div class="box"><h2>Pipeline</h2><div id="funnel" class="bars"></div><p class="note" id="conv"></p></div>
+<div class="box"><h2>Money, last 6 months</h2><div id="months" class="bars"></div><p class="note">Green is money in from paid invoices. Orange is money out from your receipts.</p></div>
+<div class="box"><h2>Clients</h2><div id="cliSum"></div></div>
+</div>
+</section>
+
+<section id="v-leads" hidden>
+<div class="tools">
+<input type="search" id="q" placeholder="Search by name, town or trade" aria-label="Search leads">
+<select id="st" aria-label="State"><option value="">All states</option></select>
+<button class="btn" id="addLead" type="button">Add a lead</button>
+</div>
+<div class="tools" id="stageChips" role="group" aria-label="Stage"></div>
+<div class="desk">
+<div id="list" class="list"><div class="msg">Loading your leads…</div></div>
+<div id="detail" class="detail"><p class="note">Pick a lead to see it.</p></div>
+</div>
+</section>
+
+<section id="v-clients" hidden>
+<div class="tools" id="cliChips" role="group" aria-label="Clients"></div>
+<div id="cliBody"><div class="msg">Loading…</div></div>
+</section>
+
+<section id="v-money" hidden>
+<div class="sub" role="group" aria-label="Money views">
+<button class="chip" data-m="inv" aria-pressed="true">Invoices</button>
+<button class="chip" data-m="exp" aria-pressed="false">Receipts and expenses</button>
+<button class="chip" data-m="books" aria-pressed="false">Books</button>
+</div>
+
+<div id="m-inv">
+<div class="box">
+<h2>New invoice</h2>
+<form class="f three" id="invF">
+<label>Client<select id="iCli"></select></label>
+<label>Bill to (if not a client yet)<input id="iTo" autocomplete="off"></label>
+<label>Invoice number<input id="iNum" autocomplete="off"></label>
+<label>Amount ($)<input id="iAmt" type="number" inputmode="decimal" min="0" step="0.01" required></label>
+<label>Date<input id="iDate" type="date" required></label>
+<label>Due<input id="iDue" type="date" required></label>
+<label class="full">What it's for<input id="iMemo" placeholder="For example: December monthly service" autocomplete="off"></label>
+<div class="full"><button class="btn" type="submit">Save invoice</button> <span class="note" id="iMsg" role="status"></span></div>
+</form>
+<p class="note">Saving here records the invoice. Nothing is emailed. Use Copy to paste it into an email or your invoicing app.</p>
+</div>
+<div class="box"><h2>Invoices</h2><div id="invList"></div></div>
+</div>
+
+<div id="m-exp" hidden>
+<div class="box">
+<h2>Add a receipt or expense</h2>
+<form class="f three" id="expF">
+<label>Date<input id="eDate" type="date" required></label>
+<label>Paid to<input id="eVen" required autocomplete="off" placeholder="Store or company"></label>
+<label>Amount ($)<input id="eAmt" type="number" inputmode="decimal" min="0" step="0.01" required></label>
+<label>Category<select id="eCat"></select></label>
+<label>Paid with<select id="ePay"><option>Business card</option><option>Business bank</option><option>Personal card</option><option>Cash</option><option>Other</option></select></label>
+<label>For a client (optional)<select id="eCli"></select></label>
+<label class="full">Note<input id="eNote" autocomplete="off"></label>
+<label class="full" id="eFileL">Receipt photo or PDF (optional)<input id="eFile" type="file" accept="image/*,application/pdf"></label>
+<div class="full"><button class="btn" type="submit">Save</button> <span class="note" id="eMsg" role="status"></span></div>
+</form>
+</div>
+<div class="box"><h2>Receipts and expenses</h2><div id="expList"></div></div>
+</div>
+
+<div id="m-books" hidden>
+<div class="tools"><label for="yr" class="note">Year</label><select id="yr"></select>
+<button class="btn q" id="csvInv" type="button">Export invoices (CSV)</button>
+<button class="btn q" id="csvExp" type="button">Export expenses (CSV)</button>
+<span class="note" id="csvMsg" role="status"></span></div>
+<div class="cols">
+<div class="box"><h2 id="ytdT">Year to date</h2><div id="ytd"></div><div id="byMonth"></div></div>
+<div class="box"><h2>Spending by category</h2><div id="byCat" class="bars"></div></div>
+</div>
+<p class="note">Money in counts invoices on the day they were marked paid. Money out counts receipts and expenses by their date. This is a running record for you and your accountant, not tax advice.</p>
+</div>
+</section>
+
+<section id="v-roadmap" hidden>
+<div class="cols">
+<div>
+<div class="box">
+<h2>In this version</h2>
+<ul>
+<li><b>Lead pipeline:</b> stages from New to Under contract, follow-up dates, call and email log, quotes.</li>
+<li><b>Client onboarding:</b> a 12-step setup checklist and an 8-step completion checklist for every signed client.</li>
+<li><b>Client results:</b> monthly leads, calls, jobs and reviews, compared with where they started.</li>
+<li><b>Invoices:</b> numbered, with due dates, sent and paid status and overdue flags.</li>
+<li><b>Receipts:</b> expenses by category with a photo or PDF of the receipt.</li>
+<li><b>Books:</b> money in, money out and net by month, with CSV export for your accountant.</li>
+</ul>
+</div>
+<div class="box">
+<h2>Next, in order</h2>
+<ol class="road">
+<li><b>Lead finder feeds this page.</b> New contractor leads from your n8n finder land in Leads each weekday morning.</li>
+<li><b>Payment reminders and pay links.</b> Unpaid invoices get a polite reminder, with a card or bank link to pay.</li>
+<li><b>Missed-call text-back and call log.</b> Every missed call gets a text and shows up here. Needs a business phone line.</li>
+<li><b>Job calendar.</b> Jobs, estimates and site visits on one calendar, with online booking from the website.</li>
+<li><b>Estimate to job to invoice.</b> One record per job, with profit after materials and labor.</li>
+<li><b>Review requests.</b> A text after each finished job asking for a Google review, and a review count over time.</li>
+</ol>
+</div>
+</div>
+<div>
+<div class="box">
+<h2>Later</h2>
+<ol class="road" start="7">
+<li><b>Permits and inspections</b> tracked per job, with inspection dates on the calendar.</li>
+<li><b>License, insurance and certification expiry alerts</b> 60 and 30 days ahead.</li>
+<li><b>Client login on your own domain,</b> so each contractor sees only their own leads, calls, jobs and invoices.</li>
+<li><b>Bank feed or QuickBooks sync,</b> so receipts and payments match themselves.</li>
+<li><b>Crew hours and job photos</b> from a phone on site.</li>
+<li><b>Service reminders</b> for generator maintenance and yearly checkups.</li>
+<li><b>Automatic monthly report</b> for each client from their numbers here.</li>
+</ol>
+</div>
+<div class="box">
+<h2>How the pieces connect</h2>
+<p><b>Lead finder.</b> Your n8n finder saves contractors to its own table. A scheduled Claude task can copy new rows here each morning and mark them copied. It's switched off until you say go.</p>
+<p><b>Your own login.</b> This page now runs on its own database with an email and password sign-in that only your email can use. Client logins, where each contractor sees only their own data, come later.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="v-bot" hidden>
+<div class="cols">
+<div><div class="box"><h2>Packages</h2><div id="botPk"></div><p class="note">The same packages and prices as backofficetrades.com. Quotes you save on a lead use these.</p></div></div>
+<div><div class="box"><h2>Where the business stands</h2><div id="botSt"></div></div>
+<div class="box"><h2>Lead finders</h2><div id="botWf"></div></div></div>
+</div>
+</section>
+
+<section id="v-okh" hidden>
+<div class="cols">
+<div><div class="box"><h2>Deals</h2><div id="okhList"></div></div>
+<div class="box"><h2>Your plan and analyzer</h2><ul>
+<li><a href="https://claude.ai/artifact/KmNudhGfb8nic2jqaMNTj1" target="_blank" rel="noopener">Deal analyzer</a>: run the numbers on one house.</li>
+<li><a href="https://claude.ai/artifact/7yvNA9nAGKtkYnbXpPpuVV" target="_blank" rel="noopener">Section 8 BRRRR plan</a>: how the business works, step by step.</li>
+</ul><p class="note">These open on claude.ai, signed in to your Claude account.</p></div></div>
+<div><div class="box"><h2>Workflows</h2><div id="okhWf"></div></div></div>
+</div>
+</section>
+
+<section id="v-kik" hidden>
+<div class="cols">
+<div><div class="box"><h2>Followers</h2><div id="kikStats"></div></div></div>
+<div><div class="box"><h2>Posting schedule</h2><div id="kikSched"></div></div></div>
+</div>
+</section>
+
+<section id="v-wf" hidden>
+<div class="box"><h2>Loose ends</h2><ul id="wfLoose"></ul></div>
+<div id="wfGroups"></div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<style>
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg,#fff);padding:20px}
+#gate form{display:grid;gap:10px;width:min(360px,100%)}
+#gate h2{margin:0 0 4px}
+#gate input{font:inherit;padding:10px;border:1px solid var(--line,#ccc);border-radius:8px}
+#gate button{font:inherit;padding:10px;border-radius:8px;cursor:pointer}
+#gate .alt{background:none;border:0;text-decoration:underline;padding:4px;justify-self:start}
+#gate p{margin:0;min-height:1.4em}
+#signOut{position:fixed;inset-block-end:12px;inset-inline-end:12px;z-index:40;font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;cursor:pointer}
+</style>
+<script>
+(()=>{
+const CFG={url:"https://husgkyoreuhllxfjrmlk.supabase.co",key:"sb_publishable_erkj6BYnQ8ZPzB7g413mbw_WmkF9aw2"};
+const TABLES=new Set(["leads","touches","clients","metrics","invoices","expenses"]);
+const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});
+const listeners={};
+let ready,readyResolve,done=false;ready=new Promise(r=>readyResolve=r);
+
+async function load(t){const{data,error}=await sb.from(t).select("id,data");if(error)throw error;return data}
+function snap(rows){return{docs:rows.map(r=>({id:r.id,data:()=>r.data||{}}))}}
+async function refresh(t){const ls=listeners[t];if(!ls||!ls.length)return;try{const rows=await load(t);ls.forEach(l=>l.ok(snap(rows)))}catch(e){ls.forEach(l=>l.err&&l.err(e))}}
+const timers={};const soon=t=>{clearTimeout(timers[t]);timers[t]=setTimeout(()=>refresh(t),150)};
+function split(path){const[t,...rest]=path.split("/");const id=rest.join("/");if(!TABLES.has(t)||!id)throw new Error("Bad path");return[t,id]}
+const db={
+ collection(t){if(!TABLES.has(t))throw new Error("Bad collection");return{onSnapshot(ok,err){(listeners[t]=listeners[t]||[]).push({ok,err});refresh(t);
+   if(!listeners[t].ch)listeners[t].ch=sb.channel("rt-"+t).on("postgres_changes",{event:"*",schema:"public",table:t},()=>soon(t)).subscribe();
+   return()=>{listeners[t]=listeners[t].filter(l=>l.ok!==ok)}}}},
+ doc(path){const[t,id]=split(path);return{
+   async set(obj){const{error}=await sb.from(t).upsert({id,data:obj,updated_at:new Date().toISOString()});if(error)throw error;soon(t)},
+   async update(patch){const{error}=await sb.rpc("patch_doc",{p_table:t,p_id:id,p_patch:patch});if(error)throw error;soon(t)},
+   async delete(){const{error}=await sb.from(t).delete().eq("id",id);if(error)throw error;soon(t)}}}
+};
+const assets={
+ async upload(file){const ext=(file.name.match(/\.[A-Za-z0-9]{1,8}$/)||[""])[0].toLowerCase();const id=crypto.randomUUID()+ext;
+   const{error}=await sb.storage.from("receipts").upload(id,file,{contentType:file.type||undefined});if(error)throw error;return{id}},
+ async delete(id){await sb.storage.from("receipts").remove([id])}
+};
+const downloads={async save({filename,data}){const b=new Blob([data],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};
+window.claude={use(name){if(name==="db")return ready.then(()=>db);if(name==="assets")return ready.then(()=>assets);if(name==="downloads")return Promise.resolve(downloads);return Promise.reject(new Error("Not available"))}};
+
+// Receipt links: open a short-lived private link instead of the old /_blob/ address.
+document.addEventListener("click",async e=>{const a=e.target.closest&&e.target.closest('a[href^="/_blob/"]');if(!a)return;e.preventDefault();
+ const id=decodeURIComponent(a.getAttribute("href").slice(7));const w=window.open("","_blank");
+ const{data,error}=await sb.storage.from("receipts").createSignedUrl(id,300);if(error||!data){w&&w.close();alert("Couldn't open that receipt.");return}
+ if(w)w.location=data.signedUrl;else location.href=data.signedUrl});
+
+// Sign-in screen.
+function gate(){
+ const g=document.createElement("div");g.id="gate";g.innerHTML=`<form id="gf" autocomplete="on"><h2>Owner hub</h2><p class="note">Sign in to Orange Route Systems.</p>
+ <input id="gE" type="email" autocomplete="username" placeholder="Email" required>
+ <input id="gP" type="password" autocomplete="current-password" placeholder="Password" required minlength="8">
+ <button type="submit" id="gGo">Sign in</button>
+ <button type="button" class="alt" id="gNew">First time here? Create your password</button>
+ <button type="button" class="alt" id="gForgot">Forgot your password?</button>
+ <p id="gM" role="status"></p></form>`;
+ document.body.append(g);
+ let mode="in";const $=i=>document.getElementById(i),m=$("gM");
+ $("gNew").onclick=()=>{mode=mode==="in"?"up":"in";$("gGo").textContent=mode==="up"?"Create account":"Sign in";$("gNew").textContent=mode==="up"?"Back to sign in":"First time here? Create your password";$("gP").autocomplete=mode==="up"?"new-password":"current-password";m.textContent=""};
+ $("gForgot").onclick=async()=>{if(location.protocol!=="https:"&&!/^(localhost|127\.)/.test(location.hostname)){m.textContent="Open the https address of this page first.";return}const email=$("gE").value.trim();if(!email){m.textContent="Type your email first.";return}
+   await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});m.textContent="If that email is set up, a reset link is on its way."};
+ $("gf").onsubmit=async e=>{e.preventDefault();if(location.protocol!=="https:"&&!/^(localhost|127\.)/.test(location.hostname)){m.textContent="This page isn't on a secure (https) connection yet, so sign-in is held. Open the https address of this page to sign in.";return}const email=$("gE").value.trim(),password=$("gP").value;m.textContent=mode==="up"?"Creating…":"Signing in…";
+   if(mode==="up"){const{error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+     m.textContent=error?"That email can't sign up here.":"Check your email and tap the confirm link, then sign in here.";if(!error){mode="up";$("gNew").click()}return}
+   const{error}=await sb.auth.signInWithPassword({email,password});if(error)m.textContent="That email and password didn't match."};
+}
+async function check(session){
+ if(!session){if(!document.getElementById("gate"))gate();return}
+ const{data:ok}=await sb.rpc("is_owner");
+ if(!ok){await sb.auth.signOut();if(!document.getElementById("gate"))gate();const m=document.getElementById("gM");if(m)m.textContent="This account doesn't have access.";return}
+ document.getElementById("gate")?.remove();
+ if(!document.getElementById("signOut")){const b=document.createElement("button");b.id="signOut";b.textContent="Sign out";b.onclick=async()=>{await sb.auth.signOut();location.reload()};document.body.append(b)}
+ done=true;readyResolve();
+}
+sb.auth.onAuthStateChange((ev,session)=>{
+ if(ev==="PASSWORD_RECOVERY"){const p=prompt("Type a new password (8 or more characters)");if(p&&p.length>=8)sb.auth.updateUser({password:p}).then(({error})=>alert(error?"Couldn't change the password.":"Password changed."));return}
+ if(ev==="SIGNED_OUT"){return}
+ if((ev==="INITIAL_SESSION"||ev==="SIGNED_IN")&&!done){setTimeout(()=>check(session),0)}
+});
+})();
+</script>
+<script>
+{
+const STAGES=["New","Contacted","Interested","Demo booked","Quote sent","Under contract","Lost","Do not contact"];
+const OPEN=new Set(["New","Contacted","Interested","Demo booked","Quote sent"]);
+const OUT=["No answer","Left voicemail","Talked to gatekeeper","Call back later","Interested","Demo booked","Not interested","Not a fit","Do not contact","Note only"];
+const KINDS=["Call","Email","Text","Visit","Note"];
+const OUT2STAGE={"Interested":"Interested","Demo booked":"Demo booked","Not interested":"Lost","Not a fit":"Lost","Do not contact":"Do not contact"};
+const ONB=[
+["sign","Signed agreement on file","Monthly price, start date and 12-month term.","You"],
+["kick","Kickoff call","Services, service area, hours, license number, insurance, logo and photos.","You"],
+["dom","Domain bought or connected","Their own web address, in their name.","Client approves"],
+["mail","Business email set up","An address on their domain, like office@.","Claude sets up"],
+["gbp","Google Business Profile claimed","The owner verifies it with Google.","Client"],
+["gbpf","Google profile filled in","Services, hours, photos, service area and first post.","Claude fills in"],
+["site","Website with quote form","Service pages, click-to-call, and a quote form that reaches their phone.","Claude builds"],
+["text","Missed-call text-back","Anyone who calls during a job gets a text within a minute.","Claude sets up"],
+["rev","Review requests","A text or email after each finished job asking for a Google review.","Claude sets up"],
+["fup","Estimate follow-ups","Reminders on open estimates until they're won or lost.","Claude sets up"],
+["portal","Client login page","Their own page with leads, calls and reviews.","Claude builds"],
+["inv1","First invoice sent","Recorded under Money.","You"]
+];
+const FIN=[
+["test","End-to-end test","Quote form, phone, texts and emails all reach the owner.","Together"],
+["live","Website live on their domain","Loads on phone and computer.","Claude checks"],
+["gmap","Google listing showing","Shows on Maps with hours, photos and the website link.","Claude checks"],
+["walk","Owner walkthrough","Show them their login page and how leads come in.","You"],
+["ok","Owner sign-off","They agree the setup is done.","Client"],
+["base","Starting numbers recorded","Google reviews, rating and monthly calls before launch.","You"],
+["d30","30-day check-in","What's working, what to change.","You"],
+["rep","First monthly report sent","Leads, calls, jobs and reviews for the month.","Claude drafts, you send"]
+];
+const CATS=["Advertising and marketing","Software and subscriptions","Domains and hosting","Phone and internet","Contract labor","Tools and equipment","Vehicle and fuel","Travel","Meals","Office supplies","Licenses and fees","Insurance","Legal and accounting","Bank and card fees","Other"];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=ymd(new Date());
+const thisMonth=today.slice(0,7);
+const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);return ymd(new Date(y,m-1,d+n))};
+const nice=s=>{if(!s)return"";const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d||1).toLocaleDateString(undefined,d?{month:"short",day:"numeric",year:y!==new Date().getFullYear()?"numeric":undefined}:{month:"short",year:"numeric"})};
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const money=n=>(n<0?"-$":"$")+Math.abs(num(n)).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:2});
+const uid=p=>p+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const safeUrl=u=>/^https:\/\//.test(u||"");
+
+let db=null,assets=null,downloads=null;
+let leads=[],touches=[],clients={},metrics=[],invoices=[],expenses=[];
+const loaded={leads:false};
+let view="hub",mview="inv",curLead=null,curCli=null,pendingCli=null,stageF="open",adding=false;
+const draft={},flashes={};
+const say=(el,t)=>{if(!el)return;flashes[el.id]=t;el.textContent=t;setTimeout(()=>{if(flashes[el.id]===t)delete flashes[el.id]},4000)};
+const applyFlash=()=>{for(const k in flashes){const el=$(k);if(el)el.textContent=flashes[k]}};
+const arr=v=>Array.isArray(v)?v:[];
+
+const dayTxt=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});$("today").textContent=dayTxt+". Every business you run, in one place.";
+
+/* ---------- email templates ---------- */
+const PKG={
+ "Starter":{price:300,steps:["kick","dom","mail","gbp","gbpf","site"]},
+ "Growth":{price:1200,steps:["kick","dom","mail","gbp","gbpf","site","fup"]},
+ "Full Service":{price:3000,steps:["kick","dom","mail","gbp","gbpf","site","fup","text","portal"]}
+};
+const STEP_TXT={
+ kick:"Kickoff call, where we go over your services, service area, hours, license, insurance, logo and photos.",
+ dom:"Your own domain name, registered in your name.",
+ mail:"Professional email on your domain.",
+ gbp:"Your Google Business Profile claimed. Google sends you a code to confirm you own the listing, so I'll need you for this one.",
+ gbpf:"Your Google profile filled out with your services, hours, photos and service area.",
+ site:"",
+ fup:"Automated follow-up email on every lead and quote.",
+ text:"An AI call inbox that answers and logs the calls you miss.",
+ portal:"Your own login page, with everything tracked in one place."
+};
+const SIGN="Kody\nOrange Route Systems";
+const OPTOUT='If this isn\'t for you, reply "no thanks" and I won\'t email again.';
+const pkgOf=l=>{const q=l.quote||{};if(PKG[q.package])return q.package;const m=num(q.monthly);return m===300?"Starter":m===1200?"Growth":"Full Service"};
+const biz=l=>{let n=String(l.name||"your shop").trim(),o;do{o=n;n=n.replace(/[,\s]+(LLC|L\.L\.C\.|Inc\.?|Co\.?|Corp\.?|Company)$/i,"").trim()}while(n!==o&&n);return n||String(l.name)};
+const hi=l=>"Hi "+(l.firstName?l.firstName:biz(l)+" team")+",";
+const priceTxt=p=>money(PKG[p].price)+" a month"+(p==="Full Service"?" on a 12-month partnership":"");
+function emailIntro(l){
+ const g=arr(l.gaps).slice(0,3);
+ const look=g.length?`When I looked up ${biz(l)}, a few things stood out:\n${g.map(x=>"• "+x).join("\n")}`:`I looked up ${biz(l)} and had a few ideas for getting more of your calls turned into booked jobs.`;
+ return {subject:"An idea for "+biz(l),body:`${hi(l)}
+
+I'm Kody, a union electrician from Orange County, Virginia, and I run Orange Route Systems. ${look}
+
+We take the office side off a shop's plate: your Google listing, your website and follow-up, and on Full Service, ads, scheduling, invoicing, bookkeeping and payroll too. There are three packages: Starter at $300 a month, Growth at $1,200 a month, and Full Service at $3,000 a month on a 12-month partnership. Could I walk you through it on a 15-minute call this week?
+
+${SIGN}
+${OPTOUT}`};
+}
+function emailFollow(l){
+ const p=pkgOf(l);
+ const step=p==="Starter"?"Starter at $300 a month gets your Google profile, domain, business email and a simple site set up, and you can add more any time.":`If ${p} at ${money(PKG[p].price)} a month is more than you want to take on right now, Starter at $300 a month gets your Google profile, domain, business email and a simple site set up, and you can move up any time.`;
+ return {subject:"Following up on our call",body:`${hi(l)}
+
+Thanks for talking with me about ${biz(l)}. I know the timing may not be right, so I'll keep this short.
+
+${step} If you'd like to pick it back up, just reply here and we'll find a time that works.
+
+${SIGN}
+${OPTOUT}`};
+}
+function emailWelcome(l,c){
+ c=c||clients[l.id]||{};const p=pkgOf(Object.assign({},l,{quote:Object.assign({},l.quote||{},c.package?{package:c.package}:{},c.monthly&&!(l.quote||{}).package&&!c.package?{monthly:c.monthly}:{})}));
+ const onb=c.onb||{},fin=c.fin||{};const mo=num(c.monthly)||num((l.quote||{}).monthly)||PKG[p].price;const setup=num(c.setup)||num((l.quote||{}).setup);
+ const keys=[...PKG[p].steps];let first=true;
+ const line=(txt,done)=>{let st;if(done)st="Done "+nice(done)+".";else if(first){st="Up next.";first=false}else st="Coming up.";return txt+" "+st};
+ const rows=keys.map(k=>line(k==="site"?(p==="Starter"?"A simple one-page site with your services and service area.":"Your custom website, with a quote request form that sends requests straight to you."):STEP_TXT[k],onb[k]));
+ rows.push(line("Launch check, where we test your phone, forms and email together before anything goes live.",fin.test));
+ const ongoing=p==="Full Service"?"\n\nOnce setup is done, we also run your monthly ad campaigns, lead generation, quoting and follow-up, scheduling, materials ordering, job and subcontractor tracking, invoicing, bookkeeping and payroll, with a monthly check-in and one real person to call.":"";
+ const when=onb.kick?"I'll let you know as each step goes live.":"On our kickoff call we'll set a date for each step, and I'll let you know as each one goes live.";
+ return {subject:"Welcome to Orange Route Systems, "+biz(l),body:`${hi(l)}
+
+Thank you for choosing Orange Route Systems. ${biz(l)} is signed up for ${p} at ${money(mo)} a month${p==="Full Service"?" on a 12-month partnership":""}${setup?", plus a "+money(setup)+" setup fee":""}. Your first invoice is coming in a separate email.
+
+Here's the order we set things up in, and where each step stands:
+${rows.map((r,i)=>(i+1)+". "+r).join("\n")}${ongoing}
+
+${when}
+
+${SIGN}`};
+}
+let emails={};
+function mailBlock(key,title,e,l,note){
+ emails[key]=e;
+ return `<h3>${esc(title)}</h3><p class="note">${esc(note)} Draft only, nothing is sent from here.${l.email?" To: "+esc(l.email):" No public email yet, so ask for one on the call."}</p><p><b>Subject:</b> ${esc(e.subject)}</p><pre>${esc(e.body)}</pre><p><button class="btn q s" data-cp="${esc(key)}" type="button">Copy email</button> <span id="cpn-${esc(key)}" class="note" role="status"></span></p>`;
+}
+function emailsFor(l){
+ emails={};const s=stageOf(l);
+ if(s==="Do not contact")return `<h3>Emails</h3><p class="note">Marked do not contact, so no emails are drafted.</p>`;
+ const all=[["intro","Intro email",emailIntro(l),"First outreach, offering the service."],["follow","Follow-up email",emailFollow(l),"After a call, if they haven't signed."],["welcome","Welcome email",emailWelcome(l),"Once they've signed: package, invoice and setup timeline."]];
+ const main=s==="New"?"intro":s==="Under contract"?"welcome":"follow";
+ const m=all.find(x=>x[0]===main),rest=all.filter(x=>x[0]!==main&&!(x[0]==="welcome"&&s!=="Under contract"));
+ let h=mailBlock(m[0],m[1]+" for this stage",m[2],l,m[3]);
+ if(rest.length||l.body)h+=`<details><summary>Other emails</summary>${rest.map(x=>mailBlock(x[0],x[1],x[2],l,x[3])).join("")}${l.body?mailBlock("old","Earlier custom draft",{subject:l.subject,body:l.body},l,"Written from this lead's research before the packages were set."):""}</details>`;
+ return h;
+}
+/* ---------- derived ---------- */
+const stageOf=l=>STAGES.includes(l.stage)?l.stage:"New";
+const isOpen=l=>OPEN.has(stageOf(l));
+const touchesFor=id=>touches.filter(t=>t.leadId===id).sort((a,b)=>(b.at||"").localeCompare(a.at||""));
+const cliList=()=>Object.values(clients).sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+const activeCli=()=>cliList().filter(c=>c.status!=="Ended");
+const mrr=()=>activeCli().reduce((t,c)=>t+num(c.monthly),0);
+const invStatus=i=>i.status==="Paid"?"Paid":i.status==="Void"?"Void":(i.status==="Sent"&&i.due&&i.due<today)?"Overdue":(i.status||"Draft");
+const unpaid=()=>invoices.filter(i=>i.status==="Sent").reduce((t,i)=>t+num(i.amount),0);
+const inFor=m=>invoices.filter(i=>i.status==="Paid"&&(i.paidOn||"").slice(0,m.length)===m).reduce((t,i)=>t+num(i.amount),0);
+const outFor=m=>expenses.filter(e=>(e.date||"").slice(0,m.length)===m).reduce((t,e)=>t+num(e.amount),0);
+const cliName=id=>{const c=clients[id];if(c)return c.name;const l=leads.find(x=>x.id===id);return l?l.name:""};
+const parseSize=s=>{const m=/(\d[\d,]*)\s+Google reviews?\s*\(([\d.]+)\)/i.exec(s||"");return m?{reviews:Number(m[1].replace(/,/g,"")),rating:Number(m[2])}:{}};
+
+/* ---------- header figures ---------- */
+function figs(){
+ $("fOpen").textContent=loaded.leads?leads.filter(isOpen).length:"–";
+ $("fDue").textContent=loaded.leads?leads.filter(l=>isOpen(l)&&l.followUp&&l.followUp<=today).length:"–";
+ $("fMrr").textContent=money(mrr());
+ $("fUnpaid").textContent=money(unpaid());
+ $("fNet").textContent=money(inFor(thisMonth)-outFor(thisMonth));
+ $("hOpen").textContent=$("fOpen").textContent;$("hMrr").textContent=$("fMrr").textContent;$("hNet").textContent=$("fNet").textContent;
+ $("hCli").textContent=loaded.leads?Object.keys(clients).length:"–";
+}
+
+/* ---------- today ---------- */
+function actions(){
+ const out=[];
+ leads.filter(isOpen).forEach(l=>{if(l.followUp&&l.followUp<=today){const late=l.followUp<today;out.push({go:"lead",id:l.id,k:late?"Overdue":"Follow up",late,b:l.name,s:(l.city?l.city+", "+(l.state||""):"")+(l.phone?" · "+l.phone:""),w:(l.nextStep||("Last: "+(l.lastOutcome||stageOf(l))))+(late?" · was due "+nice(l.followUp):""),o:late?0:1,d:l.followUp})}});
+ invoices.forEach(i=>{if(invStatus(i)==="Overdue")out.push({go:"money",id:i.id,k:"Unpaid",late:true,b:(i.number||"Invoice")+" · "+(cliName(i.clientId)||i.billTo||""),s:money(i.amount),w:"Was due "+nice(i.due),o:0,d:i.due})});
+ activeCli().forEach(c=>{if(c.status==="Live")return;const n=ONB.find(t=>!(c.onb||{})[t[0]]);if(n)out.push({go:"client",id:c.id,k:"Client setup",late:false,b:c.name,s:n[3],w:"Next: "+n[1],o:2,d:""})});
+ leads.filter(l=>stageOf(l)==="New"&&!l.followUp).sort((a,b)=>(a.priority||99)-(b.priority||99)).slice(0,5).forEach(l=>out.push({go:"lead",id:l.id,k:"New lead",late:false,b:l.name,s:(l.city||"")+(l.state?", "+l.state:"")+(l.phone?" · "+l.phone:""),w:l.opener||l.breakdown||"",o:3,d:""}));
+ return out.sort((a,b)=>a.o-b.o||(a.d||"").localeCompare(b.d||""));
+}
+function renderToday(){
+ if(!loaded.leads)return;
+ const a=actions();
+ $("acts").innerHTML=a.length?a.map(x=>`<button class="act" data-go="${x.go}" data-id="${esc(x.id)}"><span class="k ${x.late?"late":""}">${esc(x.k)}</span><span><b>${esc(x.b)}</b><small>${esc(x.s)}</small><br><small>${esc(x.w)}</small></span></button>`).join(""):'<div class="msg">Nothing waiting today.</div>';
+ const cnt=STAGES.map(s=>[s,leads.filter(l=>stageOf(l)===s).length]);
+ const mx=Math.max(1,...cnt.map(c=>c[1]));
+ $("funnel").innerHTML=cnt.map(([s,n])=>`<div class="r"><span>${esc(s)}</span><span class="t"><i style="width:${n/mx*100}%"></i></span><span class="v">${n}</span></div>`).join("");
+ const signed=leads.filter(l=>stageOf(l)==="Under contract").length,worked=leads.filter(l=>stageOf(l)!=="New").length;
+ $("conv").textContent=worked?`${worked} of ${leads.length} leads contacted so far, ${signed} signed.`:`${leads.length} leads, none contacted yet. Log a call on any lead to start the count.`;
+ const ms=[];for(let k=5;k>=0;k--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-k);ms.push(ymd(d).slice(0,7))}
+ const rows=ms.map(m=>[m,inFor(m),outFor(m)]);const mm=Math.max(1,...rows.flatMap(r=>[r[1],r[2]]));
+ $("months").innerHTML=rows.some(r=>r[1]||r[2])?rows.map(([m,i,o])=>`<div class="r"><span>${esc(nice(m))}</span><span class="two"><span class="t"><i class="in" style="width:${i/mm*100}%"></i></span><span class="t"><i style="width:${o/mm*100}%"></i></span></span><span class="v">${money(i-o)}</span></div>`).join(""):'<div class="msg">No paid invoices or receipts yet. Add them under Money and they show here by month.</div>';
+ const cl=activeCli();
+ $("cliSum").innerHTML=cl.length?cl.map(c=>{const n=ONB.filter(t=>(c.onb||{})[t[0]]).length;return `<button class="act" data-go="client" data-id="${esc(c.id)}"><span class="k ${c.status==="Live"?"ok":""}">${esc(c.status||"Onboarding")}</span><span><b>${esc(c.name)}</b><small>${money(c.monthly)} a month · setup ${n} of ${ONB.length}</small></span></button>`}).join(""):'<div class="msg">No clients yet. When a lead signs, open it under Leads and press "Signed: start onboarding".</div>';
+}
+
+/* ---------- leads ---------- */
+function stageChips(){
+ const opts=[["open","Open"],...STAGES.map(s=>[s,s]),["all","All"]];
+ $("stageChips").innerHTML=opts.map(([v,t])=>{const n=v==="open"?leads.filter(isOpen).length:v==="all"?leads.length:leads.filter(l=>stageOf(l)===v).length;return `<button class="chip" data-s="${esc(v)}" aria-pressed="${v===stageF}">${esc(t)} ${n}</button>`}).join("");
+ const sts=[...new Set(leads.map(l=>l.state).filter(Boolean))].sort();const cur=$("st").value;
+ $("st").innerHTML='<option value="">All states</option>'+sts.map(s=>`<option${s===cur?" selected":""}>${esc(s)}</option>`).join("");
+}
+function filtered(){
+ const q=$("q").value.trim().toLowerCase(),st=$("st").value;
+ return leads.filter(l=>(stageF==="all"||(stageF==="open"?isOpen(l):stageOf(l)===stageF))&&(!st||l.state===st)&&(!q||[l.name,l.city,l.state,l.trade,l.owner].join(" ").toLowerCase().includes(q)))
+  .sort((a,b)=>{const fa=a.followUp||"9999",fb=b.followUp||"9999";return fa.localeCompare(fb)||(a.priority||99)-(b.priority||99)||(a.name||"").localeCompare(b.name||"")});
+}
+function renderList(){
+ if(!loaded.leads)return;
+ stageChips();
+ const f=filtered();
+ if(!leads.length){$("list").innerHTML='<div class="msg">No leads yet. Add one, or switch on the lead finder.</div>';return}
+ if(!f.length){$("list").innerHTML='<div class="msg">No leads match.</div>';return}
+ $("list").innerHTML=f.map(l=>{const s=stageOf(l);const due=l.followUp&&isOpen(l)?(l.followUp<today?`<span class="tag" style="background:var(--bad);color:var(--bg)">Overdue ${esc(nice(l.followUp))}</span>`:`<span class="tag">Follow up ${esc(nice(l.followUp))}</span>`):"";return `<button class="row" data-id="${esc(l.id)}" aria-current="${l.id===curLead}"><b>${esc(l.name)}</b><small>${esc([l.city,l.state].filter(Boolean).join(", "))}${l.trade?" · "+esc(l.trade):""}${l.fit?" · "+esc(l.fit)+" fit":""}</small><br><span class="tag ${s==="Under contract"?"ok":OPEN.has(s)?"":"dim"}">${esc(s)}</span>${due}</button>`}).join("");
+}
+function leadForm(){
+ return `<h2>Add a lead</h2>
+<form class="f" id="newL">
+<label class="full">Company name<input id="nName" required autocomplete="off"></label>
+<label>Trade<input id="nTrade" placeholder="Electrical, plumbing, HVAC…" autocomplete="off"></label>
+<label>Owner or contact<input id="nOwner" autocomplete="off"></label>
+<label>Town<input id="nCity" autocomplete="off"></label>
+<label>State<input id="nState" maxlength="2" autocomplete="off"></label>
+<label>Phone<input id="nPhone" type="tel" autocomplete="off"></label>
+<label>Email<input id="nEmail" type="email" autocomplete="off"></label>
+<label class="full">Website<input id="nWeb" type="url" placeholder="https://" autocomplete="off"></label>
+<label class="full">Notes<textarea id="nNotes"></textarea></label>
+<div class="full"><button class="btn" type="submit">Save lead</button> <button class="btn q" type="button" id="nCancel">Cancel</button> <span class="note" id="nMsg" role="status"></span></div>
+</form>`;
+}
+function renderDetail(){
+ if(adding){$("detail").innerHTML=leadForm();bindNew();return}
+ const l=leads.find(x=>x.id===curLead);
+ if(!l){$("detail").innerHTML='<p class="note">Pick a lead to see it.</p>';return}
+ const s=stageOf(l),h=touchesFor(l.id),d=draft[l.id]||{},q=l.quote||{};
+ const host=l.website?l.website.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""):"";
+ const web=!l.website?"None found":safeUrl(l.website)?`<a href="${esc(l.website)}" target="_blank" rel="noopener">${esc(host)}</a>`:esc(host);
+ const g=l.reviews!=null||l.rating!=null?`${esc(l.reviews??"?")} reviews${l.rating!=null?", "+esc(l.rating)+" stars":""}`:"";
+ const total=num(q.setup)+num(q.monthly)*num(q.term||12);
+ $("detail").innerHTML=`
+<h2>${esc(l.name)}</h2>
+<p><span class="tag ${s==="Under contract"?"ok":OPEN.has(s)?"":"dim"}">${esc(s)}</span>${l.source?`<span class="tag dim">${esc(l.source)}</span>`:""}</p>
+<div class="meta">
+<div><i>Where</i>${esc([l.city,l.state].filter(Boolean).join(", ")||"Not set")}</div>
+<div><i>Phone</i>${l.phone?esc(l.phone):"Not found yet"}</div>
+<div><i>Who to ask for</i>${esc(l.owner||"Not known")}</div>
+<div><i>Size</i>${esc(l.size||g||"Not known")}</div>
+<div><i>Website</i>${web}</div>
+<div><i>Public email</i>${l.email?esc(l.email):"None listed"}</div>
+${l.trade?`<div><i>Trade</i>${esc(l.trade)}</div>`:""}
+</div>
+${l.opener?`<div class="say"><i>Say this first</i>${esc(l.opener)}</div>`:""}
+<h3>Stage and next step</h3>
+<form class="f three" id="stF">
+<label>Stage<select id="sSt">${STAGES.map(x=>`<option${x===s?" selected":""}>${esc(x)}</option>`).join("")}</select></label>
+<label>Follow up on<input id="sFu" type="date" value="${esc(l.followUp||"")}"></label>
+<label>Next step<input id="sNx" value="${esc(l.nextStep||"")}" autocomplete="off"></label>
+<label>First name for emails<input id="sFn" value="${esc(l.firstName||"")}" autocomplete="off" placeholder="Owner or contact"></label>
+<div class="full"><button class="btn s" type="submit">Save</button> <span class="note" id="sMsg" role="status"></span></div>
+</form>
+<h3>Log a call or email</h3>
+<form class="f" id="tF">
+<label>Type<select id="tK">${KINDS.map(x=>`<option${d.k===x?" selected":""}>${esc(x)}</option>`).join("")}</select></label>
+<label>Outcome<select id="tO">${OUT.map(x=>`<option${d.o===x?" selected":""}>${esc(x)}</option>`).join("")}</select></label>
+<label>Follow up on<input id="tF2" type="date" value="${esc(d.f||"")}"></label>
+<label>Next step<input id="tNx" value="${esc(d.x||"")}" autocomplete="off"></label>
+<label class="full">Notes<textarea id="tN" placeholder="Who you talked to, what they said">${esc(d.n||"")}</textarea></label>
+<div class="full"><button class="btn" type="submit">Save</button> <span class="note" id="tMsg" role="status"></span></div>
+</form>
+${h.length?`<ul class="hist">${h.map(t=>`<li><b>${esc(t.kind||"Call")}: ${esc(t.outcome)}</b>${t.followUp?` · follow up ${esc(nice(t.followUp))}`:""}${t.notes?"<br>"+esc(t.notes):""}<br><small>${esc(new Date(t.at).toLocaleString())}</small></li>`).join("")}</ul>`:'<p class="note">Nothing logged yet.</p>'}
+<h3>Quote</h3>
+<form class="f three" id="qF">
+<label>Package<select id="qP"><option value="">Not picked</option>${Object.keys(PKG).map(k=>`<option${q.package===k?" selected":""}>${esc(k)}</option>`).join("")}</select></label>
+<label>Setup fee ($)<input id="qS" type="number" inputmode="decimal" min="0" step="1" value="${esc(q.setup??"")}"></label>
+<label>Monthly ($)<input id="qM" type="number" inputmode="decimal" min="0" step="1" value="${esc(q.monthly??"")}"></label>
+<label>Months<input id="qT" type="number" inputmode="numeric" min="1" step="1" value="${esc(q.term??12)}"></label>
+<label>Sent on<input id="qD" type="date" value="${esc(q.sentOn||"")}"></label>
+<div class="full"><button class="btn s" type="submit">Save quote</button> ${s!=="Under contract"?'<button class="btn s q" type="button" id="won">Signed: start onboarding</button>':`<button class="btn s q" type="button" data-go="client" data-id="${esc(l.id)}">Open client</button>`} <span class="note" id="qMsg" role="status"></span></div>
+</form>
+<p class="note">${total?`Contract value ${money(total)}. `:""}Packages: Starter $300 a month, Growth $1,200 a month, Full Service $3,000 a month on a 12-month partnership. Picking one fills in the monthly price.</p>
+${l.breakdown?`<h3>The company</h3><p>${esc(l.breakdown)}</p>`:""}${l.services?`<p class="note">${esc(l.services)}</p>`:""}
+${arr(l.gaps).length?`<h3>Gaps found</h3><ul class="gaps">${arr(l.gaps).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+${arr(l.points).length?`<h3>Talking points</h3><ul>${arr(l.points).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+${emailsFor(l)}
+${l.notes?`<h3>Notes</h3><p>${esc(l.notes)}</p>`:""}
+${arr(l.sources).length?`<h3>Sources</h3><ul class="note">${arr(l.sources).map(x=>safeUrl(x)?`<li><a href="${esc(x)}" target="_blank" rel="noopener">${esc(x)}</a></li>`:`<li>${esc(x)}</li>`).join("")}</ul>`:""}`;
+ bindDetail(l);
+}
+function bindDetail(l){
+ $("stF").addEventListener("submit",async e=>{e.preventDefault();const m=$("sMsg");if(!db){m.textContent="Saving isn't available right now.";return}
+  m.textContent="Saving…";try{await db.doc("leads/"+l.id).update({stage:$("sSt").value,followUp:$("sFu").value||"",nextStep:$("sNx").value.trim(),firstName:$("sFn").value.trim(),updated:new Date().toISOString()});say(m,"Saved.")}catch(err){m.textContent="Couldn't save. Try again."}});
+ ["tK","tO","tF2","tN","tNx"].forEach(k=>$(k).addEventListener("input",()=>{draft[l.id]={k:$("tK").value,o:$("tO").value,f:$("tF2").value,n:$("tN").value,x:$("tNx").value}}));
+ $("tF").addEventListener("submit",async e=>{e.preventDefault();const m=$("tMsg");if(!db){m.textContent="Saving isn't available right now.";return}
+  const kind=$("tK").value,outcome=$("tO").value,at=new Date().toISOString(),fu=$("tF2").value||"",nx=$("tNx").value.trim();
+  const rec={leadId:l.id,kind,outcome,followUp:fu,notes:$("tN").value.trim(),at};
+  let st=stageOf(l);if(OUT2STAGE[outcome])st=OUT2STAGE[outcome];else if(st==="New"&&outcome!=="Note only")st="Contacted";
+  const up={stage:st,lastOutcome:outcome,lastTouch:at,updated:at};if(fu)up.followUp=fu;else if(!OPEN.has(st))up.followUp="";if(nx)up.nextStep=nx;
+  m.textContent="Saving…";
+  try{await db.doc("touches/"+uid(l.id)).set(rec);await db.doc("leads/"+l.id).update(up);delete draft[l.id];say(m,"Saved.")}catch(err){m.textContent="Couldn't save. Try again."}});
+ $("qF").addEventListener("submit",async e=>{e.preventDefault();const m=$("qMsg");if(!db){m.textContent="Saving isn't available right now.";return}
+  const q={package:$("qP").value||"",setup:$("qS").value===""?null:num($("qS").value),monthly:$("qM").value===""?null:num($("qM").value),term:num($("qT").value)||12,sentOn:$("qD").value||""};
+  const up={quote:q,updated:new Date().toISOString()};if(q.sentOn&&OPEN.has(stageOf(l)))up.stage="Quote sent";
+  m.textContent="Saving…";try{await db.doc("leads/"+l.id).update(up);say(m,"Saved.")}catch(err){m.textContent="Couldn't save. Try again."}});
+ const w=$("won");if(w)w.addEventListener("click",()=>startClient(l));
+ $("qP").addEventListener("change",()=>{const p=PKG[$("qP").value];const cur=num($("qM").value);if(p&&(!cur||Object.values(PKG).some(x=>x.price===cur)))$("qM").value=p.price});
+}
+async function startClient(l){
+ const m=$("qMsg");if(!db){m.textContent="Saving isn't available right now.";return}
+ const mo=$("qM").value===""?num((l.quote||{}).monthly):num($("qM").value);
+ if(!mo){m.textContent="Enter the monthly price first, then press Signed again.";$("qM").focus();return}
+ const base=Object.assign({},parseSize(l.size));if(l.reviews!=null)base.reviews=num(l.reviews);if(l.rating!=null)base.rating=num(l.rating);
+ const c={id:l.id,leadId:l.id,name:l.name,city:l.city||"",state:l.state||"",trade:l.trade||"",phone:l.phone||"",website:l.website||"",package:$("qP").value||pkgOf({quote:{monthly:mo}}),monthly:mo,setup:num($("qS").value),term:num($("qT").value)||12,startDate:today,status:"Onboarding",onb:{sign:today},fin:{},baseline:base,created:new Date().toISOString()};
+ m.textContent="Saving…";
+ try{if(!clients[l.id])await db.doc("clients/"+l.id).set(c);await db.doc("leads/"+l.id).update({stage:"Under contract",followUp:"",updated:new Date().toISOString()});m.textContent="Saved. Opening the client…";curCli=l.id;pendingCli=l.id;setTimeout(()=>go("clients"),400)}catch(err){m.textContent="Couldn't save. Try again."}
+}
+function bindNew(){
+ $("nCancel").addEventListener("click",()=>{adding=false;renderDetail()});
+ $("newL").addEventListener("submit",async e=>{e.preventDefault();const m=$("nMsg");if(!db){m.textContent="Saving isn't available right now.";return}
+  const name=$("nName").value.trim();if(!name)return;
+  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)+"-"+Math.random().toString(36).slice(2,6);
+  const web=$("nWeb").value.trim();
+  const rec={name,trade:$("nTrade").value.trim(),owner:$("nOwner").value.trim(),city:$("nCity").value.trim(),state:$("nState").value.trim().toUpperCase(),phone:$("nPhone").value.trim(),email:$("nEmail").value.trim(),website:web,notes:$("nNotes").value.trim(),stage:"New",source:"Added by hand",addedOn:today,priority:50,followUp:"",updated:new Date().toISOString()};
+  m.textContent="Saving…";try{await db.doc("leads/"+id).set(rec);adding=false;curLead=id;stageF="open";m.textContent="";renderList();renderDetail()}catch(err){m.textContent="Couldn't save. Try again."}});
+ $("nName").focus();
+}
+
+/* ---------- clients ---------- */
+function renderClients(){
+ if(!loaded.leads)return;
+ const cl=cliList();
+ if(!cl.length){$("cliChips").innerHTML="";$("cliBody").innerHTML=`<div class="box"><h2>No clients yet</h2><p>When a lead signs, open it under Leads, enter the monthly price in its quote and press <b>Signed: start onboarding</b>. It shows up here with both checklists.</p><h3>Setup checklist for every new client</h3><ul class="chk">${ONB.map(t=>`<li><span><b>${esc(t[1])}</b> <span class="who">${esc(t[3])}</span><small>${esc(t[2])}</small></span></li>`).join("")}</ul><h3>Completion checklist</h3><ul class="chk">${FIN.map(t=>`<li><span><b>${esc(t[1])}</b> <span class="who">${esc(t[3])}</span><small>${esc(t[2])}</small></span></li>`).join("")}</ul></div>`;return}
+ if(pendingCli&&clients[pendingCli])pendingCli=null;
+ if(!curCli||(!clients[curCli]&&curCli!==pendingCli))curCli=cl[0].id;
+ if(!clients[curCli])return;
+ $("cliChips").innerHTML=cl.map(c=>`<button class="chip" data-c="${esc(c.id)}" aria-pressed="${c.id===curCli}">${esc(c.name)}</button>`).join("");
+ const f=document.activeElement;if(f&&$("cliBody").contains(f)&&f.tagName!=="BUTTON"&&f.type!=="checkbox")return;
+ const c=clients[curCli],onb=c.onb||{},fin=c.fin||{};
+ const no=ONB.filter(t=>onb[t[0]]).length,nf=FIN.filter(t=>fin[t[0]]).length;
+ const ms=metrics.filter(x=>x.clientId===c.id).sort((a,b)=>(a.month||"").localeCompare(b.month||""));
+ const last=ms[ms.length-1],b=c.baseline||{};
+ const ci=invoices.filter(i=>i.clientId===c.id&&i.status!=="Void");
+ const billed=ci.reduce((t,i)=>t+num(i.amount),0),paid=ci.filter(i=>i.status==="Paid").reduce((t,i)=>t+num(i.amount),0);
+ const mx=Math.max(1,...ms.map(x=>num(x.leads)));
+ const cmp=(label,a,z)=>`<div><i>${esc(label)}</i>${a!=null&&a!==""?esc(a):"–"} → ${z!=null&&z!==""?esc(z):"–"}</div>`;
+ const chk=(list,st,key)=>`<ul class="chk">${list.map(t=>`<li><input type="checkbox" id="k-${key}-${t[0]}" data-k="${key}" data-t="${t[0]}"${st[t[0]]?" checked":""}><label for="k-${key}-${t[0]}"><b>${esc(t[1])}</b> <span class="who">${esc(t[3])}</span><small>${esc(t[2])}${st[t[0]]?" Done "+esc(nice(st[t[0]]))+".":""}</small></label></li>`).join("")}</ul>`;
+ $("cliBody").innerHTML=`
+<div class="box">
+<h2>${esc(c.name)}</h2>
+<div class="meta">
+<div><i>Where</i>${esc([c.city,c.state].filter(Boolean).join(", "))}</div>
+<div><i>Started</i>${esc(nice(c.startDate))}</div>
+<div><i>Monthly</i>${money(c.monthly)}${num(c.setup)?" plus "+money(c.setup)+" setup":""}</div>
+<div><i>Contract value</i>${money(num(c.setup)+num(c.monthly)*num(c.term||12))} over ${esc(c.term||12)} months</div>
+<div><i>Billed so far</i>${money(billed)}, ${money(paid)} paid</div>
+<div><label class="note" for="cSt">Status</label><br><select id="cSt">${["Onboarding","Live","Paused","Ended"].map(x=>`<option${x===(c.status||"Onboarding")?" selected":""}>${x}</option>`).join("")}</select> <span class="note" id="cStM" role="status"></span></div>
+</div>
+<button class="btn s q" type="button" id="cInv">New invoice for this client</button>
+</div>
+<div class="cols">
+<div class="box"><h2>Setup</h2><p class="note">${no} of ${ONB.length} done</p><div class="bar"><i style="width:${no/ONB.length*100}%"></i></div>${chk(ONB,onb,"onb")}</div>
+<div class="box"><h2>Completion</h2><p class="note">${nf} of ${FIN.length} done</p><div class="bar"><i style="width:${nf/FIN.length*100}%"></i></div>${chk(FIN,fin,"fin")}<p class="note" id="kMsg" role="status"></p></div>
+</div>
+<div class="box" id="welBox"></div>
+<div class="box">
+<h2>Results</h2>
+${ms.length?`<div class="meta">${cmp("Google reviews, start → latest",b.reviews,last.reviews)}${cmp("Google rating, start → latest",b.rating,last.rating)}</div>
+<div class="bars">${ms.map(x=>`<div class="r"><span>${esc(nice(x.month))}</span><span class="t"><i style="width:${num(x.leads)/mx*100}%"></i></span><span class="v">${num(x.leads)} leads</span></div>`).join("")}</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Month</th><th class="n">Leads</th><th class="n">Calls answered</th><th class="n">Missed</th><th class="n">Jobs booked</th><th class="n">Job revenue</th><th class="n">Reviews</th></tr></thead><tbody>${ms.map(x=>`<tr><td>${esc(nice(x.month))}</td><td class="n">${num(x.leads)}</td><td class="n">${num(x.calls)}</td><td class="n">${num(x.missed)}</td><td class="n">${num(x.jobs)}</td><td class="n">${money(x.revenue)}</td><td class="n">${x.reviews??""}</td></tr>`).join("")}</tbody></table></div>`
+:`<p class="note">No months logged yet.${b.reviews!=null?` At signing they had ${esc(b.reviews)} Google reviews${b.rating!=null?" at "+esc(b.rating)+" stars":""}.`:""} Add the first month once their system is live.</p>`}
+<h3>Add or update a month</h3>
+<form class="f three" id="mF">
+<label>Month<input id="mMo" type="month" value="${esc(thisMonth)}" required></label>
+<label>New leads<input id="mL" type="number" inputmode="numeric" min="0"></label>
+<label>Calls answered<input id="mC" type="number" inputmode="numeric" min="0"></label>
+<label>Missed calls<input id="mX" type="number" inputmode="numeric" min="0"></label>
+<label>Jobs booked<input id="mJ" type="number" inputmode="numeric" min="0"></label>
+<label>Job revenue ($)<input id="mR" type="number" inputmode="decimal" min="0"></label>
+<label>Google reviews (total)<input id="mV" type="number" inputmode="numeric" min="0"></label>
+<label>Google rating<input id="mG" type="number" inputmode="decimal" min="0" max="5" step="0.1"></label>
+<div><br><button class="btn" type="submit">Save month</button></div>
+<p class="note full" id="mMsg" role="status"></p>
+</form>
+</div>`;
+ {const l=leads.find(x=>x.id===c.leadId)||c;const e=emailWelcome(l,c);const keep=emails;emails=Object.assign({},keep);$("welBox").innerHTML=mailBlock("welcome-c","Welcome email",e,l,"Package, invoice and setup timeline. Updates as you tick the setup checklist.").replace("<h3>","<h2>").replace("</h3>","</h2>")}
+ bindClient(c);
+}
+function bindClient(c){
+ $("cSt").addEventListener("change",async e=>{const m=$("cStM");if(!db){m.textContent="Saving isn't available.";return}m.textContent="Saving…";try{await db.doc("clients/"+c.id).update({status:e.target.value});say(m,"Saved.")}catch(err){m.textContent="Couldn't save."}});
+ $("cInv").addEventListener("click",()=>{go("money");mv("inv");fillInv();$("iCli").value=c.id;$("iMemo").value="";$("iAmt").value=c.monthly||"";$("iAmt").focus()});
+ $("mF").addEventListener("submit",async e=>{e.preventDefault();const m=$("mMsg");if(!db){m.textContent="Saving isn't available.";return}
+  const mo=$("mMo").value;if(!mo)return;const v=id=>$(id).value===""?null:num($(id).value);
+  const rec={clientId:c.id,month:mo,leads:v("mL"),calls:v("mC"),missed:v("mX"),jobs:v("mJ"),revenue:v("mR"),reviews:v("mV"),rating:v("mG"),updated:new Date().toISOString()};
+  m.textContent="Saving…";try{await db.doc("metrics/"+c.id+"-"+mo).set(rec);say(m,"Saved.")}catch(err){m.textContent="Couldn't save."}});
+}
+async function tick(key,t,on){
+ const c=clients[curCli],m=$("kMsg");if(!db||!c){if(m)m.textContent="Saving isn't available right now.";return}
+ const st=Object.assign({},c[key]||{});if(on)st[t]=today;else delete st[t];
+ const up={[key]:st};
+ if(key==="fin"&&on&&t==="ok"&&c.status!=="Live")up.status="Live";
+ try{await db.doc("clients/"+c.id).update(up);if(m)say(m,"Saved.")}catch(err){if(m)m.textContent="Couldn't save. Try again."}
+}
+
+/* ---------- money ---------- */
+function cliOptions(sel,blank){return (blank?`<option value="">${esc(blank)}</option>`:"")+cliList().map(c=>`<option value="${esc(c.id)}"${c.id===sel?" selected":""}>${esc(c.name)}</option>`).join("")}
+function nextNum(){const y=today.slice(0,4);const n=invoices.map(i=>{const m=new RegExp("^ORS-"+y+"-(\\d+)$").exec(i.number||"");return m?Number(m[1]):0});return "ORS-"+y+"-"+pad(Math.max(0,...n)+1).padStart(3,"0")}
+function fillInv(){
+ const cur=$("iCli").value;$("iCli").innerHTML=cliOptions(cur,"Not a client yet");
+ if(!$("iNum").value)$("iNum").value=nextNum();
+ if(!$("iDate").value)$("iDate").value=today;
+ if(!$("iDue").value)$("iDue").value=addDays(today,14);
+}
+function renderInv(){
+ const f=document.activeElement;if(!(f&&$("invF").contains(f)))fillInv();
+ const rows=[...invoices].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ $("invList").innerHTML=rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>Number</th><th>Client</th><th class="n">Amount</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(i=>{const s=invStatus(i);return `<tr><td>${esc(i.number)}<br><small class="note">${esc(i.memo)}</small></td><td>${esc(cliName(i.clientId)||i.billTo||"")}</td><td class="n">${money(i.amount)}</td><td>${esc(nice(i.due))}</td><td><span class="pill ${s==="Paid"?"paid":s==="Overdue"?"late":s==="Sent"?"sent":""}">${esc(s)}${s==="Paid"&&i.paidOn?" "+esc(nice(i.paidOn)):""}</span></td><td>${s==="Draft"?`<button class="btn s q" data-i="sent" data-id="${esc(i.id)}">Mark sent</button> `:""}${s==="Sent"||s==="Overdue"||s==="Draft"?`<button class="btn s q" data-i="paid" data-id="${esc(i.id)}">Mark paid</button> `:""}<button class="btn s q" data-i="copy" data-id="${esc(i.id)}">Copy</button>${s!=="Paid"&&s!=="Void"?` <button class="btn s q" data-i="void" data-id="${esc(i.id)}">Void</button>`:""}</td></tr>`}).join("")}</tbody></table></div><p class="note" id="invMsg" role="status"></p>`:'<div class="msg">No invoices yet.</div>';
+}
+function invText(i){return `Invoice ${i.number}\nDate: ${nice(i.date)}\nDue: ${nice(i.due)}\nBill to: ${cliName(i.clientId)||i.billTo||""}\n\n${i.memo||"Services"}: ${money(i.amount)}\n\nTotal due: ${money(i.amount)}\n\nOrange Route Systems`}
+function renderExp(){
+ const f=document.activeElement;
+ if(!(f&&$("expF").contains(f))){const cur=$("eCli").value;$("eCli").innerHTML=cliOptions(cur,"None");if(!$("eDate").value)$("eDate").value=today}
+ $("eFileL").hidden=!assets;
+ const rows=[...expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ $("expList").innerHTML=rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Paid to</th><th>Category</th><th class="n">Amount</th><th>Receipt</th><th></th></tr></thead><tbody>${rows.map(e=>`<tr><td>${esc(nice(e.date))}</td><td>${esc(e.vendor)}${e.note?`<br><small class="note">${esc(e.note)}</small>`:""}${e.clientId?`<br><small class="note">For ${esc(cliName(e.clientId))}</small>`:""}</td><td>${esc(e.category)}</td><td class="n">${money(e.amount)}</td><td>${e.receiptId?`<a href="/_blob/${encodeURIComponent(e.receiptId)}" target="_blank" rel="noopener">View</a>`:'<span class="note">None</span>'}</td><td><button class="btn s q" data-x="${esc(e.id)}">Delete</button></td></tr>`).join("")}</tbody></table></div><p class="note" id="expMsg" role="status"></p>`:'<div class="msg">No receipts yet. Add your first one above, like a domain, software or a tank of gas for a sales visit.</div>';
+}
+function renderBooks(){
+ const ys=new Set([today.slice(0,4)]);invoices.forEach(i=>i.paidOn&&ys.add(i.paidOn.slice(0,4)));expenses.forEach(e=>e.date&&ys.add(e.date.slice(0,4)));
+ const cur=$("yr").value||today.slice(0,4);
+ $("yr").innerHTML=[...ys].sort().reverse().map(y=>`<option${y===cur?" selected":""}>${y}</option>`).join("");
+ const y=$("yr").value;
+ const ti=inFor(y),to=outFor(y);
+ $("ytdT").textContent=y===today.slice(0,4)?"Year to date":y;
+ $("ytd").innerHTML=`<div class="big">${money(ti-to)}</div><p>net: ${money(ti)} in, ${money(to)} out</p>`;
+ const ms=[];for(let m=1;m<=12;m++){const k=y+"-"+pad(m);if(k>thisMonth)break;ms.push([k,inFor(k),outFor(k)])}
+ $("byMonth").innerHTML=`<div class="scroll"><table><thead><tr><th>Month</th><th class="n">In</th><th class="n">Out</th><th class="n">Net</th></tr></thead><tbody>${ms.reverse().map(([k,i,o])=>`<tr><td>${esc(nice(k))}</td><td class="n">${money(i)}</td><td class="n">${money(o)}</td><td class="n">${money(i-o)}</td></tr>`).join("")}</tbody></table></div>`;
+ const bc=CATS.map(c=>[c,expenses.filter(e=>e.category===c&&(e.date||"").startsWith(y)).reduce((t,e)=>t+num(e.amount),0)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ const mx=Math.max(1,...bc.map(x=>x[1]));
+ $("byCat").innerHTML=bc.length?bc.map(([c,v])=>`<div class="r"><span>${esc(c)}</span><span class="t"><i style="width:${v/mx*100}%"></i></span><span class="v">${money(v)}</span></div>`).join(""):'<div class="msg">No expenses this year yet.</div>';
+ $("csvInv").hidden=$("csvExp").hidden=false;
+}
+const csvCell=v=>{const s=String(v??"");return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+const toCsv=rows=>rows.map(r=>r.map(csvCell).join(",")).join("\n")+"\n";
+async function exportCsv(kind){
+ const y=$("yr").value,m=$("csvMsg");
+ const rows=kind==="inv"?[["Number","Client","Date","Due","Amount","Status","Paid on","For"],...invoices.filter(i=>(i.date||"").startsWith(y)||(i.paidOn||"").startsWith(y)).map(i=>[i.number,cliName(i.clientId)||i.billTo,i.date,i.due,num(i.amount).toFixed(2),invStatus(i),i.paidOn||"",i.memo])]
+  :[["Date","Paid to","Category","Amount","Paid with","Client","Note","Receipt attached"],...expenses.filter(e=>(e.date||"").startsWith(y)).map(e=>[e.date,e.vendor,e.category,num(e.amount).toFixed(2),e.pay,cliName(e.clientId),e.note,e.receiptId?"Yes":"No"])];
+ const text=toCsv(rows),name=`orange-route-${kind==="inv"?"invoices":"expenses"}-${y}.csv`;
+ if(downloads){try{await downloads.save({filename:name,data:text});m.textContent="Saved "+name+".";return}catch(e){if(e&&e.code==="declined"){m.textContent="";return}}}
+ try{await navigator.clipboard.writeText(text);m.textContent="Copied as CSV. Paste it into a spreadsheet."}catch(e){m.textContent="Couldn't save or copy here."}
+}
+
+/* ---------- snapshot of the other businesses ---------- */
+let SNAP=null; // loaded after sign-in from the owner-only metrics row "hub-snapshot"
+function snapAt(){if(!SNAP)return"";const d=new Date(SNAP.asOf);return d.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
+function wfRow(w){return `<li><span class="pill ${w.on?"on":"off"}">${w.on?"On":"Off"}</span> <b>${esc(w.name)}</b>${w.when?` · ${esc(w.when)}`:""}<br><small class="note">${esc(w.does||"")}${w.last?` Last ran ${esc(w.last)}.`:""}</small></li>`}
+function wfList(ws){return `<ul class="hist">${ws.map(wfRow).join("")}</ul>`}
+function renderSnap(){if(!SNAP)return;
+ const all=SNAP.workflows.flatMap(g=>g.items),on=all.filter(w=>w.on).length;
+ $("wfOn").textContent=on;$("wfAll").textContent=all.reduce((n,w)=>n+(w.count||1),0);
+ $("wfErr").textContent=SNAP.errorsNote;
+ $("snapNote").textContent="Workflow, social and schedule figures are a snapshot from "+snapAt()+". Leads, clients and money update live.";
+ const g=n=>(SNAP.workflows.find(x=>x.group===n)||{items:[]}).items;
+ const okw=g("Orange Key Homes");$("okhOn").textContent=okw.filter(w=>w.on).length+" of "+okw.length;$("okhDeals").textContent=SNAP.okh.deals.length;
+ $("okhWf").innerHTML=wfList(okw)+`<p class="note">${esc(SNAP.okh.note)}</p>`;
+ $("okhList").innerHTML=SNAP.okh.deals.length?"":`<div class="msg">${esc(SNAP.okh.empty)}</div>`;
+ const k=SNAP.kik,up=k.schedule.filter(p=>new Date(p.at)>Date.now());$("kikIg").textContent=k.instagram.followers;$("kikQ").textContent=up.length;
+ const nx=up[0];$("kikNext").textContent=nx?`Next post: "${nx.title}" on ${nice(nx.at.slice(0,10))} at ${new Date(nx.at).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}. Last one goes out ${nice(up.at(-1).at.slice(0,10))}.`:"Nothing lined up.";
+ $("kikStats").innerHTML=`<table><thead><tr><th>Platform</th><th class="n">Followers</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Instagram @kodyinkontrol</td><td class="n">${k.instagram.followers}</td><td>${k.instagram.posts} posts, following ${k.instagram.following}</td></tr>
+<tr><td>TikTok @kodyinkontrol</td><td class="n">–</td><td>${esc(k.tiktok)}</td></tr>
+<tr><td>YouTube</td><td class="n">${k.youtube.subs}</td><td>${esc(k.youtube.note)}</td></tr></tbody></table><p class="note">${esc(k.note)}</p>`;
+ const by={};up.forEach(p=>{const d=p.at.slice(0,10);(by[d]=by[d]||[]).push(p)});
+ $("kikSched").innerHTML=`<p class="note">${up.length} posts waiting to go out on ${esc(k.networks)}, all set to publish on their own.</p><div class="scroll"><table class="stack"><thead><tr><th>Day</th><th>Time</th><th>Post</th></tr></thead><tbody>${Object.entries(by).map(([d,ps])=>ps.map((p,i)=>`<tr><td>${i?"":esc(nice(d))}</td><td>${esc(new Date(p.at).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))}</td><td>${esc(p.title)}</td></tr>`).join("")).join("")}</tbody></table></div>`;
+ $("wfLoose").innerHTML=SNAP.loose.map(x=>`<li>${esc(x)}</li>`).join("");
+ $("wfGroups").innerHTML=SNAP.workflows.map(gr=>`<div class="box"><h2>${esc(gr.group)}</h2>${wfList(gr.items)}</div>`).join("");
+ $("botWf").innerHTML=wfList(g("Back Office Trades"));
+ $("botPk").innerHTML=`<table><thead><tr><th>Package</th><th class="n">A month</th><th>What's in it</th></tr></thead><tbody>${SNAP.bot.packages.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="n">${money(p.monthly)}</td><td>${esc(p.what)}</td></tr>`).join("")}</tbody></table><p class="note">${esc(SNAP.bot.note)}</p>`;
+}
+function renderBotStatus(){if(!$("botSt"))return;const open=leads.filter(isOpen).length,cl=Object.values(clients),mrr=cl.reduce((a,c)=>a+num(c.monthly),0);
+ $("botSt").innerHTML=`<div class="meta"><div><i>Leads</i>${leads.length} in all, ${open} open</div><div><i>Clients</i>${cl.length}</div><div><i>Signed per month</i>${money(mrr)}</div><div><i>Invoices waiting</i>${invoices.filter(i=>/Sent|Overdue/.test(invStatus(i))).length}</div></div>`}
+
+/* ---------- render + routing ---------- */
+function renderMoney(){renderInv();renderExp();renderBooks()}
+function render(){renderBotStatus();figs();renderToday();renderList();const f=document.activeElement;if(!(f&&$("detail").contains(f)&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)&&f.type!=="checkbox"))renderDetail();renderClients();renderMoney();applyFlash()}
+const VIEWS=["hub","today","leads","clients","money","bot","okh","kik","wf","roadmap"];
+function go(v,push=true){
+ if(!VIEWS.includes(v))v="hub";view=v;
+ const bot=["today","leads","clients","money","bot"].includes(v);$("figsBar").hidden=!bot;
+ const T={hub:["Owner hub","Every business you run, in one place."],okh:["Orange Key Homes","Section 8 and BRRRR rentals."],kik:["Kody in Kontrol","Your brand and posting schedule."],wf:["Workflows","Every n8n workflow, on and off."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
+ $("hTitle").textContent=T[0];$("today").textContent=dayTxt+". "+T[1];
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+ VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
+ if(push&&location.hash!=="#"+v){try{history.replaceState(null,"","#"+v)}catch(e){}}
+ if(v==="clients")renderClients();
+}
+function mv(m){mview=m;document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));["inv","exp","books"].forEach(x=>$("m-"+x).hidden=x!==m)}
+
+document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)});
+document.querySelector("[aria-label='Money views']").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b)mv(b.dataset.m)});
+addEventListener("hashchange",()=>go(location.hash.slice(1),false));
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-go]");if(!b)return;
+ const id=b.dataset.id;
+ if(b.dataset.go==="lead"){curLead=id;adding=false;stageF="all";go("leads");renderList();renderDetail();$("detail").scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(b.dataset.go==="client"){curCli=id;go("clients")}
+ else if(b.dataset.go==="money"){go("money");mv("inv")}
+});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cp]");if(!b)return;const k=b.dataset.cp,em=emails[k],n=$("cpn-"+k);if(!em)return;navigator.clipboard.writeText("Subject: "+em.subject+"\n\n"+em.body).then(()=>{if(n)n.textContent="Copied."},()=>{if(n)n.textContent="Couldn't copy here. Select the text above instead."})});
+$("v-hub").addEventListener("click",e=>{const b=e.target.closest("[data-to]");if(b){go(b.dataset.to);window.scrollTo(0,0)}});
+$("q").addEventListener("input",renderList);$("st").addEventListener("change",renderList);
+$("stageChips").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){stageF=b.dataset.s;renderList()}});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".row");if(!b)return;curLead=b.dataset.id;adding=false;renderList();renderDetail();if(innerWidth<900)$("detail").scrollIntoView({behavior:"smooth"})});
+$("addLead").addEventListener("click",()=>{adding=true;renderDetail();if(innerWidth<900)$("detail").scrollIntoView({behavior:"smooth"})});
+$("cliChips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){curCli=b.dataset.c;renderClients()}});
+$("cliBody").addEventListener("change",e=>{const i=e.target.closest("input[data-k]");if(i)tick(i.dataset.k,i.dataset.t,i.checked)});
+$("eCat").innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join("");
+$("iCli").addEventListener("change",()=>{const c=clients[$("iCli").value];if(c&&!$("iAmt").value)$("iAmt").value=c.monthly||""});
+$("iDate").addEventListener("change",()=>{if($("iDate").value)$("iDue").value=addDays($("iDate").value,14)});
+$("invF").addEventListener("submit",async e=>{e.preventDefault();const m=$("iMsg");if(!db){m.textContent="Saving isn't available right now.";return}
+ const cid=$("iCli").value,to=$("iTo").value.trim();if(!cid&&!to){m.textContent="Pick a client or type who it's for.";return}
+ const rec={number:$("iNum").value.trim()||nextNum(),clientId:cid,billTo:cid?"":to,amount:num($("iAmt").value),date:$("iDate").value,due:$("iDue").value,memo:$("iMemo").value.trim(),status:"Draft",created:new Date().toISOString()};
+ if(invoices.some(i=>i.number===rec.number)){m.textContent="That invoice number is already used.";return}
+ m.textContent="Saving…";try{await db.doc("invoices/"+uid("inv")).set(rec);say(m,"Saved as a draft.");["iAmt","iMemo","iTo","iNum"].forEach(k=>$(k).value="");fillInv()}catch(err){m.textContent="Couldn't save. Try again."}});
+$("invList").addEventListener("click",async e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=invoices.find(x=>x.id===b.dataset.id);if(!i)return;const m=$("invMsg");
+ if(b.dataset.i==="copy"){navigator.clipboard.writeText(invText(i)).then(()=>say(m,"Copied "+i.number+"."),()=>m.textContent="Couldn't copy here.");return}
+ if(!db){m.textContent="Saving isn't available right now.";return}
+ const up=b.dataset.i==="sent"?{status:"Sent",sentOn:today}:b.dataset.i==="paid"?{status:"Paid",paidOn:today}:{status:"Void"};
+ if(b.dataset.i==="void"&&b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Tap again to void";setTimeout(()=>{b.dataset.armed="";b.textContent="Void"},4000);return}
+ try{await db.doc("invoices/"+i.id).update(up);say(m,"Saved.")}catch(err){m.textContent="Couldn't save."}});
+$("expF").addEventListener("submit",async e=>{e.preventDefault();const m=$("eMsg");if(!db){m.textContent="Saving isn't available right now.";return}
+ const rec={date:$("eDate").value,vendor:$("eVen").value.trim(),amount:num($("eAmt").value),category:$("eCat").value,pay:$("ePay").value,clientId:$("eCli").value,note:$("eNote").value.trim(),created:new Date().toISOString()};
+ const file=$("eFile").files[0];
+ try{
+  if(file&&assets){m.textContent="Uploading receipt…";const a=await assets.upload(file);rec.receiptId=a.id;rec.receiptName=file.name}
+  m.textContent="Saving…";await db.doc("expenses/"+uid("exp")).set(rec);say(m,"Saved.");["eVen","eAmt","eNote"].forEach(k=>$(k).value="");$("eFile").value=""}
+ catch(err){m.textContent=err&&err.code==="unsupported_type"?String(err.message):"Couldn't save. Try again."}});
+$("expList").addEventListener("click",async e=>{const b=e.target.closest("[data-x]");if(!b)return;const m=$("expMsg");
+ if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Tap again to delete";setTimeout(()=>{b.dataset.armed="";b.textContent="Delete"},4000);return}
+ const x=expenses.find(z=>z.id===b.dataset.x);if(!db||!x)return;
+ try{await db.doc("expenses/"+x.id).delete();if(x.receiptId&&assets)assets.delete(x.receiptId).catch(()=>{});say(m,"Deleted.")}catch(err){m.textContent="Couldn't delete."}});
+$("yr").addEventListener("change",renderBooks);
+$("csvInv").addEventListener("click",()=>exportCsv("inv"));$("csvExp").addEventListener("click",()=>exportCsv("exp"));
+
+renderSnap();renderBotStatus();go(location.hash.slice(1)||"hub",false);mv("inv");renderClients();fillInv();renderExp();
+
+const timer=setTimeout(()=>{if(!loaded.leads){$("acts").innerHTML='<div class="msg">This is taking a while to load. Check your connection, or ask Claude in the chat to look.</div>';$("list").innerHTML='<div class="msg">Your leads are taking a while to load.</div>'}},10000);
+claude.use("assets").then(a=>{assets=a;renderExp()}).catch(()=>{});
+claude.use("downloads").then(d=>{downloads=d}).catch(()=>{});
+claude.use("db").then(d=>{
+ if(!d){clearTimeout(timer);$("acts").innerHTML='<div class="msg">Sign in to claude.ai to see your dashboard.</div>';$("list").innerHTML='<div class="msg">Sign in to claude.ai to see your leads.</div>';return}
+ db=d;
+ const sub=(path,fn)=>db.collection(path).onSnapshot(s=>{fn(s.docs.map(x=>({id:x.id,...x.data()})));render()},()=>{});
+ db.collection("leads").onSnapshot(s=>{clearTimeout(timer);leads=s.docs.map(x=>({id:x.id,...x.data()}));loaded.leads=true;if(!curLead){const f=filtered();curLead=f[0]?f[0].id:null}render()},()=>{clearTimeout(timer);$("list").innerHTML='<div class="msg">Couldn\'t load leads. Try reloading.</div>'});
+ sub("touches",r=>{touches=r});
+ sub("clients",r=>{clients={};r.forEach(c=>{clients[c.id]=c})});
+ sub("metrics",r=>{const s=r.find(x=>x.id==="hub-snapshot");if(s){SNAP=s;renderSnap()}metrics=r.filter(x=>x.id!=="hub-snapshot")});
+ sub("invoices",r=>{invoices=r});
+ sub("expenses",r=>{expenses=r});
+});
+}
+</script>
+</body>
+</html>
