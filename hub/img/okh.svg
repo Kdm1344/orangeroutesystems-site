@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6f4f"/><stop offset="1" stop-color="#123524"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><circle cx="700" cy="70" r="120" fill="#fff" opacity=".07"/><circle cx="90" cy="400" r="150" fill="#fff" opacity=".06"/><circle cx="620" cy="390" r="60" fill="#fff" opacity=".05"/>
+<path d="M230 230 L400 110 L570 230 Z" fill="#e8590c"/><rect x="260" y="225" width="280" height="150" fill="#fff4ea"/>
+<rect x="375" y="285" width="50" height="90" rx="4" fill="#1f2328"/><circle cx="415" cy="332" r="4" fill="#ffb347"/>
+<rect x="290" y="255" width="55" height="45" rx="3" fill="#9fd3ff"/><rect x="455" y="255" width="55" height="45" rx="3" fill="#9fd3ff"/>
+<path d="M317 255v45M290 277h55M482 255v45M455 277h55" stroke="#fff4ea" stroke-width="4"/>
+<rect x="490" y="135" width="26" height="60" fill="#fff4ea"/>
+<g transform="translate(590 290) rotate(-30)"><circle r="34" fill="#ffb347"/><circle r="13" fill="#123524"/><rect x="30" y="-9" width="110" height="18" rx="4" fill="#ffb347"/><rect x="110" y="5" width="12" height="20" fill="#ffb347"/><rect x="128" y="5" width="12" height="14" fill="#ffb347"/></g></svg>

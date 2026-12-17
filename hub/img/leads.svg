@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e5aa8"/><stop offset="1" stop-color="#0d2a52"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><circle cx="700" cy="70" r="120" fill="#fff" opacity=".07"/><circle cx="90" cy="400" r="150" fill="#fff" opacity=".06"/><circle cx="620" cy="390" r="60" fill="#fff" opacity=".05"/>
+<path d="M170 130 L320 100 L480 140 L630 105 L630 360 L480 395 L320 355 L170 385 Z" fill="#fff4ea"/><path d="M320 100V355M480 140V395" stroke="#d9ccbe" stroke-width="4"/>
+<path d="M200 300 C260 240 330 300 390 230 S520 220 600 170" fill="none" stroke="#b9d6f5" stroke-width="10" stroke-linecap="round"/>
+<g fill="#e8590c"><path d="M260 250c0-24 38-24 38 0 0 18-19 40-19 40s-19-22-19-40z"/><path d="M410 200c0-24 38-24 38 0 0 18-19 40-19 40s-19-22-19-40z"/><path d="M540 270c0-24 38-24 38 0 0 18-19 40-19 40s-19-22-19-40z"/></g>
+<g fill="#fff"><circle cx="279" cy="250" r="7"/><circle cx="429" cy="200" r="7"/><circle cx="559" cy="270" r="7"/></g>
+<circle cx="600" cy="140" r="48" fill="none" stroke="#ffb347" stroke-width="14"/><path d="M634 174l46 46" stroke="#ffb347" stroke-width="18" stroke-linecap="round"/></svg>
