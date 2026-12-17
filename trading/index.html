@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Orange Route Trading</title>
+<meta name="claude:search" content="A private owner dashboard for a small e-commerce and wholesale business. The owner tracks product ideas, margins across store, TikTok Shop, Amazon and wholesale channels, orders, wholesale shops, suppliers, a content plan, a startup budget with a return calculator, and a launch checklist. Orange header, tabbed layout, tables and checklists.">
+<style>
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#16181c,#eceae6);--mute:light-dark(#5b5f66,#a4a7ad);--line:light-dark(#e3e1dc,#2e2e2e);--card:light-dark(#faf8f5,#1b1b1b);--or:#e8590c;--orbg:light-dark(#fff0e6,#3a2112);--orink:light-dark(#b3420a,#ffb07a);--ok:light-dark(#1d7a3e,#6fd394);--okbg:light-dark(#e6f5ec,#15301f);--bad:light-dark(#b42318,#ff8b80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+h1,h2,h3{margin:0;line-height:1.15}
+header{background:var(--or);color:#fff;padding:18px 16px}
+header .w,main,nav{max-width:1180px;margin:0 auto}
+header small{font-weight:600;opacity:.9}
+header h1{font-size:clamp(28px,4.5vw,42px);font-weight:800}
+header p{margin:4px 0 0;opacity:.92}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.figs div{background:rgba(255,255,255,.16);border-radius:8px;padding:10px 12px}
+.figs b{display:block;font-size:24px;font-weight:800}
+.figs span{font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+nav button{min-height:42px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:16px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+.box h2{font-size:21px;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.note{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:end;white-space:nowrap}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--orbg);color:var(--orink);margin:2px 4px 2px 0}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+.pos{color:var(--ok);font-weight:600}.neg{color:var(--bad);font-weight:600}
+input,select,textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+label{display:grid;gap:4px;font-size:14px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.btn{min-height:40px;padding:0 14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;font:inherit;cursor:pointer}
+.btn.q{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.s{min-height:32px;padding:0 10px;font-size:13px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.check input{width:20px;height:20px;flex:none;margin-top:2px}
+.check.done span{text-decoration:line-through;color:var(--mute)}
+.who{flex:none;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;min-width:56px;text-align:center}
+.who.k{background:var(--orbg);color:var(--orink)}.who.c{background:var(--okbg);color:var(--ok)}
+.bar{height:12px;border-radius:99px;background:var(--card);border:1px solid var(--line);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--or)}
+.big{font-size:30px;font-weight:800}
+.mode{font-size:13px;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line);text-align:center}
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);padding:20px}
+#gate form{display:grid;gap:10px;width:min(360px,100%)}
+#signOut{position:fixed;inset-block-end:12px;inset-inline-end:12px;z-index:40}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<small>Orange Route Systems LLC · KODYINKONTROL brand<span id="hubLink"></span></small>
+<h1>Orange Route Trading</h1>
+<p>Your store, product finds, margins, orders and wholesale in one place.</p>
+<div class="figs" id="figs"></div>
+</div></header>
+<div class="mode" id="mode"></div>
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<script>
+// Supabase settings (publishable key, safe to show). All store data is owner-only in the database.
+const CFG={url:"https://husgkyoreuhllxfjrmlk.supabase.co",key:"sb_publishable_erkj6BYnQ8ZPzB7g413mbw_WmkF9aw2"};
+const LIVE=!CFG.url.includes("_HERE");
+const COLS=["products","finds","orders","wholesale","suppliers","expenses","checklist","content","settings"];
+
+const SEED={products:[],finds:[],orders:[],wholesale:[],suppliers:[],expenses:[],checklist:[],content:[],settings:[]}; // live: your data loads from the database after sign-in
+
+// ---------- storage ----------
+const DATA={};let sb=null;
+function memKey(){return "ort-v2"}
+function localLoad(){try{const s=localStorage.getItem(memKey());return s?JSON.parse(s):null}catch(e){return null}}
+function localSave(){try{localStorage.setItem(memKey(),JSON.stringify(DATA))}catch(e){}}
+async function loadAll(){
+ if(!LIVE){const s=localLoad();COLS.forEach(c=>DATA[c]=(s&&s[c])||JSON.parse(JSON.stringify(SEED[c])));return}
+ const{data,error}=await sb.from("trading_docs").select("collection,id,data");if(error)throw error;
+ COLS.forEach(c=>DATA[c]=[]);data.forEach(r=>DATA[r.collection]&&DATA[r.collection].push(Object.assign({},r.data,{id:r.id})));
+ if(!data.length)document.getElementById("mode").textContent="Signed in, but your store data isn't loaded yet.";
+}
+async function put(c,d){
+ const i=DATA[c].findIndex(x=>x.id===d.id);if(i<0)DATA[c].push(d);else DATA[c][i]=d;
+ if(LIVE){const{error}=await sb.from("trading_docs").upsert({collection:c,id:d.id,data:d,updated_at:new Date().toISOString()});if(error)document.getElementById("mode").textContent="Couldn't save: "+error.message}else localSave();
+}
+async function del(c,id){DATA[c]=DATA[c].filter(x=>x.id!==id);if(LIVE)await sb.from("trading_docs").delete().eq("collection",c).eq("id",id);else localSave()}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+// ---------- money math ----------
+const $$=n=>(n<0?"-$":"$")+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const $0=n=>(n<0?"-$":"$")+Math.round(Math.abs(n)).toLocaleString();
+function channels(p,creator=15){
+ const pr=+p.price||0,c=+p.cost||0,sh=+p.ship||0,pk=1;
+ return [
+  ["Shopify",pr-c-(p.freeShip?sh:0)-(pr*.029+.3)-pk],
+  ["TikTok Shop, your video",pr-c-sh-pr*.06-pk],
+  ["TikTok Shop, creator",pr-c-sh-pr*(.06+creator/100)-pk],
+  ["Amazon FBA",pr-c-pr*.15-4.2],
+  ["Faire wholesale (half price)",pr*.5*.85-c]
+ ];
+}
+const PLAN=()=>(DATA.settings||[]).find(x=>x.id==="plan")||{budget:0,setup:0,firstCost:0,firstUnits:0,reorderCost:0,reorderUnits:1,sim:{perMonth:0,organic:0,cpa:0,profit:0},cases:[]};
+function simulate(o){
+ // o: perMonth, organic(0-1), cpa, profit, months, plus the plan: budget, setup, firstCost, firstUnits, reorderCost, reorderUnits.
+ // First run is bought up front; later runs are reordered when stock drops under 20. Monthly costs: Shopify ($3 for 3 months, then $39) plus about $60 in apps and supplies.
+ const unit=o.reorderCost/(o.reorderUnits||1);
+ let cash=o.budget-o.setup-o.firstCost,inv=o.firstUnits,cum=-o.setup,back=null;const rows=[];
+ for(let m=1;m<=o.months;m++){
+  const u=Math.round(o.perMonth*Math.min(1,m/3));const fixed=(m<=3?3:39)+60;
+  const ads=u*(1-o.organic)*o.cpa;const pr=u*o.profit-ads-fixed;cum+=pr;
+  cash+=u*(o.profit+unit)-ads-fixed;inv-=u;let guard=0;while(inv<20&&o.reorderUnits>0&&guard++<50){cash-=o.reorderCost;inv+=o.reorderUnits}
+  if(back===null&&o.budget>0&&cash+inv*unit>=o.budget)back=m;rows.push({m,u,ads,pr,cum});
+ }
+ return{rows,back,cum};
+}
+function planSim(x){const P=PLAN();return simulate(Object.assign({months:12,profit:+P.sim.profit||0},P,{perMonth:+x.perMonth||0,organic:(+x.organic||0)/100,cpa:+x.cpa||0},x.profit!=null?{profit:+x.profit}:{}))}
+
+// ---------- views ----------
+const V={};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TABS=[["overview","Overview"],["finds","Product finds"],["products","Products and margins"],["orders","Orders"],["wholesale","Wholesale"],["suppliers","Suppliers"],["marketing","Marketing"],["money","Startup plan"],["checklist","Launch checklist"]];
+let tab="overview";
+
+function figs(){
+ const done=DATA.checklist.filter(c=>c.done).length;
+ const sales=DATA.orders.reduce((a,o)=>a+(+o.total||0),0);
+ const spent=DATA.expenses.reduce((a,e)=>a+(+e.spent||0),0);
+ document.getElementById("figs").innerHTML=`<div><b>${done}/${DATA.checklist.length}</b><span>launch steps done</span></div><div><b>${$0(sales)}</b><span>sales logged</span></div><div><b>${$0((+PLAN().budget||0)-spent)}</b><span>of ${$0(+PLAN().budget||0)} left</span></div><div><b>${DATA.finds.filter(f=>f.status==="new").length}</b><span>new product finds</span></div>`;
+}
+
+V.overview=()=>{
+ const next=DATA.checklist.filter(c=>!c.done).sort((a,b)=>a.o-b.o).slice(0,5);
+ const best=DATA.products.map(p=>({p,v:channels(p)[0][1]})).sort((a,b)=>b.v-a.v)[0];
+ return `<div class="grid2"><div class="box"><h2>Next steps</h2>${next.map(c=>`<div class="check"><span class="who ${c.who==="Kody"?"k":"c"}">${c.who}</span><span>${esc(c.t)}</span></div>`).join("")||"<p>Everything on the checklist is done.</p>"}
+ <p class="note">"Kody" steps are accounts, signatures and payments only you can do. "Claude" steps I do or have ready.</p></div>
+ <div class="box"><h2>The route</h2><p>One Shopify store at shop.kodyinkontrol.com is home base. TikTok Shop on the KODYINKONTROL account syncs to it. Instagram, Facebook and Google listings come free inside Shopify. Faire wholesale opens after 30 to 50 orders, Amazon after that.</p>
+ ${best?`<p>Best profit per sale right now: <b>${esc(best.p.name)}</b> at about <b>${$$(best.v)}</b> on Shopify, before ads.</p>`:""}
+ <p class="note">Nothing is guaranteed. The Startup plan tab shows low, middle and high cases.</p></div></div>`;
+};
+
+V.finds=()=>`<div class="box"><h2>Product finds</h2><p class="note">The trend finder adds ideas here twice a week once it's switched on. Add one yourself below, or move a good one into Products.</p>
+<div class="scroll"><table><tr><th>Idea</th><th>Why</th><th class="n">Sells for</th><th class="n">Cost</th><th class="n">Profit (Shopify)</th><th class="n">Score</th><th></th></tr>
+${DATA.finds.sort((a,b)=>(b.score||0)-(a.score||0)).map(f=>{const pr=(+f.retail||0)-(+f.cost||0)-((+f.retail||0)*.029+.3);return `<tr><td><b>${esc(f.name)}</b><br><span class="tag${f.status==="added"?" ok":""}">${esc(f.status)}</span><span class="tag">${esc(f.channel||"")}</span></td><td>${esc(f.why)}<br><span class="note">${esc(f.risk||"")}</span></td><td class="n">${$$(+f.retail||0)}</td><td class="n">${$$(+f.cost||0)}</td><td class="n ${pr>0?"pos":"neg"}">${$$(pr)}</td><td class="n">${esc(f.score)}</td><td>${f.status==="added"?"":`<button class="btn s" data-act="adopt" data-id="${esc(f.id)}">Add to products</button> <button class="btn q s" data-act="pass" data-id="${esc(f.id)}">Pass</button>`}</td></tr>`}).join("")}</table></div>
+<h3 style="margin-top:14px">Add an idea</h3><form class="form" data-form="find"><label>Idea<input name="name" required></label><label>Sells for ($)<input name="retail" type="number" step=".01"></label><label>Cost ($)<input name="cost" type="number" step=".01"></label><label>Why<input name="why"></label><button class="btn">Add</button></form></div>`;
+
+V.products=()=>`<div class="box"><h2>Products and margins</h2><p class="note">Profit per sale before ads. Shopify: 2.9% + 30 cents card fee. TikTok Shop: 6% fee, plus 15% when a creator makes the sale. Amazon: 15% fee plus about $4.20 to ship. Faire: half of retail, less 15%. $1 packaging on each order.</p>
+<div class="scroll"><table><tr><th>Product</th><th class="n">Price</th><th class="n">Cost</th><th class="n">Ship</th>${channels(DATA.products[0]||{}).map(c=>`<th class="n">${c[0]}</th>`).join("")}<th class="n">Stock</th><th></th></tr>
+${DATA.products.map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="tag">${esc(p.status)}</span></td>
+<td class="n"><input style="width:84px" type="number" step=".01" value="${p.price}" data-edit="price" data-id="${p.id}"></td>
+<td class="n"><input style="width:76px" type="number" step=".01" value="${p.cost}" data-edit="cost" data-id="${p.id}"></td>
+<td class="n"><input style="width:70px" type="number" step=".01" value="${p.ship}" data-edit="ship" data-id="${p.id}"></td>
+${channels(p).map(c=>`<td class="n ${c[1]>0?"pos":"neg"}">${$$(c[1])}</td>`).join("")}
+<td class="n"><input style="width:64px" type="number" value="${p.stock}" data-edit="stock" data-id="${p.id}"></td>
+<td><button class="btn q s" data-act="delprod" data-id="${p.id}">Remove</button></td></tr>`).join("")}</table></div>
+<h3 style="margin-top:14px">Add a product</h3><form class="form" data-form="product"><label>Name<input name="name" required></label><label>Price ($)<input name="price" type="number" step=".01" required></label><label>Cost ($)<input name="cost" type="number" step=".01" required></label><label>Shipping you pay ($)<input name="ship" type="number" step=".01" value="0"></label><button class="btn">Add</button></form></div>`;
+
+V.orders=()=>{const tot=DATA.orders.reduce((a,o)=>a+(+o.total||0),0);return `<div class="box"><h2>Orders</h2><p class="note">Once Shopify is open, orders come in from Shopify and TikTok Shop. Until then you can log one by hand.</p>
+<p class="big">${$0(tot)}</p><p class="note">${DATA.orders.length} orders logged</p>
+<div class="scroll"><table><tr><th>Date</th><th>Channel</th><th>What</th><th class="n">Total</th><th></th></tr>${DATA.orders.slice().reverse().map(o=>`<tr><td>${esc(o.date)}</td><td>${esc(o.channel)}</td><td>${esc(o.what)}</td><td class="n">${$$(+o.total||0)}</td><td><button class="btn q s" data-act="delorder" data-id="${o.id}">Remove</button></td></tr>`).join("")||`<tr><td colspan="5" class="note">No orders yet.</td></tr>`}</table></div>
+<h3 style="margin-top:14px">Log an order</h3><form class="form" data-form="order"><label>Date<input name="date" type="date" required></label><label>Channel<select name="channel"><option>Shopify</option><option>TikTok Shop</option><option>Faire</option><option>Amazon</option><option>In person</option></select></label><label>What<input name="what"></label><label>Total ($)<input name="total" type="number" step=".01" required></label><button class="btn">Log</button></form></div>`};
+
+V.wholesale=()=>`<div class="box"><h2>Wholesale accounts</h2><p class="note">Detail shops, parts stores and garages that stock KODYINKONTROL. Faire opens after the first 30 to 50 orders; shops can also order from you directly.</p>
+<div class="scroll"><table><tr><th>Shop</th><th>Where</th><th>Status</th><th>Notes</th><th></th></tr>${DATA.wholesale.map(w=>`<tr><td><b>${esc(w.name)}</b></td><td>${esc(w.where)}</td><td><span class="tag">${esc(w.status)}</span></td><td>${esc(w.notes)}</td><td><button class="btn q s" data-act="delws" data-id="${w.id}">Remove</button></td></tr>`).join("")||`<tr><td colspan="5" class="note">No shops yet.</td></tr>`}</table></div>
+<h3 style="margin-top:14px">Add a shop</h3><form class="form" data-form="wholesale"><label>Shop<input name="name" required></label><label>Where<input name="where"></label><label>Status<select name="status"><option>Idea</option><option>Talking</option><option>Ordered</option><option>Reordering</option></select></label><label>Notes<input name="notes"></label><button class="btn">Add</button></form></div>`;
+
+V.suppliers=()=>`<div class="box"><h2>Suppliers</h2><div class="scroll"><table><tr><th>Supplier</th><th>Makes</th><th>Minimum</th><th>Price</th><th>Status</th></tr>${DATA.suppliers.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.what)}</td><td>${esc(s.min)}</td><td>${esc(s.price)}</td><td><span class="tag">${esc(s.status)}</span></td></tr>`).join("")}</table></div></div>`;
+
+V.marketing=()=>`<div class="grid2"><div class="box"><h2>Content plan</h2><p class="note">Your own videos sell with no commission. Three a week, each with the product link pinned.</p>
+<div class="scroll"><table><tr><th>Week</th><th>Video</th><th>Where</th><th>Status</th></tr>${DATA.content.sort((a,b)=>a.week-b.week).map(c=>`<tr><td>${c.week}</td><td>${esc(c.idea)}</td><td>${esc(c.channel)}</td><td><select data-cstat="${c.id}">${["Idea","Filmed","Scheduled","Posted"].map(s=>`<option${s===c.status?" selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</table></div>
+<form class="form" data-form="content" style="margin-top:12px"><label>Week<input name="week" type="number" value="1"></label><label>Video idea<input name="idea" required></label><label>Where<input name="channel" value="TikTok, Instagram"></label><button class="btn">Add</button></form></div>
+<div class="box"><h2>How each channel brings sales</h2>
+<p><b>TikTok Shop:</b> product link on every video; 10 free kits to car creators at 15% commission.</p>
+<p><b>Instagram and Facebook:</b> same videos as reels, with the shop tagged.</p>
+<p><b>Google:</b> free product listings from Shopify.</p>
+<p><b>Email:</b> launch email, then a refill reminder at day 50.</p>
+<p><b>Ads:</b> boost only videos that already sell on their own, and keep an ad only while a sale from it costs less than the profit on that sale.</p></div></div>`;
+
+V.money=()=>{
+ const spent=DATA.expenses.reduce((a,e)=>a+(+e.spent||0),0),plan=DATA.expenses.reduce((a,e)=>a+(+e.plan||0),0);
+ const P=PLAN(),B=+P.budget||0,S=P.sim||{};
+ return `<div class="grid2"><div class="box"><h2>Where the ${$0(B)} goes</h2>
+ <div class="scroll"><table><tr><th>Item</th><th class="n">Plan</th><th class="n">Spent</th></tr>${DATA.expenses.map(e=>`<tr><td>${esc(e.item)}</td><td class="n">${$0(+e.plan||0)}</td><td class="n"><input style="width:84px" type="number" value="${e.spent}" data-spent="${e.id}"></td></tr>`).join("")}
+ <tr><th>Total</th><th class="n">${$0(plan)}</th><th class="n">${$0(spent)}</th></tr></table></div>
+ <div class="bar"><i style="width:${B?Math.min(100,spent/B*100):0}%"></i></div><p class="note">${$0(spent)} of ${$0(B)} spent</p></div>
+ <div class="box"><h2>What it could return</h2><p class="note">Estimates, not a promise. Change the numbers to see the effect.</p>
+ <form class="form" id="sim"><label>Orders a month once running<input name="perMonth" type="number" value="${+S.perMonth||0}"></label><label>Share from your free content (%)<input name="organic" type="number" value="${+S.organic||0}"></label><label>Ad cost per sale ($)<input name="cpa" type="number" value="${+S.cpa||0}"></label><label>Profit per order before ads ($)<input name="profit" type="number" value="${+S.profit||0}"></label></form>
+ <div id="simOut"></div>
+ <h3 style="margin-top:12px">The three cases</h3>
+ ${(()=>{const C=(P.cases||[]).map(c=>Object.assign({c},planSim(c)));if(!C.length)return "";const r=v=>Math.round(v/100)*100;
+ return `<div class="scroll"><table><tr><th></th>${C.map(x=>`<th class="n">${esc(x.c.name)}</th>`).join("")}</tr>
+ <tr><td>Orders a month</td>${C.map(x=>`<td class="n">${+x.c.perMonth||0}</td>`).join("")}</tr>
+ <tr><td>Profit, 12 months</td>${C.map(x=>`<td class="n ${x.cum>=0?"pos":"neg"}">about ${$0(r(x.cum))}</td>`).join("")}</tr>
+ <tr><td>${$0(B)} back by</td>${C.map(x=>`<td class="n">${x.back?"month "+x.back:"not in year one"}</td>`).join("")}</tr></table></div>
+ <p class="note">Worked out from the same numbers as the calculator: first run of ${+P.firstUnits||0} kits, reorders of ${+P.reorderUnits||0}.</p>`})()}</div></div>`;
+};
+function runSim(){const f=document.getElementById("sim");if(!f)return;const g=n=>+f.elements[n].value||0;
+ const r=planSim({perMonth:g("perMonth"),organic:g("organic"),cpa:g("cpa"),profit:g("profit")});const B=$0(+PLAN().budget||0);
+ document.getElementById("simOut").innerHTML=`<p style="margin-top:10px">Profit after ads and monthly costs over 12 months: <b class="${r.cum>=0?"pos":"neg"}">${$0(r.cum)}</b>. ${r.back?`Your ${B} is back (cash plus stock) by about <b>month ${r.back}</b>.`:`The ${B} isn't back within 12 months at these numbers.`}</p>${g("cpa")>g("profit")?`<p class="neg">At these numbers each sale from ads loses ${$$(g("cpa")-g("profit"))}. The free content carries the profit, so keep only the ads that bring a sale for less than ${$$(g("profit"))}.</p>`:""}`}
+
+V.checklist=()=>`<div class="box"><h2>Launch checklist</h2><p class="note">In order. "Kody" steps are accounts, signatures and payments only you can do.</p>
+${DATA.checklist.sort((a,b)=>a.o-b.o).map(c=>`<label class="check${c.done?" done":""}"><input type="checkbox" data-check="${c.id}"${c.done?" checked":""}><span class="who ${c.who==="Kody"?"k":"c"}">${c.who}</span><span>${esc(c.t)}</span></label>`).join("")}</div>`;
+
+// ---------- wiring ----------
+function render(){
+ document.getElementById("nav").innerHTML=TABS.map(([k,l])=>`<button aria-pressed="${k===tab}" data-tab="${k}">${l}</button>`).join("");
+ document.getElementById("main").innerHTML=V[tab]();figs();if(tab==="money")runSim();
+}
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("[data-tab]");if(t){tab=t.dataset.tab;render();return}
+ const a=e.target.closest("[data-act]");if(!a)return;const id=a.dataset.id;
+ if(a.dataset.act==="adopt"){const f=DATA.finds.find(x=>x.id===id);await put("products",{id:"p-"+uid(),name:f.name,sku:"",cost:+f.cost||0,price:+f.retail||0,ship:0,stock:0,status:"Researching",supplier:""});await put("finds",Object.assign({},f,{status:"added"}))}
+ if(a.dataset.act==="pass"){const f=DATA.finds.find(x=>x.id===id);await put("finds",Object.assign({},f,{status:"passed"}))}
+ if(a.dataset.act==="delprod")await del("products",id);
+ if(a.dataset.act==="delorder")await del("orders",id);
+ if(a.dataset.act==="delws")await del("wholesale",id);
+ render();
+});
+document.addEventListener("change",async e=>{
+ const el=e.target;
+ if(el.dataset.edit){const p=DATA.products.find(x=>x.id===el.dataset.id);p[el.dataset.edit]=+el.value||0;await put("products",p);render()}
+ if(el.dataset.check){const c=DATA.checklist.find(x=>x.id===el.dataset.check);c.done=el.checked;await put("checklist",c);render()}
+ if(el.dataset.spent){const x=DATA.expenses.find(y=>y.id===el.dataset.spent);x.spent=+el.value||0;await put("expenses",x);render()}
+ if(el.dataset.cstat){const x=DATA.content.find(y=>y.id===el.dataset.cstat);x.status=el.value;await put("content",x)}
+});
+document.addEventListener("input",e=>{if(e.target.closest("#sim"))runSim()});
+document.addEventListener("submit",async e=>{
+ const f=e.target.closest("[data-form]");if(!f)return;e.preventDefault();const v=Object.fromEntries(new FormData(f));
+ if(f.dataset.form==="find")await put("finds",{id:"f-"+uid(),name:v.name,why:v.why,retail:+v.retail||0,cost:+v.cost||0,score:5,channel:"Shopify",status:"new",found:new Date().toISOString().slice(0,10)});
+ if(f.dataset.form==="product")await put("products",{id:"p-"+uid(),name:v.name,price:+v.price,cost:+v.cost,ship:+v.ship||0,stock:0,status:"Researching"});
+ if(f.dataset.form==="order")await put("orders",{id:"o-"+uid(),date:v.date,channel:v.channel,what:v.what,total:+v.total});
+ if(f.dataset.form==="wholesale")await put("wholesale",{id:"w-"+uid(),name:v.name,where:v.where,status:v.status,notes:v.notes});
+ if(f.dataset.form==="content")await put("content",{id:"v-"+uid(),week:+v.week||1,idea:v.idea,channel:v.channel,status:"Idea"});
+ render();
+});
+
+// ---------- start ----------
+async function start(){if(LIVE)document.getElementById("hubLink").innerHTML=` · <a href="/hub/" style="color:#fff">Back to your hub</a>`;await loadAll();document.getElementById("mode").textContent=LIVE?"Signed in. Changes save to your database.":"Private preview. Changes save in this browser only until your database is set up.";render()}
+if(!LIVE){start()}else{
+ const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js";
+ s.onload=()=>{sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});
+  sb.auth.onAuthStateChange((ev,session)=>{if(ev==="INITIAL_SESSION"||ev==="SIGNED_IN")setTimeout(()=>check(session),0)})};
+ document.head.append(s);
+}
+let started=false;
+async function check(session){
+ if(!session){gate();return}
+ const{data:ok}=await sb.rpc("is_owner");
+ if(!ok){await sb.auth.signOut();gate("This account doesn't have access.");return}
+ document.getElementById("gate")?.remove();
+ if(!document.getElementById("signOut")){const b=document.createElement("button");b.id="signOut";b.className="btn q s";b.textContent="Sign out";b.onclick=async()=>{await sb.auth.signOut();location.reload()};document.body.append(b)}
+ if(!started){started=true;start()}
+}
+function gate(msg){
+ if(document.getElementById("gate"))return;
+ const g=document.createElement("div");g.id="gate";g.innerHTML=`<form id="gf"><h2>Orange Route Trading</h2><p class="note">Sign in with the same email and password as your owner hub.</p>
+ <input id="gE" type="email" autocomplete="username" placeholder="Email" required><input id="gP" type="password" autocomplete="current-password" placeholder="Password" required minlength="8">
+ <button class="btn" id="gGo">Sign in</button><button type="button" class="btn q" id="gForgot">Forgot your password?</button>
+ <p class="note"><a href="/hub/">Go to your owner hub</a></p><p id="gM" role="status">${esc(msg||"")}</p></form>`;
+ document.body.append(g);const m=document.getElementById("gM");
+ const secure=()=>location.protocol==="https:"||/^(localhost|127\.)/.test(location.hostname);
+ document.getElementById("gForgot").onclick=async()=>{if(!secure()){m.textContent="Open the https address of this page first.";return}const email=gE.value.trim();if(!email){m.textContent="Type your email first.";return}
+  await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/hub/"});m.textContent="If that email is set up, a reset link is on its way. It opens your hub, where you set the new password."};
+ document.getElementById("gf").onsubmit=async e=>{e.preventDefault();if(!secure()){m.textContent="This page isn't on a secure (https) connection yet, so sign-in is held. Open the https address of this page to sign in.";return}
+  const email=gE.value.trim(),password=gP.value;m.textContent="Signing in…";
+  const{error}=await sb.auth.signInWithPassword({email,password});
+  if(error)m.textContent=/confirm/i.test(error.message||"")?"That email isn't confirmed yet. Tap the confirm link Supabase emailed you, then sign in.":"That email and password didn't match."};
+}
+</script>
+</body>
+</html>
