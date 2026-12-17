@@ -141,7 +141,7 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <button data-v="leads" aria-pressed="false">Leads</button>
 <button data-v="clients" aria-pressed="false">Clients</button>
 <button data-v="money" aria-pressed="false">Money</button>
-<button data-v="bot" aria-pressed="false">Packages</button>
+<button data-v="bot" aria-pressed="false">Pricing</button>
 <span class="sep">Orange Key Homes</span>
 <button data-v="okh" aria-pressed="false">Deals</button>
 <span class="sep">Kody in Kontrol</span>
@@ -166,7 +166,7 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <div><b id="hNet">–</b><span>net this month</span></div>
 </div>
 <p class="note">Lead finders in n8n: the contractor gap finder (weekdays 6:15 AM) and the daily lead finder (weekdays 5:30 AM) are both on. The gap finder sends its new leads to this page after each run. The daily lead finder's leads still stay in n8n.</p>
-<div class="go"><button class="btn" type="button" data-to="today">Open Back Office Trades</button><button class="btn q" type="button" data-to="leads">Leads</button><button class="btn q" type="button" data-to="clients">Clients</button><button class="btn q" type="button" data-to="money">Money</button><button class="btn q" type="button" data-to="bot">Packages</button></div>
+<div class="go"><button class="btn" type="button" data-to="today">Open Back Office Trades</button><button class="btn q" type="button" data-to="leads">Leads</button><button class="btn q" type="button" data-to="clients">Clients</button><button class="btn q" type="button" data-to="money">Money</button><button class="btn q" type="button" data-to="bot">Pricing and client log</button></div>
 </article>
 <article class="biz">
 <p><span class="pill on">Running</span></p>
@@ -367,11 +367,31 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 </section>
 
 <section id="v-bot" hidden>
+<div class="box"><h2>Back Office Trades: what each package earns</h2><div id="botPrice"><p class="note">Your prices and costs load after you sign in.</p></div></div>
 <div class="cols">
-<div><div class="box"><h2>Packages</h2><div id="botPk"></div><p class="note">The same packages and prices as backofficetrades.com. Quotes you save on a lead use these.</p></div></div>
-<div><div class="box"><h2>Where the business stands</h2><div id="botSt"></div></div>
+<div><div class="box"><h2>Client log</h2>
+<p class="note">Each client's real numbers once they sign. Add them here, or tell Claude in chat, like "Al Gleeson took 30 days and $900 to set up", and Claude adds the line.</p>
+<form class="f three" id="blF">
+<label>Client<input id="blC" required autocomplete="off" list="blCL" placeholder="Business name"></label>
+<label>Package<select id="blP"><option>Starter</option><option>Growth</option><option selected>Full Service</option></select></label>
+<label>Employees<input id="blE" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>Monthly price ($)<input id="blM" type="number" inputmode="decimal" min="0" step="0.01"></label>
+<label>Date signed<input id="blD" type="date"></label>
+<label>Setup took (days)<input id="blSD" type="number" inputmode="decimal" min="0" step="0.5"></label>
+<label>Your setup hours<input id="blSH" type="number" inputmode="decimal" min="0" step="0.5"></label>
+<label>Setup cash ($)<input id="blSC" type="number" inputmode="decimal" min="0" step="0.01"></label>
+<label>Apps a month ($)<input id="blA" type="number" inputmode="decimal" min="0" step="0.01"></label>
+<label>Your hours a month<input id="blH" type="number" inputmode="decimal" min="0" step="0.5"></label>
+<label class="full">Notes<input id="blN" autocomplete="off" placeholder="What slowed setup, what cost more than planned"></label>
+<div class="full"><button class="btn" type="submit" id="blGo">Save</button> <button class="btn q" type="button" id="blX" hidden>Cancel edit</button> <span class="note" id="blMsg" role="status"></span></div>
+</form><datalist id="blCL"></datalist>
+<div id="blList"></div></div></div>
+<div><div class="box"><h2>Real numbers against the estimates</h2><div id="blAvg"></div></div>
+<div class="box"><h2>Where the business stands</h2><div id="botSt"></div></div>
+<div class="box"><h2>What each package includes</h2><div id="botPk"></div><p class="note">The same packages as backofficetrades.com. Quotes you save on a lead use these.</p></div>
 <div class="box"><h2>Lead finders</h2><div id="botWf"></div></div></div>
 </div>
+<div class="box"><h2>The details behind the prices</h2><div id="botMore"></div></div>
 </section>
 
 <section id="v-okh" hidden>
@@ -1061,6 +1081,70 @@ document.addEventListener("submit",async e=>{
 /* ---------- render + routing ---------- */
 function renderMoney(){renderInv();renderExp();renderBooks()}
 function render(){renderBotStatus();figs();renderToday();renderList();const f=document.activeElement;if(!(f&&$("detail").contains(f)&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)&&f.type!=="checkbox"))renderDetail();renderClients();renderMoney();applyFlash()}
+// Back Office Trades pricing and client log. Every number here comes from owner-only metrics rows loaded after sign-in:
+// "bot-pricing" (prices, app costs, weak spots, competitors) and one "botlog-…" row per client. None of it is in this file.
+let PRICING=null,BOTLOG=[],blEdit=null;
+const bPkg=v=>/full/i.test(v||"")?"Full Service":/growth/i.test(v||"")?"Growth":/starter/i.test(v||"")?"Starter":"";
+const bInterp=(pts,x)=>{if(!pts||!pts.length)return 0;if(pts.length===1||x<=pts[0][0])return pts[0][1];
+ for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];if(x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}
+ const[a,b]=pts.slice(-2);return Math.max(0,b[1]+(b[1]-a[1])*(x-b[0])/(b[0]-a[0]))};
+const bMid=r=>Array.isArray(r)?(num(r[0])+num(r[r.length-1]))/2:num(r);
+function bEst(pk,emp){const P=PRICING;if(!P)return null;
+ if(pk==="Full Service"){const f=P.fullServiceEst||{},e=num(emp)||20,over=Math.max(0,e-num(f.upTo||20)),each=num((P.extraEmployee||{}).picked);
+  return{price:num(f.base)+over*each,apps:bInterp(f.appsByCrew,e),days:bMid(f.days),setupHours:bMid(f.setupHours),hoursMonth:bInterp(f.hoursByCrew,e),setupCash:bInterp(f.setupCashByCrew,e),priceUnset:over>0&&!each}}
+ const p=(P.packages||[]).find(x=>x.name===pk);if(!p||!p.est)return null;const t=p.est;
+ return{price:num(p.price),apps:num(t.apps),days:bMid(t.days),setupHours:bMid(t.setupHours),hoursMonth:bMid(t.hoursMonth),setupCash:num(t.setupCash)}}
+const bHas=v=>v!==undefined&&v!==null&&v!=="";
+const bRnd=(n,d=0)=>{const f=10**d;return Math.round(n*f)/f};
+function renderBot(){if(!$("botPrice"))return;renderBotPrice();renderBotMore();renderBotLog()}
+function renderBotPrice(){const P=PRICING,el=$("botPrice");if(!P){el.innerHTML='<p class="note">Your prices and costs aren\'t loaded yet. If this stays, sign out and back in.</p>';return}
+ const x=P.extraEmployee||{},opts=(x.options||[]).map(v=>`<button class="btn ${num(x.picked)===num(v)?"":"q"}" type="button" data-xe="${num(v)}">${money(v)} each</button>`).join(" ");
+ el.innerHTML=`<p>${esc(P.summary)}</p>
+ <table class="stack"><thead><tr><th>Package</th><th class="n">Price a month</th><th class="n">Apps a month</th><th class="n">Left after apps</th><th>Setup</th><th class="n">Your hours a month</th></tr></thead><tbody>${(P.packages||[]).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="n">${money(p.price)}</td><td class="n">${esc(p.apps)}</td><td class="n">${esc(p.left)}</td><td>${esc(p.setup)}</td><td class="n">${esc(p.hours)}</td></tr>`).join("")}</tbody></table>
+ <p class="note">${esc(P.packagesNote)}</p>
+ <div class="msg"><b>Price for each employee over ${num((P.fullServiceEst||{}).upTo)||20}: ${x.picked?money(x.picked)+" each, your pick":"your pick, not set yet"}</b>${x.picked?"":`<p class="note">${esc(x.note)}</p>`}<div>${opts} <span class="note" id="xeMsg" role="status"></span></div><p class="note">Setting it here updates the hub's math only. The public site and your contract still need it added.</p></div>
+ <p class="note">Checked ${esc(P.asOf)}. Full write-up: <a href="${esc(P.sourceUrl)}" target="_blank" rel="noopener">${esc(P.source)}</a>.</p>`}
+function renderBotMore(){const P=PRICING,el=$("botMore");if(!P){el.innerHTML="";return}
+ const tbl=(h,rows)=>`<table class="stack"><thead><tr>${h.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+ el.innerHTML=`<details><summary>Full Service price by crew size</summary>${tbl(["Crew","Example","Apps a month","Price at $75 extra","Left at $75","Price at $100 extra","Left at $100"],(P.crew||[]).map(c=>[c.size,c.example,c.apps,c.p75,c.l75,c.p100,c.l100]))}<p class="note">${esc(P.crewNote)}</p></details>
+ <details><summary>What each app costs</summary>${tbl(["App","What it covers","Cost a month","Grows with"],(P.apps||[]).map(a=>[a.app,a.covers,a.cost,a.grows]))}<p class="note">${esc(P.appsNote)}</p></details>
+ <details><summary>Setup timeline and cash up front</summary><ul>${(P.timeline||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p class="note">${esc(P.timelineNote)}</p>${tbl(["Item","Cost"],P.setupCash||[])}<p class="note">${esc(P.setupCashNote)}</p></details>
+ <details><summary>Weak spots, worst first, and how to fix them</summary><ol>${(P.weak||[]).map(w=>`<li><p>${esc(w.spot)}</p><p class="note"><b>Fix:</b> ${esc(w.fix)}</p></li>`).join("")}</ol></details>
+ <details><summary>Competitors and where you win</summary><p>${esc(P.separateStack)}</p>${tbl(["Kind","Examples and prices","Covers","Where they fall short"],(P.competitors||[]).map(c=>[c.kind,c.examples,c.covers,c.weak]))}<h3>Your edges</h3><ul>${(P.edges||[]).map(e=>`<li><b>${esc(e[0])}:</b> ${esc(e[1])}</li>`).join("")}</ul><h3>Pitch line</h3><p>${esc(P.pitchLine)}</p></details>
+ <details><summary>Not confirmed yet</summary><ul>${(P.unconfirmed||[]).map(u=>`<li>${esc(u)}</li>`).join("")}</ul></details>`}
+function bRow(e){const pk=bPkg(e.package),est=bEst(pk,e.employees),mo=bHas(e.monthly)?num(e.monthly):est?est.price:0,left=bHas(e.appsMonth)?mo-num(e.appsMonth):null,ph=left!==null&&num(e.hoursMonth)>0?left/num(e.hoursMonth):null;return{pk,est,mo,left,ph}}
+function renderBotLog(){const dl=$("blCL");if(dl)dl.innerHTML=Object.values(clients).map(c=>`<option value="${esc(c.name)}">`).join("");
+ const L=BOTLOG.slice().sort((a,b)=>String(b.signed||b.added||"").localeCompare(String(a.signed||a.added||"")));
+ $("blList").innerHTML=L.length?`<table class="stack"><thead><tr><th>Client</th><th>Package</th><th class="n">Price</th><th class="n">Apps</th><th class="n">Left</th><th class="n">Setup</th><th class="n">Per hour</th><th></th></tr></thead><tbody>${L.map(e=>{const r=bRow(e);
+  return `<tr><td><b>${esc(e.client)}</b>${e.notes?`<br><small class="note">${esc(e.notes)}</small>`:""}</td><td>${esc(r.pk||e.package)}${bHas(e.employees)?`, ${num(e.employees)} people`:""}</td><td class="n">${r.mo?money(r.mo):""}</td><td class="n">${bHas(e.appsMonth)?money(e.appsMonth):""}</td><td class="n">${r.left!==null?money(bRnd(r.left)):""}</td><td class="n">${[bHas(e.setupDays)?num(e.setupDays)+" days":"",bHas(e.setupHours)?num(e.setupHours)+" hrs":"",bHas(e.setupCash)?money(e.setupCash):""].filter(Boolean).join(", ")}</td><td class="n">${r.ph!==null?money(bRnd(r.ph)):""}</td><td><button class="btn q" type="button" data-bl="${esc(e.id)}">Edit</button> <button class="btn q" type="button" data-bld="${esc(e.id)}">Delete</button></td></tr>`}).join("")}</tbody></table>`:'<div class="msg">No clients logged yet. When a client signs, add their numbers here or tell Claude in chat.</div>';
+ const out=[];["Starter","Growth","Full Service"].forEach(pk=>{const es=BOTLOG.filter(e=>bPkg(e.package)===pk);if(!es.length)return;
+  const avg=(f,g)=>{const v=es.filter(e=>g?g(e)!==null:bHas(e[f])).map(e=>g?g(e):num(e[f]));return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+  const eAvg=f=>{const v=es.map(e=>bEst(pk,e.employees)).filter(Boolean).map(t=>t[f]);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+  const estLeft=(()=>{const v=es.map(e=>{const t=bEst(pk,e.employees);return t?t.price-t.apps:null}).filter(x=>x!==null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})();
+  const estPh=(()=>{const v=es.map(e=>{const t=bEst(pk,e.employees);return t&&t.hoursMonth?(t.price-t.apps)/t.hoursMonth:null}).filter(x=>x!==null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})();
+  const rows=[["Setup days",avg("setupDays"),eAvg("days"),0,""],["Your setup hours",avg("setupHours"),eAvg("setupHours"),0,""],["Setup cash",avg("setupCash"),eAvg("setupCash"),0,"$"],["Apps a month",avg("appsMonth"),eAvg("apps"),0,"$"],["Left after apps",avg(null,e=>bRow(e).left),estLeft,0,"$"],["Your hours a month",avg("hoursMonth"),eAvg("hoursMonth"),1,""],["Profit per hour",avg(null,e=>bRow(e).ph),estPh,0,"$"]];
+  const f=(v,d,u)=>v===null?"":u?money(bRnd(v,d)):String(bRnd(v,d));
+  out.push(`<h3>${esc(pk)}: ${es.length} client${es.length===1?"":"s"}</h3><table class="stack"><thead><tr><th>Average</th><th class="n">Real</th><th class="n">Estimate</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]===null?"not logged":f(r[1],r[3],r[4])}</td><td class="n">${f(r[2],r[3],r[4])}</td></tr>`).join("")}</tbody></table>`)});
+ const totLeft=BOTLOG.map(e=>bRow(e).left).filter(x=>x!==null).reduce((a,b)=>a+b,0);
+ $("blAvg").innerHTML=out.length?`${totLeft?`<div class="big">${money(bRnd(totLeft))}</div><p>left each month after apps, across the clients you've logged</p>`:""}${out.join("")}<p class="note">Estimates come from your cost write-up, scaled to each client's crew size. The real column fills in as you log clients.</p>`:'<div class="msg">Once you log a client, their real setup time, cash, app costs and profit per hour show here next to the estimates.</div>'}
+function blClear(){blEdit=null;["blC","blE","blM","blD","blSD","blSH","blSC","blA","blH","blN"].forEach(k=>$(k).value="");$("blP").value="Full Service";$("blX").hidden=true;$("blGo").textContent="Save"}
+$("blC").addEventListener("change",()=>{const c=Object.values(clients).find(x=>(x.name||"").toLowerCase()===$("blC").value.trim().toLowerCase());if(!c||blEdit)return;const pk=bPkg(c.package);if(pk)$("blP").value=pk;if(c.monthly&&!$("blM").value)$("blM").value=num(c.monthly)});
+$("blF").addEventListener("submit",async e=>{e.preventDefault();const m=$("blMsg");if(!db){m.textContent="Saving isn't available right now.";return}
+ const n=k=>$(k).value===""?null:num($(k).value),old=blEdit?BOTLOG.find(x=>x.id===blEdit)||{}:{};const c=Object.values(clients).find(x=>(x.name||"").toLowerCase()===$("blC").value.trim().toLowerCase());
+ const rec={kind:"bot-client-log",client:$("blC").value.trim(),clientId:c?c.id:(old.clientId||""),package:$("blP").value,employees:n("blE"),monthly:n("blM"),signed:$("blD").value,setupDays:n("blSD"),setupHours:n("blSH"),setupCash:n("blSC"),appsMonth:n("blA"),hoursMonth:n("blH"),notes:$("blN").value.trim(),added:old.added||new Date().toISOString(),updated:new Date().toISOString()};
+ Object.keys(rec).forEach(k=>{if(rec[k]===null)delete rec[k]});
+ try{m.textContent="Saving…";await db.doc("metrics/"+(blEdit||uid("botlog"))).set(rec);say(m,"Saved.");blClear()}catch(err){m.textContent="Couldn't save. Try again."}});
+$("blX").addEventListener("click",blClear);
+$("blList").addEventListener("click",async e=>{const b=e.target.closest("[data-bl],[data-bld]");if(!b)return;const m=$("blMsg");
+ if(b.dataset.bl){const x=BOTLOG.find(y=>y.id===b.dataset.bl);if(!x)return;blEdit=x.id;$("blC").value=x.client||"";$("blP").value=bPkg(x.package)||"Full Service";
+  [["blE","employees"],["blM","monthly"],["blSD","setupDays"],["blSH","setupHours"],["blSC","setupCash"],["blA","appsMonth"],["blH","hoursMonth"]].forEach(([k,f])=>$(k).value=bHas(x[f])?num(x[f]):"");
+  $("blD").value=x.signed||"";$("blN").value=x.notes||"";$("blX").hidden=false;$("blGo").textContent="Save changes";$("blC").focus();return}
+ const x=BOTLOG.find(y=>y.id===b.dataset.bld);if(!x||!confirm(`Delete the log for ${x.client}?`))return;
+ try{await db.doc("metrics/"+x.id).delete();say(m,"Deleted.");if(blEdit===x.id)blClear()}catch(err){m.textContent="Couldn't delete. Try again."}});
+$("botPrice").addEventListener("click",async e=>{const b=e.target.closest("[data-xe]");if(!b||!PRICING)return;const m=$("xeMsg");if(!db){m.textContent="Saving isn't available right now.";return}
+ const{id,...rest}=PRICING,v=num(b.dataset.xe);rest.extraEmployee=Object.assign({},rest.extraEmployee,{picked:num((PRICING.extraEmployee||{}).picked)===v?null:v});
+ try{m.textContent="Saving…";await db.doc("metrics/bot-pricing").set(rest);say(m,"Saved.")}catch(err){m.textContent="Couldn't save. Try again."}});
+
 const VIEWS=["hub","today","leads","clients","money","bot","okh","kik","pitch","wf","roadmap"];
 function go(v,push=true){
  if(!VIEWS.includes(v))v="hub";view=v;
@@ -1132,7 +1216,7 @@ claude.use("db").then(d=>{
  db.collection("leads").onSnapshot(s=>{clearTimeout(timer);leads=s.docs.map(x=>({id:x.id,...x.data()}));loaded.leads=true;if(!curLead){const f=filtered();curLead=f[0]?f[0].id:null}render()},()=>{clearTimeout(timer);$("list").innerHTML='<div class="msg">Couldn\'t load leads. Try reloading.</div>'});
  sub("touches",r=>{touches=r});
  sub("clients",r=>{clients={};r.forEach(c=>{clients[c.id]=c})});
- sub("metrics",r=>{const s=r.find(x=>x.id==="hub-snapshot");if(s){SNAP=s;renderSnap()}DIGEST=r.find(x=>x.id==="daily-digest")||null;renderDigest();metrics=r.filter(x=>x.id!=="hub-snapshot"&&x.id!=="daily-digest")});
+ sub("metrics",r=>{const s=r.find(x=>x.id==="hub-snapshot");if(s){SNAP=s;renderSnap()}DIGEST=r.find(x=>x.id==="daily-digest")||null;renderDigest();PRICING=r.find(x=>x.id==="bot-pricing")||null;BOTLOG=r.filter(x=>/^botlog-/.test(x.id));renderBot();metrics=r.filter(x=>x.id!=="hub-snapshot"&&x.id!=="daily-digest"&&x.id!=="bot-pricing"&&!/^botlog-/.test(x.id))});
  sub("invoices",r=>{invoices=r});
  sub("expenses",r=>{expenses=r});
  db.collection("pitches").onSnapshot(s=>{pitches=s.docs.map(x=>({id:x.id,...x.data()}));pitchLoaded=true;renderPitches()},()=>{$("pList").innerHTML='<div class="msg">Your pitch list isn\'t set up yet.</div>';$("pSum").innerHTML='<p class="note">Pitches show here once they\'re added.</p>'});
