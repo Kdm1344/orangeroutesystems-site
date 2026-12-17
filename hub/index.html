@@ -159,6 +159,17 @@ nav .grp button{flex:none}
 #dlg h4{font:700 15px/1.3 Inter,sans-serif;margin:16px 0 4px}
 #dlg .go{position:sticky;bottom:0;background:var(--bg);padding:12px 0 0;margin-top:14px;border-top:1px solid var(--line)}
 @media(max-width:600px){.tile b{font-size:26px}#dlg .dimg{height:110px}.sec h2{font-size:22px}}
+/* ---------- by business ---------- */
+.sec.bz{border-top:1px solid var(--line);padding-top:20px}
+.sec.bz h2::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--bzc,var(--or));margin-inline-end:10px;vertical-align:middle}
+.sec.bz.homes{--bzc:#2f6f4f}.sec.bz.trading{--bzc:#b45309}.sec.bz.kik{--bzc:#1f2328}.sec.bz.sys{--bzc:#5b3fa0}
+.feed .fi{border-top:1px solid var(--line);padding:14px 0}
+.feed .fi:first-child{border-top:0;padding-top:4px}
+.fi h3{margin:0;font-size:18px;overflow-wrap:anywhere}.fi .sub{color:var(--mute);font-size:14px;margin:2px 0 0}
+.fi .meta{margin:10px 0}.fi .go{margin-top:8px}.fi .pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.fi.done h3{color:var(--mute)}
+#topnav a.navl{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px dashed var(--line);border-radius:8px;color:var(--ink);text-decoration:none;flex:none}
+button.btn[disabled]{opacity:.55;cursor:default}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -181,17 +192,28 @@ nav .grp button{flex:none}
 <span class="grp" data-g="bot" hidden>
 <button data-v="today" aria-pressed="false">Today</button>
 <button data-v="leads" aria-pressed="false">Leads</button>
+<button data-v="quotes" aria-pressed="false">Quote requests</button>
 <button data-v="clients" aria-pressed="false">Clients</button>
 <button data-v="money" aria-pressed="false">Money</button>
 <button data-v="bot" aria-pressed="false">Pricing</button>
+</span>
+<span class="grp" data-g="homes" hidden>
+<button data-v="deals" aria-pressed="false">Rental deals</button>
+<button data-v="rdf" aria-pressed="false">Deal finder</button>
+<button data-v="okh" aria-pressed="false">Plan and screener</button>
+<a class="navl homesLink" href="/hub/homes/" hidden>Renters and properties</a>
+</span>
+<span class="grp" data-g="trading" hidden>
+<button data-v="finds" aria-pressed="false">Product finds</button>
+<a class="navl" href="/trading/">Store page</a>
 </span>
 <span class="grp" data-g="kik" hidden>
 <button data-v="kik" aria-pressed="false">Brand</button>
 <button data-v="pitch" aria-pressed="false">Pitches</button>
 </span>
 <span class="grp" data-g="sys" hidden>
+<button data-v="mail" aria-pressed="false">Mail check-in</button>
 <button data-v="wf" aria-pressed="false">Workflows</button>
-<button data-v="rdf" aria-pressed="false">Deal finder</button>
 <button data-v="mentor" aria-pressed="false">Mentor outreach</button>
 <button data-v="roadmap" aria-pressed="false">Roadmap</button>
 </span>
@@ -202,45 +224,14 @@ nav .grp button{flex:none}
 <div class="sec"><h2>Needs you first</h2><p class="note">What's waiting on you right now. Tap one to go straight to it.</p></div>
 <div class="tiles" id="needTiles"><div class="msg">Loading…</div></div>
 
-<div class="sec"><h2>Your businesses</h2></div>
+<div class="sec bz bot"><h2>Back Office Trades</h2><p class="note">The back office for trade shops: leads, quotes, clients and money.</p></div>
 <div class="cards">
 <article class="pcard" data-card="bot">
 <div class="pimg"><img src="img/bot.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span class="pill on">Running</span></div>
-<div class="pbody"><h3>Back Office Trades</h3>
-<p class="sum">The back office for trade shops: leads, client setup, invoices and results.</p>
+<div class="pbody"><h3>Today</h3>
+<p class="sum">What to do first, with leads, clients and money at a glance.</p>
 <div class="mini"><div><b id="hOpen">–</b><span>open leads</span></div><div><b id="hCli">–</b><span>clients</span></div><div><b id="hMrr">–</b><span>signed per month</span></div><div><b id="hNet">–</b><span>net this month</span></div></div>
 <div class="go"><button class="btn" type="button" data-to="today">Open</button><button class="btn q" type="button" data-det="bot">Details</button></div></div>
-</article>
-<article class="pcard" data-card="trading">
-<div class="pimg"><img src="img/trading.svg" alt="" loading="lazy"><span class="pill off">Getting ready</span></div>
-<div class="pbody"><h3>Orange Route Trading</h3>
-<p class="sum">Your KODYINKONTROL car care store: products, suppliers, orders and the launch checklist.</p>
-<div class="go"><a class="btn" href="/trading/">Open</a><button class="btn q" type="button" data-det="trading">Details</button></div></div>
-</article>
-<article class="pcard" data-card="okh">
-<div class="pimg"><img src="img/okh.svg" alt="" loading="lazy"><span class="pill off">Built, switched off</span></div>
-<div class="pbody"><h3>Orange Key Homes</h3>
-<p class="sum">Section 8 and BRRRR rentals, with a go or no-go check on each house.</p>
-<div class="mini"><div><b id="okhOn">–</b><span>workflows on</span></div><div><b id="okhDeals">0</b><span>deals checked</span></div></div>
-<div class="go"><button class="btn" type="button" data-to="okh">Open</button><button class="btn q" type="button" data-det="okh">Details</button></div></div>
-</article>
-<article class="pcard" data-card="kik">
-<div class="pimg"><img src="img/kik.jpg" alt="" loading="lazy" style="object-position:50% 55%"><span class="pill on">Posting</span></div>
-<div class="pbody"><h3>Kody in Kontrol</h3>
-<p class="sum">Your brand on Instagram, TikTok and YouTube, with reels reposting on their own.</p>
-<div class="mini"><div><b id="kikIg">–</b><span>Instagram followers</span></div><div><b id="kikQ">–</b><span>posts lined up</span></div></div>
-<div class="go"><button class="btn" type="button" data-to="kik">Open</button><button class="btn q" type="button" data-det="kik">Details</button></div></div>
-</article>
-</div>
-
-<div class="sec"><h2>Daily work</h2></div>
-<div class="cards">
-<article class="pcard" data-card="mail">
-<div class="pimg"><img src="img/mail.svg" alt="" loading="lazy"><span class="pill on">5:30 AM</span></div>
-<div class="pbody"><h3>Mail check-in</h3>
-<p class="sum" id="mailSum">Your inboxes, read each morning, with only what's worth a look.</p>
-<div class="mini"><div><b id="mShown">–</b><span>worth a look</span></div><div><b id="mTotal">–</b><span>emails checked</span></div></div>
-<div class="go"><button class="btn" type="button" data-to="mail">Open</button><button class="btn q" type="button" data-det="mail">Details</button></div></div>
 </article>
 <article class="pcard" data-card="leads">
 <div class="pimg"><img src="img/leads.svg" alt="" loading="lazy"></div>
@@ -248,6 +239,13 @@ nav .grp button{flex:none}
 <p class="sum">Trade shops to call, with follow-up dates, call notes and quotes.</p>
 <div class="mini"><div><b id="dLOpen">–</b><span>open</span></div><div><b id="dLDue">–</b><span>follow-ups due</span></div></div>
 <div class="go"><button class="btn" type="button" data-to="leads">Open</button><button class="btn q" type="button" data-det="leads">Details</button></div></div>
+</article>
+<article class="pcard" data-card="quotes">
+<div class="pimg"><img src="img/quotes.svg" alt="" loading="lazy"><span class="pill on">From your site</span></div>
+<div class="pbody"><h3>Quote requests</h3>
+<p class="sum">Shops asking for a quote on backofficetrades.com. Nobody gets a reply until you reach out.</p>
+<div class="mini"><div><b id="qNew">–</b><span>new</span></div><div><b id="qAll">–</b><span>in total</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="quotes">Open</button><button class="btn q" type="button" data-det="quotes">Details</button></div></div>
 </article>
 <article class="pcard" data-card="clients">
 <div class="pimg"><img src="img/clients.svg" alt="" loading="lazy"></div>
@@ -269,6 +267,64 @@ nav .grp button{flex:none}
 <p class="sum">What each package earns, and each client's real setup numbers.</p>
 <div class="go"><button class="btn" type="button" data-to="bot">Open</button><button class="btn q" type="button" data-det="pricing">Details</button></div></div>
 </article>
+</div>
+
+<div class="sec bz homes"><h2>Orange Route Homes</h2><p class="note">Rental houses to buy, and the renters in the ones you own.</p></div>
+<div class="cards">
+<article class="pcard" data-card="deals">
+<div class="pimg"><img src="img/deals.svg" alt="" loading="lazy"><span class="pill on">Report 4:45 AM</span></div>
+<div class="pbody"><h3>Rental deals</h3>
+<p class="sum">Each morning's deal report and the best houses, ranked by cash flow for the cash you'd put in.</p>
+<div class="mini"><div><b id="hdQ">–</b><span>qualified to look at</span></div><div><b id="hdN">–</b><span>deals on the list</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="deals">Open</button><button class="btn q" type="button" data-det="deals">Details</button></div></div>
+</article>
+<article class="pcard" data-card="rdf">
+<div class="pimg"><img src="img/leads.svg" alt="" loading="lazy"><span class="pill on">Running</span></div>
+<div class="pbody"><h3>Deal finder</h3>
+<p class="sum">Looks for rental houses to buy and emails you a report at 4:45 AM.</p>
+<div class="go"><button class="btn" type="button" data-to="rdf">Open</button><button class="btn q" type="button" data-det="rdf">Details</button></div></div>
+</article>
+<article class="pcard" data-card="renters">
+<div class="pimg"><img src="img/okh.svg" alt="" loading="lazy"><span class="pill off" id="rentPill">Being built</span></div>
+<div class="pbody"><h3>Renters and properties</h3>
+<p class="sum">Repair and complaint requests from your renters, on the Orange Route Homes owner page.</p>
+<div class="go"><a class="btn homesLink" href="/hub/homes/" hidden>Open</a><button class="btn" type="button" id="rentWait" disabled>Not built yet</button><button class="btn q" type="button" data-det="renters">Details</button></div></div>
+</article>
+<article class="pcard" data-card="okh">
+<div class="pimg"><img src="img/rdf.svg" alt="" loading="lazy"><span class="pill off">Built, switched off</span></div>
+<div class="pbody"><h3>Section 8 plan and screener</h3>
+<p class="sum">Your BRRRR plan, the deal analyzer and the go or no-go screener.</p>
+<div class="mini"><div><b id="okhOn">–</b><span>workflows on</span></div><div><b id="okhDeals">0</b><span>deals checked</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="okh">Open</button><button class="btn q" type="button" data-det="okh">Details</button></div></div>
+</article>
+</div>
+
+<div class="sec bz trading"><h2>Orange Route Trading</h2><p class="note">Your car care store and the products worth selling.</p></div>
+<div class="cards">
+<article class="pcard" data-card="trading">
+<div class="pimg"><img src="img/trading.svg" alt="" loading="lazy"><span class="pill off">Getting ready</span></div>
+<div class="pbody"><h3>Orange Route Trading</h3>
+<p class="sum">Your KODYINKONTROL car care store: products, suppliers, orders and the launch checklist.</p>
+<div class="go"><a class="btn" href="/trading/">Open</a><button class="btn q" type="button" data-det="trading">Details</button></div></div>
+</article>
+<article class="pcard" data-card="finds">
+<div class="pimg"><img src="img/finds.svg" alt="" loading="lazy"><span class="pill off" id="trPill">Finder switched off</span></div>
+<div class="pbody"><h3>Product finds</h3>
+<p class="sum">Products worth selling, with profit per unit on Shopify, TikTok Shop and Amazon.</p>
+<div class="mini"><div><b id="trNew">–</b><span>new to look at</span></div><div><b id="trAll">–</b><span>found so far</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="finds">Open</button><button class="btn q" type="button" data-det="finds">Details</button></div></div>
+</article>
+</div>
+
+<div class="sec bz kik"><h2>Kody in Kontrol</h2><p class="note">Your brand and the pitches that go with it.</p></div>
+<div class="cards">
+<article class="pcard" data-card="kik">
+<div class="pimg"><img src="img/kik.jpg" alt="" loading="lazy" style="object-position:50% 55%"><span class="pill on">Posting</span></div>
+<div class="pbody"><h3>Kody in Kontrol</h3>
+<p class="sum">Your brand on Instagram, TikTok and YouTube, with reels reposting on their own.</p>
+<div class="mini"><div><b id="kikIg">–</b><span>Instagram followers</span></div><div><b id="kikQ">–</b><span>posts lined up</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="kik">Open</button><button class="btn q" type="button" data-det="kik">Details</button></div></div>
+</article>
 <article class="pcard" data-card="pitch">
 <div class="pimg"><img src="img/pitches.svg" alt="" loading="lazy"></div>
 <div class="pbody"><h3>Pitches</h3>
@@ -278,20 +334,21 @@ nav .grp button{flex:none}
 </article>
 </div>
 
-<div class="sec"><h2>Running in the background</h2></div>
+<div class="sec bz sys"><h2>Everyday and background</h2><p class="note">Your morning mail and the systems that run on their own.</p></div>
 <div class="cards">
+<article class="pcard" data-card="mail">
+<div class="pimg"><img src="img/mail.svg" alt="" loading="lazy"><span class="pill on">5:30 AM</span></div>
+<div class="pbody"><h3>Mail check-in</h3>
+<p class="sum" id="mailSum">Your inboxes, read each morning, with only what's worth a look.</p>
+<div class="mini"><div><b id="mShown">–</b><span>worth a look</span></div><div><b id="mTotal">–</b><span>emails checked</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="mail">Open</button><button class="btn q" type="button" data-det="mail">Details</button></div></div>
+</article>
 <article class="pcard" data-card="wf">
 <div class="pimg"><img src="img/workflows.svg" alt="" loading="lazy"></div>
 <div class="pbody"><h3>Workflows</h3>
 <p class="sum">Every n8n workflow across your businesses, on and off.</p>
 <div class="mini"><div><b id="wfOn">–</b><span>switched on</span></div><div><b id="wfAll">–</b><span>in total</span></div></div>
 <div class="go"><button class="btn" type="button" data-to="wf">Open</button><button class="btn q" type="button" data-det="wf">Details</button></div></div>
-</article>
-<article class="pcard" data-card="rdf">
-<div class="pimg"><img src="img/rdf.svg" alt="" loading="lazy"><span class="pill on">Running</span></div>
-<div class="pbody"><h3>Rental deal finder</h3>
-<p class="sum">Looks for rental houses to buy and emails you a report at 4:45 AM.</p>
-<div class="go"><button class="btn" type="button" data-to="rdf">Open</button><button class="btn q" type="button" data-det="rdf">Details</button></div></div>
 </article>
 <article class="pcard" data-card="mentor">
 <div class="pimg"><img src="img/mentor.svg" alt="" loading="lazy"><span class="pill off">Off</span></div>
@@ -311,6 +368,7 @@ nav .grp button{flex:none}
 <p class="sum">Room for the next one. Tell Claude what it is, and it gets its own card and page here.</p></div>
 </article>
 </div>
+
 <p class="note" id="snapNote"></p>
 <p class="note" id="wfErr" hidden></p><p class="note" id="kikNext" hidden></p><p class="note" id="kikPitch" hidden></p>
 </section>
@@ -321,11 +379,30 @@ nav .grp button{flex:none}
 <ul><li>Reads the last day of mail in your connected inboxes every morning at 5:30 AM.</li><li>Shows only what's worth a look, sorted by how much it matters, with a suggested next step for each.</li><li>Sign-in codes and security emails are left out on purpose and only counted.</li><li>It never replies or sends anything for you.</li></ul></div></div>
 </section>
 
+<section id="v-quotes" hidden>
+<div class="box"><h2>New requests</h2><p class="note" id="qSum">Loading…</p><div id="qList" class="feed"></div></div>
+<div class="box"><h2>Handled</h2><p class="sum" id="qDoneSum">None yet.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="qDone" class="feed"></div></div></div>
+<div class="box"><h2>How it works</h2><p class="sum">The quote form on backofficetrades.com lands here and in your email.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>Each request is saved, emailed to you and added here. Nobody gets a reply until you call or write them yourself. When you've dealt with one, press Mark handled. Requests caught by the form's spam check never show up.</p></div></div>
+</section>
+
+<section id="v-deals" hidden>
+<div class="box"><h2>This morning's report</h2><div id="dRep"><p class="note">Loading…</p></div></div>
+<div class="box"><h2>Best deals</h2><p class="note" id="dSum">Loading…</p><div class="chips" id="dChips" role="group" aria-label="Deal filter"></div><div id="dList" class="feed"></div></div>
+<div class="box"><h2>Reviewed</h2><p class="sum" id="dDoneSum">None yet.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="dDone" class="feed"></div></div></div>
+<div class="box"><h2>How deals are ranked</h2><p class="sum">Qualified first, then by monthly cash flow for each $1,000 you'd put in.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>The deal finder searches at 4:00 AM and sends its report at 4:45 AM. The report and its best 40 deals come to this page at the same time. A deal you mark reviewed stays reviewed when tomorrow's report comes in. The finder never contacts sellers or agents.</p></div></div>
+</section>
+
+<section id="v-finds" hidden>
+<div class="box"><h2>Products to look at</h2><p class="note" id="fSum">Loading…</p><div id="fList" class="feed"></div></div>
+<div class="box"><h2>Reviewed</h2><p class="sum" id="fDoneSum">None yet.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="fDone" class="feed"></div></div></div>
+<div class="box"><h2>How the finder works</h2><p class="sum">Mondays and Thursdays at 6 AM, once you switch it on.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>It runs four web searches on car care, garage, trades and work gear trends, picks up to 6 products that fit a $2,500 start, and works out rough profit per unit on each channel before ad spend and returns. It buys nothing and contacts nobody. Your supplier quotes and orders live on the <a href="/trading/">store page</a>.</p></div></div>
+</section>
+
 <section id="v-rdf" hidden>
 <div class="box"><h2>At a glance</h2><p>Searches for rental houses to buy every day at 4:00 AM and emails you a report at 4:45 AM. It never contacts sellers or agents.</p>
 <div class="meta"><div><i>Search</i>Daily at 4:00 AM</div><div><i>Report email</i>Daily at 4:45 AM</div><div><i>A good deal</i>$500+ a month cash flow, 12% cash on cash, DSCR 1.25 financed</div><div><i>Limit</i>45 RentCast lookups a month</div></div></div>
 <div class="box"><h2>Workflows</h2><p class="sum" id="rdfWfSum">Loading…</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="rdfWf"></div></div></div>
-<div class="box"><h2>Loose ends</h2><p class="sum">2 things to fix before it's fully hands-off.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><ul><li>Error alerts aren't switched on yet.</li><li>Its finds are kept on your older database account, so Orange Key Homes can't read them yet.</li></ul></div></div>
+<div class="box"><h2>Loose ends</h2><p class="sum">2 things to fix before it's fully hands-off.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><ul><li>Error alerts aren't switched on yet.</li><li>Its full deal list stays in the finder's own database. Each morning's report and its best 40 deals now come to Rental deals on this page.</li></ul></div></div>
 </section>
 
 <section id="v-mentor" hidden>
@@ -584,7 +661,10 @@ const db={
  doc(path){const[t,id]=split(path);return{
    async set(obj){const{error}=await sb.from(t).upsert({id,data:obj,updated_at:new Date().toISOString()});if(error)throw error;soon(t)},
    async update(patch){const{error}=await sb.rpc("patch_doc",{p_table:t,p_id:id,p_patch:patch});if(error)throw error;soon(t)},
-   async delete(){const{error}=await sb.from(t).delete().eq("id",id);if(error)throw error;soon(t)}}}
+   async delete(){const{error}=await sb.from(t).delete().eq("id",id);if(error)throw error;soon(t)}}},
+ // hub_feed: what the n8n workflows send to the hub, by business. Owners can read it and mark items done.
+ async feed(){const{data,error}=await sb.from("hub_feed").select("id,business,source,kind,title,data,needs_you,status,created_at,updated_at").order("created_at",{ascending:false}).limit(500);if(error)throw error;return data||[]},
+ async feedStatus(id,status){const{error}=await sb.from("hub_feed").update({status,updated_at:new Date().toISOString()}).eq("id",id);if(error)throw error}
 };
 const assets={
  async upload(file){const ext=(file.name.match(/\.[A-Za-z0-9]{1,8}$/)||[""])[0].toLowerCase();const id=crypto.randomUUID()+ext;
@@ -1271,9 +1351,9 @@ $("botPrice").addEventListener("click",async e=>{const b=e.target.closest("[data
 
 
 /* ---------- home: what needs you first, picture card numbers, details ---------- */
-const AREA={hub:"",today:"Back Office Trades",leads:"Back Office Trades",clients:"Back Office Trades",money:"Back Office Trades",bot:"Back Office Trades",okh:"Orange Key Homes",kik:"Kody in Kontrol",pitch:"Kody in Kontrol",mail:"Mail check-in",wf:"Background systems",rdf:"Background systems",mentor:"Background systems",roadmap:"Background systems"};
-const GRP={today:"bot",leads:"bot",clients:"bot",money:"bot",bot:"bot",kik:"kik",pitch:"kik",wf:"sys",rdf:"sys",mentor:"sys",roadmap:"sys"};
-const HIMG={today:"bot.jpg",leads:"leads.svg",clients:"clients.svg",money:"money.svg",bot:"pricing.svg",okh:"okh.svg",kik:"kik.jpg",pitch:"pitches.svg",mail:"mail.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
+const AREA={hub:"",today:"Back Office Trades",leads:"Back Office Trades",quotes:"Back Office Trades",clients:"Back Office Trades",money:"Back Office Trades",bot:"Back Office Trades",deals:"Orange Route Homes",rdf:"Orange Route Homes",okh:"Orange Route Homes",finds:"Orange Route Trading",kik:"Kody in Kontrol",pitch:"Kody in Kontrol",mail:"Everyday",wf:"Everyday",mentor:"Everyday",roadmap:"Everyday"};
+const GRP={today:"bot",leads:"bot",quotes:"bot",clients:"bot",money:"bot",bot:"bot",deals:"homes",rdf:"homes",okh:"homes",finds:"trading",kik:"kik",pitch:"kik",mail:"sys",wf:"sys",mentor:"sys",roadmap:"sys"};
+const HIMG={today:"bot.jpg",leads:"leads.svg",quotes:"quotes.svg",deals:"deals.svg",finds:"finds.svg",clients:"clients.svg",money:"money.svg",bot:"pricing.svg",okh:"rdf.svg",kik:"kik.jpg",pitch:"pitches.svg",mail:"mail.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
 const setT=(id,t)=>{const e=$(id);if(e)e.textContent=t};
 function renderHome(){
  const box=$("needTiles");if(!box)return;
@@ -1296,6 +1376,17 @@ function renderHome(){
   setT("dPOpen",op.length);setT("dPNext",soon[0]?nice(soon[0].deadline):"None");
   T.push({to:"pitch",n:two.length,l:"pitch deadlines in 2 weeks",s:two[0]?"Next: "+two[0].brand+", "+nice(two[0].deadline):"No deadlines coming up",hot:two.some(x=>pDays(x.deadline)<=3)});
  }
+ if(loaded.leads){const nl=leads.filter(l=>stageOf(l)==="New");setT("hNewL",nl.length);
+  T.push({to:"leads",n:nl.length,l:"new leads to call",s:nl.length?"From your lead finders":"No new leads waiting"})}
+ if(FEEDOK){
+  const q=feedOf("bot","quote"),qn=q.filter(x=>x.status!=="done");setT("qNew",qn.length);setT("qAll",q.length);
+  T.push({to:"quotes",n:qn.length,l:"new quote requests",s:qn[0]?"Newest: "+(qn[0].data.company||qn[0].data.name||"a request"):"No new requests",hot:qn.length>0});
+  const r=latestReport(),dl=feedOf("homes","deal"),dq=dl.filter(x=>x.needs_you&&x.status!=="done");setT("hdQ",dq.length);setT("hdN",dl.length);
+  T.push({to:"deals",n:dq.length,l:"qualified rental deals",s:r?"From the "+nice(r.data.date)+" report":"First report comes after 4:45 AM"});
+  if(r&&r.needs_you&&r.status!=="done"){const h=(r.data&&r.data.health)||{};T.push({to:"deals",n:Number(h.errors_24h)||Number(h.stuck)||1,l:"deal finder problems",s:"In the "+nice(r.data.date)+" report",hot:true})}
+  const f=feedOf("trading","find"),fn=f.filter(x=>x.status!=="done").sort((a,b)=>(b.data.score||0)-(a.data.score||0));setT("trNew",fn.length);setT("trAll",f.length);
+  T.push({to:"finds",n:fn.length,l:"product finds to look at",s:fn[0]?"Best: "+fn[0].data.name:"Trend finder is switched off"});
+ }
  if(SNAP)T.push({to:"wf",n:SNAP.loose.length,l:"loose ends to finish",s:"In your workflows and systems"});
  if(!T.length){box.innerHTML='<div class="msg">Loading what needs you…</div>';return}
  T.sort((a,b)=>(b.hot-a.hot)||((b.n>0)-(a.n>0)));
@@ -1316,24 +1407,24 @@ function renderSnapExtra(){if(!SNAP)return;
  setT("mentorWfSum",onOf(me)+".");if($("mentorWf"))$("mentorWf").innerHTML=wfList(me);
  $("wfGroups").innerHTML=SNAP.workflows.map(gr=>`<div class="box"><h2>${esc(gr.group)}</h2><p class="sum">${esc(onOf(gr.items))}.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden>${wfList(gr.items)}</div></div>`).join("");
 }
-const DET={bot:"Back Office Trades",trading:"Orange Route Trading",okh:"Orange Key Homes",kik:"Kody in Kontrol",mail:"Mail check-in",leads:"Leads",clients:"Clients",money:"Money",pricing:"Pricing and client log",pitch:"Pitches",wf:"Workflows",rdf:"Rental deal finder",mentor:"Mentor outreach",roadmap:"Roadmap"};
-const DIMG={bot:"bot.jpg",trading:"trading.svg",okh:"okh.svg",kik:"kik.jpg",mail:"mail.svg",leads:"leads.svg",clients:"clients.svg",money:"money.svg",pricing:"pricing.svg",pitch:"pitches.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
-const DGO={bot:"today",okh:"okh",kik:"kik",mail:"mail",leads:"leads",clients:"clients",money:"money",pricing:"bot",pitch:"pitch",wf:"wf",rdf:"rdf",mentor:"mentor",roadmap:"roadmap"};
+const DET={bot:"Back Office Trades",quotes:"Quote requests",deals:"Rental deals",renters:"Renters and properties",finds:"Product finds",trading:"Orange Route Trading",okh:"Section 8 plan and screener",kik:"Kody in Kontrol",mail:"Mail check-in",leads:"Leads",clients:"Clients",money:"Money",pricing:"Pricing and client log",pitch:"Pitches",wf:"Workflows",rdf:"Rental deal finder",mentor:"Mentor outreach",roadmap:"Roadmap"};
+const DIMG={bot:"bot.jpg",quotes:"quotes.svg",deals:"deals.svg",renters:"okh.svg",finds:"finds.svg",trading:"trading.svg",okh:"rdf.svg",kik:"kik.jpg",mail:"mail.svg",leads:"leads.svg",clients:"clients.svg",money:"money.svg",pricing:"pricing.svg",pitch:"pitches.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
+const DGO={bot:"today",quotes:"quotes",deals:"deals",finds:"finds",okh:"okh",kik:"kik",mail:"mail",leads:"leads",clients:"clients",money:"money",pricing:"bot",pitch:"pitch",wf:"wf",rdf:"rdf",mentor:"mentor",roadmap:"roadmap"};
 const meta=rows=>`<div class="meta">${rows.map(([a,b])=>`<div><i>${esc(a)}</i>${esc(b)}</div>`).join("")}</div>`;
 const wfs=n=>{const w=snapGroup(n);return w.length?`<h4>Workflows (${esc(onOf(w))})</h4>`+wfList(w):""};
 const later=()=>SNAP?"":'<p class="note">More shows here once your data loads.</p>';
 function detBody(k){
  const t=id=>($(id)||{}).textContent||"–";
  switch(k){
- case"bot":return`<p>The back office for trade shops, run by Orange Route Systems LLC. Leads, client setup, invoices, receipts and results. Packages: Starter $300, Growth $1,200 and Full Service $3,000 a month.</p>${meta([["Open leads",t("hOpen")],["Clients",t("hCli")],["Signed per month",t("hMrr")],["Net this month",t("hNet")]])}<p class="note">Lead finders in n8n: the contractor gap finder (weekdays 6:15 AM) and the daily lead finder (weekdays 5:30 AM). The gap finder sends its new leads to this page after each run. The daily lead finder's leads still stay in n8n.</p>${wfs("Back Office Trades")}<div class="go"><button class="btn q s" type="button" data-to="leads">Leads</button><button class="btn q s" type="button" data-to="clients">Clients</button><button class="btn q s" type="button" data-to="money">Money</button><button class="btn q s" type="button" data-to="bot">Pricing</button></div>`;
- case"trading":return`<p>Your KODYINKONTROL car care store: products and margins, supplier quotes, orders, wholesale, expenses, content ideas and the launch checklist. It uses the same sign-in as this page.</p><p class="note">The store opens after the business bank account, the first samples and the Shopify account. The product trend finder is built in n8n and switched off.</p>${wfs("Orange Route Trading")}`;
- case"okh":return`<p>Section 8 and BRRRR rentals. The property check works out rent, rehab, cash needed up front, DSCR, cash flow and a go or no-go for each house.</p>${meta([["Workflows on",t("okhOn")],["Deals checked",t("okhDeals")]])}<p class="note">The weekly screener, the intake form and the property check are built in n8n and switched off.${SNAP?" "+esc(SNAP.okh.note):""}</p>${wfs("Orange Key Homes")}<h4>Your plan and analyzer</h4><ul><li><a href="https://claude.ai/artifact/KmNudhGfb8nic2jqaMNTj1" target="_blank" rel="noopener">Deal analyzer</a>: run the numbers on one house.</li><li><a href="https://claude.ai/artifact/7yvNA9nAGKtkYnbXpPpuVV" target="_blank" rel="noopener">Section 8 BRRRR plan</a>: how the business works, step by step.</li></ul>`;
+ case"bot":return`<p>The back office for trade shops, run by Orange Route Systems LLC. Leads, client setup, invoices, receipts and results. Packages: Starter $300, Growth $1,200 and Full Service $3,000 a month.</p>${meta([["Open leads",t("hOpen")],["Clients",t("hCli")],["Signed per month",t("hMrr")],["Net this month",t("hNet")]])}${meta([["New quote requests",t("qNew")],["Quote requests in total",t("qAll")]])}<p class="note">Lead finders in n8n: the daily lead finder (weekdays 5:30 AM) and the contractor gap finder (weekdays 6:15 AM). Both send their new leads to Leads on this page after each run. Quote requests from backofficetrades.com land under Quote requests.</p>${wfs("Back Office Trades")}<div class="go"><button class="btn q s" type="button" data-to="leads">Leads</button><button class="btn q s" type="button" data-to="quotes">Quote requests</button><button class="btn q s" type="button" data-to="clients">Clients</button><button class="btn q s" type="button" data-to="money">Money</button><button class="btn q s" type="button" data-to="bot">Pricing</button></div>`;
+ case"trading":return`<p>Your KODYINKONTROL car care store: products and margins, supplier quotes, orders, wholesale, expenses, content ideas and the launch checklist. It uses the same sign-in as this page.</p>${meta([["New finds to look at",t("trNew")],["Found so far",t("trAll")]])}<p class="note">The store opens after the business bank account, the first samples and the Shopify account. The product trend finder is built in n8n and switched off. Once it's on, its finds land under Product finds here.</p>${wfs("Orange Route Trading")}<div class="go"><button class="btn q s" type="button" data-to="finds">Product finds</button></div>`;
+ case"okh":return`<p>Your Section 8 and BRRRR plan for Orange Route Homes. The property check works out rent, rehab, cash needed up front, DSCR, cash flow and a go or no-go for each house.</p>${meta([["Workflows on",t("okhOn")],["Deals checked",t("okhDeals")]])}<p class="note">The weekly screener, the intake form and the property check are built in n8n and switched off.${SNAP?" "+esc(SNAP.okh.note):""}</p>${wfs("Orange Key Homes")}<h4>Your plan and analyzer</h4><ul><li><a href="https://claude.ai/artifact/KmNudhGfb8nic2jqaMNTj1" target="_blank" rel="noopener">Deal analyzer</a>: run the numbers on one house.</li><li><a href="https://claude.ai/artifact/7yvNA9nAGKtkYnbXpPpuVV" target="_blank" rel="noopener">Section 8 BRRRR plan</a>: how the business works, step by step.</li></ul>`;
  case"kik":return`<p>Your brand across Instagram, TikTok and YouTube. Reels repost to TikTok and YouTube Shorts through Metricool.</p>${meta([["Instagram followers",t("kikIg")],["Posts lined up",t("kikQ")]])}<p>${esc(t("kikNext"))}</p><p>${esc(t("kikPitch"))}</p>${SNAP?`<p class="note">${esc(SNAP.kik.note)}</p>`:later()}${wfs("Kody in Kontrol")}<div class="go"><button class="btn q s" type="button" data-to="pitch">Pitches</button></div>`;
  case"mail":{const d=DIGEST,c=(d&&d.counts)||{},it=(d&&Array.isArray(d.items))?d.items:[];
   return`<p>Every morning at 5:30 AM your connected inboxes are read and only the mail worth a look is kept, with a suggested next step for each. It never replies or sends anything for you.</p>${d&&d.status!=="waiting"?meta([["Emails checked",c.total||0],["Worth a look",c.shown||0],["Sign-in and security emails left out",c.hiddenSecurity||0],["Checked",d.generatedAt?new Date(d.generatedAt).toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"}):"–"]]):'<p class="note">No check-in yet. The first one runs at 5:30 AM.</p>'}${it.length?`<h4>Top of the list</h4><ul>${it.slice(0,3).map(x=>`<li><b>${esc(x.subject||"(no subject)")}</b>: ${esc(x.gist||"")}</li>`).join("")}</ul>`:""}`}
  case"leads":{if(!loaded.leads)return'<p class="note">Your leads load after you sign in.</p>';
   const open=leads.filter(isOpen),nx=open.filter(l=>l.followUp).sort((a,b)=>a.followUp.localeCompare(b.followUp)).slice(0,4);
-  return`<p>Trade shops to call, with follow-up dates, a call and email log, and quotes. New leads from the gap finder land here each weekday morning.</p>${meta(STAGES.map(s=>[s,leads.filter(l=>stageOf(l)===s).length]))}${nx.length?`<h4>Next follow-ups</h4><ul>${nx.map(l=>`<li><b>${esc(l.name)}</b>, ${esc(nice(l.followUp))}${l.followUp<today?" (past due)":""}</li>`).join("")}</ul>`:""}`}
+  return`<p>Trade shops to call, with follow-up dates, a call and email log, and quotes. New leads from the daily lead finder and the gap finder land here each weekday morning.</p>${meta(STAGES.map(s=>[s,leads.filter(l=>stageOf(l)===s).length]))}${nx.length?`<h4>Next follow-ups</h4><ul>${nx.map(l=>`<li><b>${esc(l.name)}</b>, ${esc(nice(l.followUp))}${l.followUp<today?" (past due)":""}</li>`).join("")}</ul>`:""}`}
  case"clients":{if(!loaded.leads)return'<p class="note">Your clients load after you sign in.</p>';const ac=activeCli();
   return`<p>Signed shops, with a 12-step setup checklist, an 8-step finish checklist and monthly results compared with where they started.</p>${ac.length?`<ul>${ac.map(c=>{const n=ONB.find(x=>!(c.onb||{})[x[0]]);return`<li><b>${esc(c.name)}</b>: ${esc(c.status||"Setup")}${c.status!=="Live"&&n?". Next: "+esc(n[1]):""}</li>`}).join("")}</ul>`:'<p class="note">No clients yet. A lead marked Under contract becomes a client.</p>'}`}
  case"money":{if(!loaded.leads)return'<p class="note">Your money figures load after you sign in.</p>';
@@ -1345,7 +1436,14 @@ function detBody(k){
   return`<p>Sponsor, free gear and affiliate pitches for Kody in Kontrol. You send each one yourself, then mark it Sent here.</p>${meta(P_ST.map(s=>[P_LBL[s],c[s]||0]))}${soon.length?`<h4>Next deadlines</h4><ul>${soon.map(x=>`<li><b>${esc(x.brand)}</b>, ${esc(nice(x.deadline))}</li>`).join("")}</ul>`:""}`}
  case"wf":{if(!SNAP)return later();const all=SNAP.workflows.flatMap(g=>g.items);
   return`<p>Every n8n workflow across your businesses, with what's on, what's off and when each one last ran.</p>${meta(SNAP.workflows.map(g=>[g.group,onOf(g.items)]))}<p class="note">${esc(SNAP.errorsNote||"")}</p><h4>Loose ends</h4><ul>${SNAP.loose.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="note">${all.filter(w=>w.on).length} switched on in total. Snapshot from ${esc(snapAt())}.</p>`}
- case"rdf":return`<p>Looks for rental houses to buy every day and emails you a report. It never contacts sellers or agents.</p>${meta([["Search","Daily at 4:00 AM"],["Report email","Daily at 4:45 AM"],["A good deal","$500+ a month cash flow, 12% cash on cash, DSCR 1.25 financed"],["Limit","45 RentCast lookups a month"]])}<p class="note">Error alerts aren't switched on yet. Its finds are kept on your older database account, so Orange Key Homes can't read them yet.</p>${wfs("Rental deal finder")}`;
+ case"rdf":return`<p>Looks for rental houses to buy every day and emails you a report. It never contacts sellers or agents.</p>${meta([["Search","Daily at 4:00 AM"],["Report email","Daily at 4:45 AM"],["A good deal","$500+ a month cash flow, 12% cash on cash, DSCR 1.25 financed"],["Limit","45 RentCast lookups a month"]])}<p class="note">Error alerts aren't switched on yet. Each morning's report and its best 40 deals come to Rental deals on this page.</p>${wfs("Rental deal finder")}<div class="go"><button class="btn q s" type="button" data-to="deals">Rental deals</button></div>`;
+ case"quotes":{if(!FEEDOK)return feedWait();const q=feedOf("bot","quote"),nw=q.filter(x=>x.status!=="done");
+  return`<p>Shops that asked for a quote on backofficetrades.com. Each one is also emailed to you. Nobody gets a reply until you reach out yourself.</p>${meta([["New",nw.length],["Handled",q.length-nw.length]])}${nw.length?`<h4>Newest</h4><ul>${nw.slice(0,4).map(x=>`<li><b>${esc(x.data.company||x.data.name||"Request")}</b>${x.data.package?", "+esc(x.data.package):""}, ${esc(when(x.data.received||x.created_at))}</li>`).join("")}</ul>`:""}`}
+ case"deals":{if(!FEEDOK)return feedWait();const r=latestReport(),dl=feedOf("homes","deal"),q=dl.filter(x=>x.needs_you&&x.status!=="done");
+  return`<p>The rental deal finder searches every morning at 4:00 AM and sends its report at 4:45 AM. The report and its best 40 houses come here at the same time, ranked by cash flow for each $1,000 you'd put in.</p>${r?meta([["Report",nice(r.data.date)],["Qualified",(r.data.counts||{}).qualified||0],["To verify",(r.data.counts||{}).needs_verification||0],["New today",r.data.new||0]]):'<p class="note">No report here yet. The first one arrives after the next 4:45 AM run.</p>'}${q.length?`<h4>Qualified to look at</h4><ul>${q.slice(0,4).map(x=>`<li><b>${esc(x.title)}</b>: ${esc(dealLine(x.data))}</li>`).join("")}</ul>`:""}`}
+ case"renters":return`<p>The renter side of Orange Route Homes: repair and complaint requests from your renters, contact info and your properties. It lives on its own owner page, with the same sign-in as this one.</p><p class="note">${HOMES_OK?"The owner page is ready to open.":"The owner page is still being built. This card opens it once it's published."}</p>`;
+ case"finds":{if(!FEEDOK)return feedWait();const f=feedOf("trading","find"),nw=f.filter(x=>x.status!=="done");
+  return`<p>Products worth selling for Orange Route Trading, picked by the product trend finder with rough profit per unit on Shopify, TikTok Shop and Amazon. It buys nothing and contacts nobody.</p>${meta([["New to look at",nw.length],["Reviewed",f.length-nw.length]])}<p class="note">${f.length?"":"No finds yet. "}The trend finder is built and switched off. Once it's on, it runs Mondays and Thursdays at 6 AM.</p>`}
  case"mentor":return`<p>Finds business owners to connect with and drafts an intro for you to approve. All six steps are switched off today.</p>${meta([["Finding","Weekdays at 7 AM once on"],["Drafting","Weekdays at 8 AM, as drafts"],["Sending","Off until you say yes, then at most 10 a day"],["Still needed","Your own words for the pitch"]])}<p class="note">Names and contact details stay in n8n and never show here.</p>${wfs("Mentor outreach")}`;
  case"roadmap":return`<p>What the hub does today and what gets built next.</p><h4>Next, in order</h4><ol><li>Lead finders feed this page (started).</li><li>Payment reminders and pay links.</li><li>Missed-call text-back and call log.</li><li>Job calendar.</li><li>Estimate to job to invoice.</li><li>Review requests.</li></ol>`;
  }return""}
@@ -1354,17 +1452,84 @@ function openDet(k){
  d.querySelector(".dimg").style.backgroundImage=`url(img/${DIMG[k]})`;
  d.querySelector("h2").textContent=DET[k];
  d.querySelector(".dtext").innerHTML=detBody(k);
- d.querySelector(".dopen").innerHTML=k==="trading"?'<a class="btn" href="/trading/">Open Orange Route Trading</a>':`<button class="btn" type="button" data-to="${DGO[k]}">Open ${esc(DET[k])}</button>`;
+ d.querySelector(".dopen").innerHTML=k==="trading"?'<a class="btn" href="/trading/">Open Orange Route Trading</a>':k==="renters"?(HOMES_OK?'<a class="btn" href="/hub/homes/">Open the owner page</a>':''):`<button class="btn" type="button" data-to="${DGO[k]}">Open ${esc(DET[k])}</button>`;
  if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute("open","");
  d.scrollTop=0;
 }
 function closeDet(){const d=$("dlg");if(!d)return;if(d.close&&d.open)d.close();else d.removeAttribute("open")}
 
-const VIEWS=["hub","mail","today","leads","clients","money","bot","okh","kik","pitch","wf","rdf","mentor","roadmap"];
+
+/* ---------- workflow feed: quote requests, rental deals, product finds ---------- */
+let FEED=[],FEEDOK=false,FEEDERR=false,HOMES_OK=false,dTier="open";
+const feedOf=(b,k)=>FEED.filter(x=>x.business===b&&x.kind===k);
+const latestReport=()=>feedOf("homes","report").sort((a,b)=>String(b.id).localeCompare(String(a.id)))[0]||null;
+const feedWait=()=>FEEDERR?'<p class="note">Couldn\'t load this just now. Try reloading.</p>':'<p class="note">This loads after you sign in.</p>';
+const when=v=>{if(!v)return"";const d=new Date(v);return isNaN(d)?String(v):d.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})};
+const usd=v=>v==null||v===""||isNaN(Number(v))?"–":money(Math.round(Number(v)));
+const https=u=>typeof u==="string"&&/^https:\/\/[^\s"'<>]+$/.test(u)?u:"";
+const TIER={qualified:"Qualified",needs_verification:"To verify",speculative:"Speculative",insufficient_rent_data:"Not enough rent data",not_viable:"Doesn't work"};
+const TRANK={qualified:0,needs_verification:1,speculative:2,insufficient_rent_data:3,not_viable:4};
+const dealLine=d=>[d.cf_cons!=null?usd(d.cf_cons)+" a month cash flow":"",d.cash_needed!=null?usd(d.cash_needed)+" cash needed":"",d.asking!=null?"asking "+usd(d.asking):""].filter(Boolean).join(", ");
+function fBtn(x,label){return x.status==="done"?`<button class="btn q s" type="button" data-fs="new" data-id="${esc(x.id)}">Move back</button>`:`<button class="btn s" type="button" data-fs="done" data-id="${esc(x.id)}">${esc(label)}</button>`}
+function fMore(inner){return inner?`<button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden>${inner}</div>`:""}
+function quoteItem(x){const d=x.data||{},tel=String(d.phone||"").replace(/[^0-9+]/g,""),em=/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(d.email||"")?d.email:"";
+ return`<div class="fi${x.status==="done"?" done":""}"><h3>${esc(d.company||d.name||"Quote request")}</h3><p class="sub">${esc([d.company&&d.name?d.name:"",d.trade,d.crew_size?"crew of "+d.crew_size:"",d.package?"interested in "+d.package:""].filter(Boolean).join(" · "))}</p>
+${meta([["Phone",d.phone||"–"],["Email",d.email||"–"],["Received",when(d.received||x.created_at)],["Came from",d.came_from||"backofficetrades.com"]])}
+${d.message?`<p class="pre">${esc(d.message)}</p>`:""}<div class="go">${tel?`<a class="btn q s" href="tel:${esc(tel)}">Call</a>`:""}${em?`<a class="btn q s" href="mailto:${esc(em)}">Write</a>`:""}${fBtn(x,"Mark handled")}</div></div>`}
+function dealItem(x){const d=x.data||{},u=https(d.listing_url);
+ const inner=meta([["Best way to buy",String(d.best||"base case").replace(/_/g," ")+(d.needs_partner?" (needs a partner or seller)":"")],["Cash flow for each $1,000 in",d.per1k!=null?"$"+d.per1k:"–"],["Cash flow, best way",usd(d.best_cf)],["Cash in, best way",usd(d.best_cash)],["Rent used",usd(d.rent)+(d.rent_basis?" ("+String(d.rent_basis).replace(/_/g," ")+")":"")],["Rehab used",usd(d.rehab)],["Section 8",d.section8||"–"],["Occupancy",d.occupancy||"–"],["Cash on cash",d.coc!=null?Math.round(d.coc*1000)/10+"%":"–"],["MLS",d.mls||"–"],["First seen",when(d.first_seen)],["Checked",when(d.checked)]])+(d.agent?`<p class="note">Listing agent: ${esc(d.agent)}</p>`:"")+(u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">Open the listing</a></p>`:"");
+ return`<div class="fi${x.status==="done"?" done":""}"><h3>${esc(x.title)}</h3><p class="sub">${esc(TIER[d.tier]||d.tier||"")}${d.is_new?" · new today":""}</p>
+${meta([["Asking",usd(d.asking)],["Cash flow a month",usd(d.cf_cons)],["Cash needed",usd(d.cash_needed)],["DSCR",d.dscr!=null?Number(d.dscr).toFixed(2):"–"],["Max offer",usd(d.max_offer)],["Rent",usd(d.rent)]])}
+<div class="go">${fBtn(x,"Mark reviewed")}</div>${fMore(inner)}</div>`}
+function findItem(x){const d=x.data||{},src=(Array.isArray(d.sources)?d.sources:[]).map(https).filter(Boolean);
+ const inner=(d.why?`<p>${esc(d.why)}</p>`:"")+meta([["Risk",d.risk||"–"],["Where to buy",d.supplier_hint||"–"],["Found",d.found?nice(d.found):"–"],["Amazon profit a unit",usd2(d.fba_profit)]])+(src.length?`<p class="note">Sources: ${src.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join(", ")}</p>`:"");
+ return`<div class="fi${x.status==="done"?" done":""}"><h3>${esc(d.name||x.title)}</h3><p class="sub">${esc([d.category,d.channel?"best on "+d.channel:"",d.score!=null?"score "+d.score+" of 10":""].filter(Boolean).join(" · "))}</p>
+${meta([["Sells for",usd2(d.retail)],["Unit cost",usd2(d.cost)],["Shopify profit a unit",usd2(d.shopify_profit)],["TikTok Shop profit a unit",usd2(d.tiktok_profit)]])}
+<div class="go">${fBtn(x,"Mark reviewed")}</div>${fMore(inner)}</div>`}
+const usd2=v=>v==null||v===""||isNaN(Number(v))?"–":Number(v).toLocaleString("en-US",{style:"currency",currency:"USD"});
+function renderFeed(){
+ if(!$("qList"))return;
+ if(!FEEDOK){["qList","dList","fList"].forEach(i=>$(i).innerHTML="");["qSum","dSum","fSum"].forEach(i=>$(i).textContent=FEEDERR?"Couldn't load this just now. Try reloading.":"Loading…");$("dRep").innerHTML=`<p class="note">${FEEDERR?"Couldn't load the report just now.":"Loading…"}</p>`;return}
+ // quote requests
+ const q=feedOf("bot","quote"),qn=q.filter(x=>x.status!=="done"),qd=q.filter(x=>x.status==="done");
+ $("qSum").textContent=qn.length?`${qn.length} waiting on you, newest first.`:q.length?"Nothing new. Every request has been handled.":"No quote requests yet. They show up here as soon as someone sends the form.";
+ $("qList").innerHTML=qn.map(quoteItem).join("");$("qDoneSum").textContent=qd.length?qd.length+" handled.":"None yet.";$("qDone").innerHTML=qd.map(quoteItem).join("");
+ // rental deals
+ const r=latestReport();
+ if(r){const d=r.data||{},c=d.counts||{},h=d.health||{},rc=d.rentcast||{};
+  $("dRep").innerHTML=`<p><b>${esc(nice(d.date))}:</b> ${esc(d.evaluated||0)} houses checked. ${esc(c.qualified||0)} qualified, ${esc(c.needs_verification||0)} to verify, ${esc(c.speculative||0)} speculative, ${esc(d.new||0)} new today.</p>
+<p class="${d.healthy?"note":""}">${d.healthy?"It ran without errors.":`It needs a look. Errors in the last day: ${esc(h.errors_24h||0)}. Stuck lookups: ${esc(h.stuck||0)}.`}</p>
+${meta([["RentCast lookups used",rc.used!=null?rc.used+(rc.limit?" of "+rc.limit:""):"–"],["Markets searched",(d.markets||[]).length],["Last market search",when(h.last_market_search)||"–"],["Houses checked in a day",h.underwritten_24h!=null?h.underwritten_24h:"–"]])}
+${r.needs_you&&r.status!=="done"?`<div class="go">${fBtn(r,"Mark seen")}</div>`:""}`}
+ else $("dRep").innerHTML='<p class="note">No report here yet. The first one arrives after the next 4:45 AM run.</p>';
+ const dl=feedOf("homes","deal"),dOpen=dl.filter(x=>x.status!=="done"),dDone=dl.filter(x=>x.status==="done");
+ const TF=[["open","All open"],["qualified","Qualified"],["needs_verification","To verify"],["speculative","Speculative"]];
+ $("dChips").innerHTML=dl.length?TF.map(([k,l])=>`<button class="chip" type="button" data-dt="${k}" aria-pressed="${dTier===k}">${esc(l)} (${k==="open"?dOpen.length:dOpen.filter(x=>x.data.tier===k).length})</button>`).join(""):"";
+ const show=dOpen.filter(x=>dTier==="open"||x.data.tier===dTier).sort((a,b)=>((TRANK[a.data.tier]??5)-(TRANK[b.data.tier]??5))||((b.data.per1k??-1e9)-(a.data.per1k??-1e9)));
+ $("dSum").textContent=dl.length?`${dOpen.filter(x=>x.needs_you).length} qualified to look at. Qualified first, then by cash flow for each $1,000 you'd put in.`:"No deals here yet. They arrive with the next 4:45 AM report.";
+ $("dList").innerHTML=show.length?show.map(dealItem).join(""):(dl.length?'<div class="msg">Nothing open in this group.</div>':"");
+ $("dDoneSum").textContent=dDone.length?dDone.length+" reviewed.":"None yet.";$("dDone").innerHTML=dDone.map(dealItem).join("");
+ // product finds
+ const f=feedOf("trading","find"),fn=f.filter(x=>x.status!=="done").sort((a,b)=>(b.data.score||0)-(a.data.score||0)),fd=f.filter(x=>x.status==="done");
+ $("fSum").textContent=fn.length?`${fn.length} to look at, best score first.`:f.length?"Nothing new. You've reviewed every find.":"No finds yet. The trend finder is built and switched off.";
+ $("fList").innerHTML=fn.map(findItem).join("");$("fDoneSum").textContent=fd.length?fd.length+" reviewed.":"None yet.";$("fDone").innerHTML=fd.map(findItem).join("");
+ const on=snapGroup("Orange Route Trading").some(w=>w.on),p=$("trPill");if(p){p.className="pill "+(on?"on":"off");p.textContent=on?"Finder running":"Finder switched off"}
+}
+async function loadFeed(){if(!db||!db.feed)return;try{FEED=await db.feed();FEEDOK=true;FEEDERR=false}catch(e){FEEDERR=!FEEDOK}renderFeed();renderHome()}
+document.addEventListener("click",async e=>{
+ const c=e.target.closest("[data-dt]");if(c){dTier=c.dataset.dt;renderFeed();return}
+ const b=e.target.closest("[data-fs]");if(!b||!db||!db.feedStatus)return;
+ const x=FEED.find(z=>z.id===b.dataset.id);if(!x)return;const st=b.dataset.fs;b.disabled=true;b.textContent="Saving…";
+ try{await db.feedStatus(x.id,st);x.status=st;renderFeed();renderHome()}catch(err){b.disabled=false;b.textContent="Couldn't save. Try again."}});
+function checkHomes(){fetch("/hub/homes/",{method:"HEAD",cache:"no-store"}).then(r=>{HOMES_OK=r.ok;
+ document.querySelectorAll(".homesLink").forEach(a=>a.hidden=!r.ok);const w=$("rentWait");if(w)w.hidden=r.ok;
+ const p=$("rentPill");if(p&&r.ok){p.className="pill on";p.textContent="Ready"}}).catch(()=>{})}
+
+const VIEWS=["hub","mail","today","leads","quotes","clients","money","bot","deals","rdf","okh","finds","kik","pitch","wf","mentor","roadmap"];
 function go(v,push=true){
  if(!VIEWS.includes(v))v="hub";view=v;
- const bot=["today","leads","clients","money","bot"].includes(v);$("figsBar").hidden=!bot;
- const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Orange Key Homes","Section 8 and BRRRR rentals."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. You send them yourself."],wf:["Workflows","Every n8n workflow, on and off."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
+ const bot=["today","leads","quotes","clients","money","bot"].includes(v);$("figsBar").hidden=!bot;
+ const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Section 8 plan and screener","Your plan, the deal analyzer and the screener workflows."],quotes:["Quote requests","Shops asking for a quote on backofficetrades.com."],deals:["Rental deals","This morning's report and the best houses to look at."],finds:["Product finds","Products worth selling for Orange Route Trading."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. You send them yourself."],wf:["Workflows","Every n8n workflow, on and off."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
  $("hTitle").textContent=T[0];$("today").textContent=dayTxt+". "+T[1];
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
@@ -1427,7 +1592,7 @@ $("expList").addEventListener("click",async e=>{const b=e.target.closest("[data-
 $("yr").addEventListener("change",renderBooks);
 $("csvInv").addEventListener("click",()=>exportCsv("inv"));$("csvExp").addEventListener("click",()=>exportCsv("exp"));
 
-renderSnap();renderBotStatus();go(location.hash.slice(1)||"hub",false);mv("inv");renderClients();fillInv();renderExp();
+renderSnap();renderBotStatus();renderFeed();checkHomes();go(location.hash.slice(1)||"hub",false);mv("inv");renderClients();fillInv();renderExp();
 
 const timer=setTimeout(()=>{if(!loaded.leads){$("acts").innerHTML='<div class="msg">This is taking a while to load. Check your connection, or ask Claude in the chat to look.</div>';$("list").innerHTML='<div class="msg">Your leads are taking a while to load.</div>'}},10000);
 claude.use("assets").then(a=>{assets=a;renderExp()}).catch(()=>{});
@@ -1442,6 +1607,7 @@ claude.use("db").then(d=>{
  sub("metrics",r=>{const s=r.find(x=>x.id==="hub-snapshot");if(s){SNAP=s;renderSnap()}DIGEST=r.find(x=>x.id==="daily-digest")||null;renderDigest();PRICING=r.find(x=>x.id==="bot-pricing")||null;BOTLOG=r.filter(x=>/^botlog-/.test(x.id));renderBot();metrics=r.filter(x=>x.id!=="hub-snapshot"&&x.id!=="daily-digest"&&x.id!=="bot-pricing"&&!/^botlog-/.test(x.id))});
  sub("invoices",r=>{invoices=r});
  sub("expenses",r=>{expenses=r});
+ loadFeed();setInterval(loadFeed,5*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadFeed()});
  db.collection("pitches").onSnapshot(s=>{pitches=s.docs.map(x=>({id:x.id,...x.data()}));pitchLoaded=true;renderPitches()},()=>{$("pList").innerHTML='<div class="msg">Your pitch list isn\'t set up yet.</div>';$("pSum").innerHTML='<p class="note">Pitches show here once they\'re added.</p>'});
 });
 }
