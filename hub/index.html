@@ -146,6 +146,7 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <button data-v="okh" aria-pressed="false">Deals</button>
 <span class="sep">Kody in Kontrol</span>
 <button data-v="kik" aria-pressed="false">Brand</button>
+<button data-v="pitch" aria-pressed="false">Pitches</button>
 <span class="sep">Systems</span>
 <button data-v="wf" aria-pressed="false">Workflows</button>
 <button data-v="roadmap" aria-pressed="false">Roadmap</button>
@@ -211,7 +212,8 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <div><b id="kikQ">–</b><span>posts lined up</span></div>
 </div>
 <p class="note" id="kikNext"></p>
-<div class="go"><button class="btn" type="button" data-to="kik">Open Kody in Kontrol</button></div>
+<p class="note" id="kikPitch"></p>
+<div class="go"><button class="btn" type="button" data-to="kik">Open Kody in Kontrol</button><button class="btn q" type="button" data-to="pitch">Pitches</button></div>
 </article>
 <article class="biz">
 <p><span class="pill on">Running</span></p>
@@ -390,6 +392,20 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 </div>
 </section>
 
+<section id="v-pitch" hidden>
+<div class="box" id="pSum"><p class="note">Loading your pitches…</p></div>
+<div class="tools">
+<input type="search" id="pQ" placeholder="Search brand, program or text" aria-label="Search pitches">
+<select id="pKind" aria-label="Kind"><option value="">Sponsors and affiliates</option><option value="sponsor">Sponsors, free gear and ambassadors</option><option value="aff">Affiliates only</option></select>
+<button class="btn" id="pAdd" type="button">Add a pitch</button>
+</div>
+<div class="tools" id="pChips" role="group" aria-label="Status"></div>
+<div class="desk">
+<div id="pList" class="list"><div class="msg">Loading…</div></div>
+<div id="pDetail" class="detail"><p class="note">Pick a pitch to see it.</p></div>
+</div>
+</section>
+
 <section id="v-wf" hidden>
 <div class="box"><h2>Loose ends</h2><ul id="wfLoose"></ul></div>
 <div id="wfGroups"></div>
@@ -410,7 +426,7 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <script>
 (()=>{
 const CFG={url:"https://husgkyoreuhllxfjrmlk.supabase.co",key:"sb_publishable_erkj6BYnQ8ZPzB7g413mbw_WmkF9aw2"};
-const TABLES=new Set(["leads","touches","clients","metrics","invoices","expenses"]);
+const TABLES=new Set(["leads","touches","clients","metrics","invoices","expenses","pitches"]);
 const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});
 const listeners={};
 let ready,readyResolve,done=false;ready=new Promise(r=>readyResolve=r);
@@ -960,14 +976,96 @@ function renderSnap(){if(!SNAP)return;
 function renderBotStatus(){if(!$("botSt"))return;const open=leads.filter(isOpen).length,cl=Object.values(clients),mrr=cl.reduce((a,c)=>a+num(c.monthly),0);
  $("botSt").innerHTML=`<div class="meta"><div><i>Leads</i>${leads.length} in all, ${open} open</div><div><i>Clients</i>${cl.length}</div><div><i>Signed per month</i>${money(mrr)}</div><div><i>Invoices waiting</i>${invoices.filter(i=>/Sent|Overdue/.test(invStatus(i))).length}</div></div>`}
 
+/* ---------- pitches ---------- */
+const P_ST=["drafted","sent","replied","approved","declined"];
+const P_LBL={drafted:"Drafted",sent:"Sent",replied:"Replied",approved:"Approved",declined:"Declined"};
+let pitches=[],pitchLoaded=false,pCur=null,pStF="open",pAdding=false;
+const pIsAff=x=>/^Affiliate/i.test(x.kind||"");
+const pOpen=x=>!/approved|declined/.test(x.status||"drafted");
+const pToday=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function pDays(d){if(!d)return null;return Math.round((new Date(d+"T12:00:00")-new Date(pToday()+"T12:00:00"))/864e5)}
+function pDue(x){const n=pDays(x.deadline);if(n==null||!pOpen(x))return"";if(n<0)return`<span class="pill late">Closed ${esc(x.deadline)}</span>`;if(n<=14)return`<span class="pill late">Due in ${n} day${n===1?"":"s"}</span>`;return`<span class="pill">Due ${esc(x.deadline)}</span>`}
+function pPill(st){st=st||"drafted";const c=st==="approved"?"paid":st==="declined"?"late":st==="drafted"?"":"sent";return`<span class="pill ${c}">${esc(P_LBL[st]||st)}</span>`}
+function pFiltered(){const q=($("pQ").value||"").toLowerCase().trim(),k=$("pKind").value;
+ return pitches.filter(x=>(pStF==="all"||(pStF==="open"?pOpen(x):(x.status||"drafted")===pStF))&&(!k||(k==="aff"?pIsAff(x):!pIsAff(x)))&&(!q||[x.brand,x.program,x.kind,x.text,x.notes,x.to].join(" ").toLowerCase().includes(q)))
+  .sort((a,b)=>{const da=pDays(a.deadline),dbb=pDays(b.deadline);if((da!=null)!==(dbb!=null))return da!=null?-1:1;if(da!=null&&da!==dbb)return da-dbb;if(pIsAff(a)!==pIsAff(b))return pIsAff(a)?1:-1;return(a.order||999)-(b.order||999)})}
+function renderPitches(){
+ if(!$("pList"))return;
+ const kp=$("kikPitch");
+ if(!pitchLoaded){if(kp)kp.textContent="";return}
+ const c={};P_ST.forEach(s=>c[s]=0);pitches.forEach(x=>{c[x.status||"drafted"]=(c[x.status||"drafted"]||0)+1});
+ const soon=pitches.filter(x=>pOpen(x)&&pDays(x.deadline)!=null&&pDays(x.deadline)>=0).sort((a,b)=>pDays(a.deadline)-pDays(b.deadline))[0];
+ if(kp)kp.textContent=pitches.length?`${pitches.length} pitches: ${c.drafted} drafted, ${c.sent} sent, ${c.replied} replied, ${c.approved} approved.`+(soon?` ${soon.brand} closes ${soon.deadline}.`:""):"";
+ $("pSum").innerHTML=pitches.length?`<div class="meta" style="grid-template-columns:repeat(5,minmax(0,1fr))">${P_ST.map(s=>`<div><i>${P_LBL[s]}</i><b class="big" style="font-size:28px">${c[s]||0}</b></div>`).join("")}</div>
+  <p class="note">Send from kody@kodyinkontrol.com yourself, then mark each one Sent here. ${soon?`Next deadline: <b>${esc(soon.brand)}</b>, ${esc(soon.deadline)}.`:""} Forms that ask you to accept terms or make an account are yours to tick.</p>`
+  :`<p class="note">No pitches yet. Add one with "Add a pitch".</p>`;
+ const chips=[["open","Still open"],["all","All"],...P_ST.map(s=>[s,P_LBL[s]])];
+ $("pChips").innerHTML=chips.map(([v,l])=>`<button class="chip" type="button" data-pst="${v}" aria-pressed="${pStF===v}">${esc(l)}</button>`).join("");
+ const f=pFiltered();
+ if(!pCur&&!pAdding&&f[0])pCur=f[0].id;
+ $("pList").innerHTML=f.length?f.map(x=>`<button class="row" type="button" data-pid="${esc(x.id)}" aria-current="${x.id===pCur&&!pAdding}"><b>${esc(x.brand)}</b><small>${esc(x.program||"")}${x.program?" · ":""}${esc(x.route||"")}</small><br>${pPill(x.status)} ${pDue(x)} <span class="tag dim">${esc(x.kind||"")}</span></button>`).join(""):`<div class="msg">Nothing here.</div>`;
+ const fo=document.activeElement;if(fo&&$("pDetail").contains(fo)&&/^(INPUT|TEXTAREA|SELECT)$/.test(fo.tagName))return;
+ renderPitchDetail();
+}
+function renderPitchDetail(){
+ const d=$("pDetail");
+ if(pAdding){d.innerHTML=`<h2>Add a pitch</h2><form class="f" id="pNew">
+  <label>Brand<input id="nB" required></label>
+  <label>Kind<select id="nK"><option>Sponsor / free gear</option><option>Gear review</option><option>Ambassador</option><option>Affiliate</option></select></label>
+  <label>Program<input id="nP"></label>
+  <label>How to send<select id="nR"><option>Email</option><option>Form</option><option>Network sign-up</option></select></label>
+  <label class="full">Send to (email address or the form's name)<input id="nT"></label>
+  <label>Deadline<input id="nD" type="date"></label>
+  <label>Subject<input id="nS"></label>
+  <label class="full">Pitch text<textarea id="nX" style="min-height:160px"></textarea></label>
+  <label class="full">Notes<textarea id="nN"></textarea></label>
+  <div class="full"><button class="btn" type="submit">Save pitch</button> <button class="btn q" type="button" id="nC">Cancel</button> <span class="note" id="nM" role="status"></span></div></form>`;return}
+ const x=pitches.find(p=>p.id===pCur);
+ if(!x){d.innerHTML=`<p class="note">Pick a pitch to see it.</p>`;return}
+ const hist=(x.history||[]).slice().reverse();
+ d.innerHTML=`<p>${pPill(x.status)} ${pDue(x)} <span class="tag dim">${esc(x.kind||"")}</span></p><h2>${esc(x.brand)}</h2>
+ <div class="meta"><div><i>Program</i>${esc(x.program||"–")}</div><div><i>What you get</i>${esc(x.offer||"Not stated")}</div>
+ <div><i>How to send</i>${esc(x.route||"–")}</div><div><i>Send to</i>${esc(x.to||"–")}</div>
+ <div><i>Send from</i>${esc(x.sentFrom||"kody@kodyinkontrol.com")}</div><div><i>Deadline</i>${esc(x.deadline||"None")}</div></div>
+ <form class="f" id="pEd"><label>Status<select id="eSt">${P_ST.map(s=>`<option value="${s}"${(x.status||"drafted")===s?" selected":""}>${P_LBL[s]}</option>`).join("")}</select></label>
+ <label>Deadline<input id="eD" type="date" value="${esc(x.deadline||"")}"></label>
+ <label class="full">Notes<textarea id="eN">${esc(x.notes||"")}</textarea></label>
+ <div class="full"><button class="btn" type="submit">Save</button> <span class="note" id="eM" role="status"></span></div></form>
+ ${x.subject?`<h3>Subject</h3><pre>${esc(x.subject)}</pre>`:""}
+ <h3>${/Email/.test(x.route||"")?"Email":"What to paste"}</h3><pre id="pTxt">${esc(x.text||"No text yet.")}</pre>
+ <p><button class="btn s" type="button" id="pCopy">Copy${x.subject?" subject and text":" text"}</button> <span class="note" id="pCopyM" role="status"></span></p>
+ ${x.source?`<p class="note">From ${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.source)}</a>`:esc(x.source)}.</p>`:""}
+ ${hist.length?`<h3>History</h3><ul class="hist">${hist.map(h=>`<li>${esc(P_LBL[h.status]||h.status||"")} <small>${esc(h.at||"")}${h.note?" · "+esc(h.note):""}</small></li>`).join("")}</ul>`:""}`;
+}
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-pst]");if(c){pStF=c.dataset.pst;pCur=null;renderPitches();return}
+ const r=e.target.closest("[data-pid]");if(r){pCur=r.dataset.pid;pAdding=false;renderPitches();if(innerWidth<900)$("pDetail").scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(e.target.id==="pAdd"){pAdding=true;pCur=null;renderPitches();renderPitchDetail();$("nB")&&$("nB").focus();return}
+ if(e.target.id==="nC"){pAdding=false;renderPitches();renderPitchDetail();return}
+ if(e.target.id==="pCopy"){const x=pitches.find(p=>p.id===pCur);if(!x)return;const t=(x.subject?"Subject: "+x.subject+"\n\n":"")+(x.text||"");
+  navigator.clipboard.writeText(t).then(()=>$("pCopyM").textContent="Copied.",()=>$("pCopyM").textContent="Couldn't copy here. Select the text above instead.")}
+});
+document.addEventListener("input",e=>{if(e.target.id==="pQ")renderPitches()});
+document.addEventListener("change",e=>{if(e.target.id==="pKind")renderPitches()});
+document.addEventListener("submit",async e=>{
+ if(e.target.id==="pEd"){e.preventDefault();const x=pitches.find(p=>p.id===pCur);if(!x||!db)return;const st=$("eSt").value,m=$("eM");
+  const nx={...x};delete nx.id;nx.notes=$("eN").value;nx.deadline=$("eD").value;
+  if(st!==(x.status||"drafted")){nx.status=st;nx.history=[...(x.history||[]),{at:pToday(),status:st}];if(st==="sent"&&!x.sentOn)nx.sentOn=pToday()}
+  m.textContent="Saving…";try{await db.doc("pitches/"+x.id).set(nx);m.textContent="Saved."}catch(err){m.textContent="Couldn't save. Try again."}}
+ if(e.target.id==="pNew"){e.preventDefault();if(!db)return;const b=$("nB").value.trim();if(!b)return;
+  const id=(b.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"pitch")+"-"+Date.now().toString(36);
+  const o={brand:b,kind:$("nK").value,program:$("nP").value.trim(),route:$("nR").value,to:$("nT").value.trim(),sentFrom:"kody@kodyinkontrol.com",deadline:$("nD").value,subject:$("nS").value.trim(),text:$("nX").value,notes:$("nN").value,status:"drafted",order:pitches.length+1,source:"Added in the hub",history:[{at:pToday(),status:"drafted",note:"Added in the hub"}]};
+  $("nM").textContent="Saving…";try{await db.doc("pitches/"+id).set(o);pAdding=false;pCur=id;$("nM").textContent=""}catch(err){$("nM").textContent="Couldn't save. Try again."}}
+});
+
 /* ---------- render + routing ---------- */
 function renderMoney(){renderInv();renderExp();renderBooks()}
 function render(){renderBotStatus();figs();renderToday();renderList();const f=document.activeElement;if(!(f&&$("detail").contains(f)&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)&&f.type!=="checkbox"))renderDetail();renderClients();renderMoney();applyFlash()}
-const VIEWS=["hub","today","leads","clients","money","bot","okh","kik","wf","roadmap"];
+const VIEWS=["hub","today","leads","clients","money","bot","okh","kik","pitch","wf","roadmap"];
 function go(v,push=true){
  if(!VIEWS.includes(v))v="hub";view=v;
  const bot=["today","leads","clients","money","bot"].includes(v);$("figsBar").hidden=!bot;
- const T={hub:["Owner hub","Every business you run, in one place."],okh:["Orange Key Homes","Section 8 and BRRRR rentals."],kik:["Kody in Kontrol","Your brand and posting schedule."],wf:["Workflows","Every n8n workflow, on and off."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
+ const T={hub:["Owner hub","Every business you run, in one place."],okh:["Orange Key Homes","Section 8 and BRRRR rentals."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. You send them yourself."],wf:["Workflows","Every n8n workflow, on and off."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
  $("hTitle").textContent=T[0];$("today").textContent=dayTxt+". "+T[1];
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
@@ -1037,6 +1135,7 @@ claude.use("db").then(d=>{
  sub("metrics",r=>{const s=r.find(x=>x.id==="hub-snapshot");if(s){SNAP=s;renderSnap()}DIGEST=r.find(x=>x.id==="daily-digest")||null;renderDigest();metrics=r.filter(x=>x.id!=="hub-snapshot"&&x.id!=="daily-digest")});
  sub("invoices",r=>{invoices=r});
  sub("expenses",r=>{expenses=r});
+ db.collection("pitches").onSnapshot(s=>{pitches=s.docs.map(x=>({id:x.id,...x.data()}));pitchLoaded=true;renderPitches()},()=>{$("pList").innerHTML='<div class="msg">Your pitch list isn\'t set up yet.</div>';$("pSum").innerHTML='<p class="note">Pitches show here once they\'re added.</p>'});
 });
 }
 </script>
