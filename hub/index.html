@@ -165,7 +165,7 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <div><b id="hMrr">–</b><span>signed per month</span></div>
 <div><b id="hNet">–</b><span>net this month</span></div>
 </div>
-<p class="note">Lead finders in n8n: the contractor gap finder (weekdays 6:15 AM) and the daily lead finder (weekdays 5:30 AM) are both on. Their new leads wait in n8n until the feed into this page is switched on.</p>
+<p class="note">Lead finders in n8n: the contractor gap finder (weekdays 6:15 AM) and the daily lead finder (weekdays 5:30 AM) are both on. The gap finder sends its new leads to this page after each run. The daily lead finder's leads still stay in n8n.</p>
 <div class="go"><button class="btn" type="button" data-to="today">Open Back Office Trades</button><button class="btn q" type="button" data-to="leads">Leads</button><button class="btn q" type="button" data-to="clients">Clients</button><button class="btn q" type="button" data-to="money">Money</button><button class="btn q" type="button" data-to="bot">Packages</button></div>
 </article>
 <article class="biz">
@@ -178,7 +178,7 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <li><b>A good deal:</b> at least $500 a month cash flow, 12% cash on cash, and a DSCR of 1.25 when financed.</li>
 <li><b>Limit:</b> 45 RentCast lookups a month.</li>
 </ul>
-<p class="note">Error alerts aren't switched on yet. It never contacts sellers or agents. Its finds will feed Orange Key Homes once that's built.</p>
+<p class="note">Error alerts aren't switched on yet. It never contacts sellers or agents. Its finds are kept on your older database account, so Orange Key Homes can't read them yet.</p>
 </article>
 <article class="biz">
 <p><span class="pill off">Off</span></p>
@@ -335,7 +335,7 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 <div class="box">
 <h2>Next, in order</h2>
 <ol class="road">
-<li><b>Lead finder feeds this page.</b> New contractor leads from your n8n finder land in Leads each weekday morning.</li>
+<li><b>Lead finders feed this page.</b> Started: the gap finder's new leads land in Leads each weekday morning. The daily lead finder is next.</li>
 <li><b>Payment reminders and pay links.</b> Unpaid invoices get a polite reminder, with a card or bank link to pay.</li>
 <li><b>Missed-call text-back and call log.</b> Every missed call gets a text and shows up here. Needs a business phone line.</li>
 <li><b>Job calendar.</b> Jobs, estimates and site visits on one calendar, with online booking from the website.</li>
@@ -359,7 +359,7 @@ nav .sep{align-self:center;font-size:13px;color:var(--mute);padding:0 4px 0 10px
 </div>
 <div class="box">
 <h2>How the pieces connect</h2>
-<p><b>Lead finder.</b> Your n8n finder saves contractors to its own table. A scheduled Claude task can copy new rows here each morning and mark them copied. It's switched off until you say go.</p>
+<p><b>Lead finders.</b> The contractor gap finder sends its new leads here after each weekday run. The daily lead finder still saves to its own table in n8n and isn't joined up yet.</p>
 <p><b>Your own login.</b> This page now runs on its own database with an email and password sign-in that only your email can use. Client logins, where each contractor sees only their own data, come later.</p>
 </div>
 </div>
@@ -945,9 +945,9 @@ function wfList(ws){return `<ul class="hist">${ws.map(wfRow).join("")}</ul>`}
 let DIGEST=null; // owner-only metrics row "daily-digest", written each morning by the n8n daily check-in
 function renderDigest(){
  if(!$("digest"))return;const d=DIGEST;
- if(!d){$("digestWhen").textContent="No check-in yet. It runs each morning at 5:30 once it's switched on.";$("digest").innerHTML="";return}
+ if(!d){$("digestWhen").textContent="No check-in yet. The first one runs at 5:30 AM.";$("digest").innerHTML="";return}
  const at=d.generatedAt?new Date(d.generatedAt):null,c=d.counts||{};
- $("digestWhen").textContent=d.status==="waiting"?(d.note||"Waiting for the first check-in."):`Checked ${at?at.toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"}):""}: ${c.total||0} emails in the last day, ${c.shown||0} worth a look`+(c.hiddenSecurity?`, ${c.hiddenSecurity} sign-in or security emails left out`:"")+".";
+ $("digestWhen").textContent=d.status==="waiting"?"No check-in yet. The first one runs at 5:30 AM, and then every morning.":`Checked ${at?at.toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"}):""}: ${c.total||0} emails in the last day, ${c.shown||0} worth a look`+(c.hiddenSecurity?`, ${c.hiddenSecurity} sign-in or security emails left out`:"")+".";
  const it=Array.isArray(d.items)?d.items:[];
  $("digest").innerHTML=it.length?it.map(x=>`<div class="act" style="cursor:default"><span class="k ${x.level==="high"?"late":""}">${esc(x.category)}</span><span><b>${esc(x.subject||"(no subject)")}</b><small>${esc(x.from)}${x.mailbox?" · to "+esc(x.mailbox):""}${x.when?" · "+esc(x.when):""}</small><br><small>${esc(x.gist)}</small><br><small><b style="display:inline">Next:</b> ${esc(x.next)}</small></span></div>`).join(""):(d.status==="waiting"?"":'<div class="msg">Nothing in your mail needs you today.</div>');
 }
@@ -1126,7 +1126,7 @@ const timer=setTimeout(()=>{if(!loaded.leads){$("acts").innerHTML='<div class="m
 claude.use("assets").then(a=>{assets=a;renderExp()}).catch(()=>{});
 claude.use("downloads").then(d=>{downloads=d}).catch(()=>{});
 claude.use("db").then(d=>{
- if(!d){clearTimeout(timer);$("acts").innerHTML='<div class="msg">Sign in to claude.ai to see your dashboard.</div>';$("list").innerHTML='<div class="msg">Sign in to claude.ai to see your leads.</div>';return}
+ if(!d){clearTimeout(timer);$("acts").innerHTML='<div class="msg">Sign in to see your dashboard.</div>';$("list").innerHTML='<div class="msg">Sign in to see your leads.</div>';return}
  db=d;
  const sub=(path,fn)=>db.collection(path).onSnapshot(s=>{fn(s.docs.map(x=>({id:x.id,...x.data()})));render()},()=>{});
  db.collection("leads").onSnapshot(s=>{clearTimeout(timer);leads=s.docs.map(x=>({id:x.id,...x.data()}));loaded.leads=true;if(!curLead){const f=filtered();curLead=f[0]?f[0].id:null}render()},()=>{clearTimeout(timer);$("list").innerHTML='<div class="msg">Couldn\'t load leads. Try reloading.</div>'});
