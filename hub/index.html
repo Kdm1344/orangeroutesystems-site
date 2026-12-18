@@ -214,6 +214,10 @@ button.btn[disabled]{opacity:.55;cursor:default}
 <button data-v="orcdeals" aria-pressed="false">Buildings</button>
 <button data-v="orcland" aria-pressed="false">Build sites</button>
 <button data-v="orcinv" aria-pressed="false">Investors</button>
+<button data-v="ordprops" aria-pressed="false">Properties</button>
+<button data-v="ordbooks" aria-pressed="false">Books</button>
+<button data-v="ordrecs" aria-pressed="false">Records</button>
+<button data-v="ordrep" aria-pressed="false">Report</button>
 </span>
 <span class="grp" data-g="kik" hidden>
 <button data-v="kik" aria-pressed="false">Brand</button>
@@ -324,7 +328,7 @@ button.btn[disabled]{opacity:.55;cursor:default}
 </article>
 </div>
 
-<div class="sec bz orc"><h2>Orange Route Commercial</h2><p class="note">Commercial buildings and land to buy or build on, and the investors to get to know.</p></div>
+<div class="sec bz orc"><h2>Orange Route Development</h2><p class="note">Land to build on, buildings to buy, the books and records behind them, and the investors to get to know.</p></div>
 <div class="cards">
 <article class="pcard" data-card="orcplan">
 <div class="pimg"><img src="img/orcplan.svg" alt="" loading="lazy"><span class="pill off">Starting out</span></div>
@@ -341,23 +345,50 @@ button.btn[disabled]{opacity:.55;cursor:default}
 <article class="pcard" data-card="orcdeals">
 <div class="pimg"><img src="img/orc.svg" alt="" loading="lazy"><span class="pill off" id="ocdPill">Finder switched off</span></div>
 <div class="pbody"><h3>Buildings for sale</h3>
-<p class="sum">Small flex, warehouse, contractor bay, strip and apartment buildings in central Virginia, scored 1 to 10.</p>
+<p class="sum">Small flex, warehouse, storage, retail and apartment buildings across the U.S., with estimated return and best use, best first.</p>
 <div class="mini"><div><b id="ocdNew">–</b><span>good ones to look at</span></div><div><b id="ocdAll">–</b><span>found so far</span></div></div>
 <div class="go"><button class="btn" type="button" data-to="orcdeals">Open</button><button class="btn q" type="button" data-det="orcdeals">Details</button></div></div>
 </article>
 <article class="pcard" data-card="orcland">
 <div class="pimg"><img src="img/orcland.svg" alt="" loading="lazy"><span class="pill off" id="oclPill">Finder switched off</span></div>
 <div class="pbody"><h3>Build sites</h3>
-<p class="sum">Commercial and industrial land for sale, with rough math for a first small building on each.</p>
+<p class="sum">Commercial and industrial land across the U.S., with the best thing to build and its estimated return, best first.</p>
 <div class="mini"><div><b id="oclNew">–</b><span>good ones to look at</span></div><div><b id="oclAll">–</b><span>found so far</span></div></div>
 <div class="go"><button class="btn" type="button" data-to="orcland">Open</button><button class="btn q" type="button" data-det="orcland">Details</button></div></div>
 </article>
 <article class="pcard" data-card="orcinv">
 <div class="pimg"><img src="img/orcinv.svg" alt="" loading="lazy"><span class="pill off" id="ociPill">Finder switched off</span></div>
 <div class="pbody"><h3>Private investors</h3>
-<p class="sum">Investor groups, private lenders and funds to get to know. A list only: you reach out yourself.</p>
+<p class="sum">Investor groups, private lenders, construction lenders and funds to get to know. A list only: you reach out yourself.</p>
 <div class="mini"><div><b id="ociNew">–</b><span>new to look at</span></div><div><b id="ociAll">–</b><span>listed so far</span></div></div>
 <div class="go"><button class="btn" type="button" data-to="orcinv">Open</button><button class="btn q" type="button" data-det="orcinv">Details</button></div></div>
+</article>
+<article class="pcard" data-card="ordprops">
+<div class="pimg"><img src="img/ordprops.svg" alt="" loading="lazy"><span class="pill on">Ready</span></div>
+<div class="pbody"><h3>Properties and projects</h3>
+<p class="sum">Each building you own and each project you build, with its budget, loan and where it stands.</p>
+<div class="mini"><div><b id="odpAll">–</b><span>properties and projects</span></div><div><b id="odpAct">–</b><span>under way</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="ordprops">Open</button><button class="btn q" type="button" data-det="ordprops">Details</button></div></div>
+</article>
+<article class="pcard" data-card="ordbooks">
+<div class="pimg"><img src="img/ordbooks.svg" alt="" loading="lazy"><span class="pill on">Ready</span></div>
+<div class="pbody"><h3>Books</h3>
+<p class="sum">Money in and out for each property and project: rent, costs, build costs, loan draws, change orders, lien waivers and reserves.</p>
+<div class="mini"><div><b id="odbYr">–</b><span>entries this year</span></div><div><b id="odbLien">–</b><span>lien waivers to collect</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="ordbooks">Open</button><button class="btn q" type="button" data-det="ordbooks">Details</button></div></div>
+</article>
+<article class="pcard" data-card="ordrecs">
+<div class="pimg"><img src="img/ordrecs.svg" alt="" loading="lazy"><span class="pill on">Ready</span></div>
+<div class="pbody"><h3>Records</h3>
+<p class="sum">Deal files, appraisals, permits, contracts, insurance, closing papers and leases, filed by property, with a rent roll.</p>
+<div class="mini"><div><b id="odrAll">–</b><span>records filed</span></div><div><b id="odrExp">–</b><span>expiring in 60 days</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="ordrecs">Open</button><button class="btn q" type="button" data-det="ordrecs">Details</button></div></div>
+</article>
+<article class="pcard" data-card="ordrep">
+<div class="pimg"><img src="img/ordrep.svg" alt="" loading="lazy"><span class="pill on">Ready</span></div>
+<div class="pbody"><h3>P&amp;L and lender summary</h3>
+<p class="sum">Profit and loss for each property, and a one-page summary for a lender, an investor or your CPA.</p>
+<div class="go"><button class="btn" type="button" data-to="ordrep">Open</button><button class="btn q" type="button" data-det="ordrep">Details</button></div></div>
 </article>
 </div>
 
@@ -715,18 +746,101 @@ button.btn[disabled]{opacity:.55;cursor:default}
 <section id="v-orcdeals" hidden>
 <div class="box"><h2>Buildings to look at</h2><p class="note" id="ocdSum">Loading…</p><div id="ocdList" class="feed"></div></div>
 <div class="box"><h2>Reviewed</h2><p class="sum" id="ocdDoneSum">None yet.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="ocdDone" class="feed"></div></div></div>
-<div class="box"><h2>How the building finder works</h2><p class="sum">Mondays and Thursdays at 7 AM, once switched on, it searches for small commercial buildings for sale in central Virginia and scores each one 1 to 10.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>It looks for flex and contractor bay buildings, small warehouses, small strip retail, 5+ unit apartments and small mixed use. The score weighs the cap rate, the cash a purchase would take against your budget, any upside it can see and the building type. Listings without a price score 4 at most. Numbers come from the listing snippets, so check each listing. It buys nothing and contacts nobody.</p></div></div>
+<div class="box"><h2>How the building finder works</h2><p class="sum">Mondays and Thursdays at 7 AM it searches small commercial buildings for sale across 29 U.S. markets, works out an estimated return and the best use for each, and ranks them best first.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>Each run searches 4 market and building type pairs and moves on to the next ones, so every market comes around every few weeks. It looks at flex and contractor bays, small warehouses, self storage, strip retail, 5+ unit apartments and mixed use.</p><p><b>Estimated return:</b> NOI comes from the listing, or from its cap rate, or from a market rent estimate. The loan is 75% at 7.5% over 25 years, with 25% down plus 3% closing and 7% vacancy. From that it works out DSCR, cash flow, cash on cash, value at the local market cap rate and the highest price a loan supports.</p><p><b>Best use:</b> what the building would earn the most as, with the reason.</p><p>The score weighs cash on cash, DSCR, value against price, cash needed against your budget, and whether the NOI is the listing's own or an estimate. Listings without a price score 4 at most. Check every listing, local rents and a lender quote. It buys nothing and contacts nobody.</p></div></div>
 </section>
 <section id="v-orcland" hidden>
 <div class="box"><h2>Build sites to look at</h2><p class="note" id="oclSum">Loading…</p><div id="oclList" class="feed"></div></div>
 <div class="box"><h2>Reviewed</h2><p class="sum" id="oclDoneSum">None yet.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="oclDone" class="feed"></div></div></div>
-<div class="box"><h2>How the build site finder works</h2><p class="sum">Tuesdays at 7 AM, once switched on, it searches for commercial and industrial land for sale in central Virginia and works out a rough first building on each.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>Its rough first building is about 6,000 sq ft at $95 a sq ft, with site work, 8% soft costs, $12 a sq ft NNN rent and a 7.5% cap rate. The score weighs yield on cost, land price, zoning, public water and sewer, and lot size. Zoning, utilities, wetlands and real bids still need checking. It buys nothing and contacts nobody.</p></div></div>
+<div class="box"><h2>How the build site finder works</h2><p class="sum">Tuesdays at 7 AM it searches commercial and industrial land for sale across 29 U.S. markets, picks the best thing to build on each, works out its estimated return and ranks them best first.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>Each run searches 4 markets and moves on to the next ones. For each lot it picks a best use: flex and contractor bays, a small warehouse, self storage, small apartments, a retail pad or mixed use, with the reason.</p><p><b>Estimated return:</b> build cost per sq ft for that use, scaled for the area, plus site work and soft costs. Rent, vacancy and the cap rate are estimates for that market. The construction loan covers 80% of cost, and the refinance is the lower of 75% of value or what a DSCR of 1.25 supports. From that it shows yield on cost, value when leased, cash to start, cash back at the refinance and cash flow after it.</p><p>The score weighs yield on cost against the market cap rate, cash to start against your budget, zoning, utilities and lot size. Zoning, utilities, wetlands and real bids still need checking. It buys nothing and contacts nobody.</p></div></div>
 </section>
 <section id="v-orcinv" hidden>
 <div class="box"><h2>Investors to get to know</h2><p class="note" id="ociSum">Loading…</p><div id="ociList" class="feed"></div></div>
 <div class="box"><h2>Reviewed</h2><p class="sum" id="ociDoneSum">None yet.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="ociDone" class="feed"></div></div></div>
 <div class="box"><h2>Before you take anyone's money</h2><p class="sum">Pooling money from investors for a deal is usually a securities offering, so talk with a securities attorney first.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>Most small deals use Regulation D. Under 506(b) you can't advertise and take money from people you already know. Under 506(c) you can advertise but every investor must be accredited and verified. Both need a Form D filed with the SEC within 15 days of the first sale, plus a Virginia notice filing. A private loan from one lender, secured by the property, is simpler. This is not legal advice.</p></div></div>
-<div class="box"><h2>How the investor finder works</h2><p class="sum">Wednesdays at 7 AM, once switched on, it lists investor groups, private lenders, real estate funds and clubs in Virginia from public search results.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>It lists organizations only, with their public business website and contact. It never sends a message, signs up or contacts anyone. You decide who to reach out to.</p></div></div>
+<div class="box"><h2>How the investor finder works</h2><p class="sum">Wednesdays at 7 AM it lists investor groups, private lenders, real estate funds and clubs in Virginia, plus construction and DSCR lenders that lend nationwide, from public search results.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>It lists organizations only, with their public business website and contact. It never sends a message, signs up or contacts anyone. You decide who to reach out to.</p></div></div>
+</section>
+<section id="v-ordprops" hidden>
+<div class="box"><h2>Properties and projects</h2><p class="note" id="odpSum">Loading…</p><div id="odpList" class="feed"></div></div>
+<div class="box"><h2 id="opFT">Add a property or project</h2><p class="sum">Add each building or lot before any money moves, so every cost lands in the right place from day one.</p><button class="btn s det" type="button" aria-expanded="false" id="opOpen">Add one</button><div class="more" hidden>
+<form class="f three" id="odpF">
+<label>Name<input id="opName" required autocomplete="off" placeholder="For example: Flex building on Route 3"></label>
+<label>Address<input id="opAddr" autocomplete="off"></label>
+<label>What it is<select id="opKind"><option>Build project</option><option>Building to own</option><option>Land held</option></select></label>
+<label>Where it stands<select id="opStat"><option>Looking</option><option>Under contract</option><option>Owned</option><option>Building</option><option>Leasing up</option><option>Leased</option><option>Sold</option></select></label>
+<label>Contract or purchase date<input id="opDate" type="date"></label>
+<label>Purchase price ($)<input id="opPrice" type="number" inputmode="decimal" min="0" step="1000"></label>
+<label>Total project budget ($)<input id="opBudget" type="number" inputmode="decimal" min="0" step="1000"></label>
+<label>Loan amount ($)<input id="opLoan" type="number" inputmode="decimal" min="0" step="1000"></label>
+<label>Lender<input id="opLender" autocomplete="off"></label>
+<label>Loan rate (%)<input id="opRate" type="number" inputmode="decimal" min="0" step="0.05"></label>
+<label>Building size (sq ft)<input id="opSqft" type="number" inputmode="decimal" min="0" step="100"></label>
+<label>Units or spaces<input id="opUnits" type="number" inputmode="decimal" min="0" step="1"></label>
+<label class="full">Notes<input id="opNote" autocomplete="off"></label>
+<div class="full"><button class="btn" type="submit">Save</button> <button class="btn q" type="button" id="opCancel" hidden>Cancel edit</button> <span class="note" id="opMsg" role="status"></span></div>
+</form></div></div>
+<div class="box"><h2>How the back office fits together</h2><p class="sum">Properties hold everything. Books record each dollar against a property, Records keep its papers, and the report turns both into a P&amp;L and a lender summary.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>Keep one entry here for each building or lot, and keep these books apart from Back Office Trades money, so each business has its own records. Costs for the company itself, like forming the LLC, go under Company.</p><p>A property can't be deleted while it still has entries or records, so nothing is left without a home.</p><p class="note">A running record for you, your lender and your CPA, not tax or legal advice.</p></div></div>
+</section>
+<section id="v-ordbooks" hidden>
+<div class="tools"><label for="obProp" class="note">Property</label><select id="obProp"></select><label for="obYr" class="note">Year</label><select id="obYr"></select><button class="btn q" id="obCsv" type="button">Export (CSV)</button><span class="note" id="obMsg" role="status"></span></div>
+<div class="box"><h2 id="obTotT">Totals</h2><div id="obTot"></div></div>
+<div class="box"><h2>Add an entry</h2><p class="sum">Record money in or out against a property or project, with the receipt, invoice or draw request.</p><button class="btn s det" type="button" aria-expanded="false">Add an entry</button><div class="more" hidden>
+<form class="f three" id="obF">
+<label>Date<input id="bDate" type="date" required></label>
+<label>Property<select id="bProp"></select></label>
+<label>Kind<select id="bType"></select></label>
+<label>Category<select id="bCat"></select></label>
+<label>Paid to or received from<input id="bPayee" autocomplete="off"></label>
+<label>Amount ($)<input id="bAmt" type="number" inputmode="decimal" min="0" step="0.01" required></label>
+<label id="bIntL" hidden>Interest part ($)<input id="bInt" type="number" inputmode="decimal" min="0" step="0.01"></label>
+<label id="bCoL" hidden>Change order number<input id="bCo" autocomplete="off"></label>
+<label id="bDrawL" hidden>Draw number<input id="bDraw" autocomplete="off"></label>
+<label id="bLienL" hidden>Lien waiver<select id="bLien"><option value="">Not needed</option><option value="needed">Needed</option><option value="received">Received</option></select></label>
+<label class="full">Note<input id="bMemo" autocomplete="off"></label>
+<label class="full" id="bFileL">Receipt, invoice or draw request (optional)<input id="bFile" type="file" accept="image/*,application/pdf"></label>
+<div class="full"><button class="btn" type="submit">Save</button> <span class="note" id="bMsg" role="status"></span></div>
+</form></div></div>
+<div class="box"><h2>Entries</h2><div id="obList"></div></div>
+<div class="box"><h2>The kinds of entries</h2><p class="sum">Six kinds keep rent, running costs, build costs and loans apart, the way a lender or CPA reads them.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><ul>
+<li><b>Income:</b> rent, CAM and NNN reimbursements, late fees and other income.</li>
+<li><b>Operating expense:</b> taxes, insurance, utilities, repairs, management and other running costs. Income minus these is NOI.</li>
+<li><b>Build or purchase cost:</b> land, closing, design, permits, site work, the building contract, change orders and other costs that become part of the building. They add to its cost instead of counting as expenses.</li>
+<li><b>Money in:</b> construction loan draws, your own cash, investor money and refinance proceeds.</li>
+<li><b>Loan payment:</b> payments on a loan, with the interest part noted for your CPA.</li>
+<li><b>Reserves:</b> money set aside for repairs, taxes or tenant turnover, and money used from it.</li>
+</ul><p class="note">Payments to contractors can track a lien waiver, so each one is in hand before the next draw. Not tax advice.</p></div></div>
+</section>
+<section id="v-ordrecs" hidden>
+<div class="tools"><label for="orProp" class="note">Property</label><select id="orProp"></select><span class="note" id="orMsg" role="status"></span></div>
+<div class="box"><h2>Coming up</h2><p class="note" id="orSoonSum">Loading…</p><div id="orSoon"></div></div>
+<div class="box"><h2>Add a record</h2><p class="sum">File a paper or a photo of it against a property: a contract, permit, policy, appraisal, lease and so on.</p><button class="btn s det" type="button" aria-expanded="false">Add a record</button><div class="more" hidden>
+<form class="f three" id="orF">
+<label>Property<select id="rProp"></select></label>
+<label>Type<select id="rType"></select></label>
+<label>Title<input id="rTitle" required autocomplete="off" placeholder="For example: Builder's risk policy"></label>
+<label>Date<input id="rDate" type="date"></label>
+<label id="rExpL">Expires<input id="rExp" type="date"></label>
+<label>From or with<input id="rParty" autocomplete="off" placeholder="Company, agency or person"></label>
+<label class="rl" hidden>Tenant<input id="rTen" autocomplete="off"></label>
+<label class="rl" hidden>Space<input id="rSpace" autocomplete="off" placeholder="For example: Bay 2"></label>
+<label class="rl" hidden>Size (sq ft)<input id="rSf" type="number" inputmode="decimal" min="0" step="10"></label>
+<label class="rl" hidden>Rent a month ($)<input id="rRent" type="number" inputmode="decimal" min="0" step="1"></label>
+<label class="rl" hidden>Lease starts<input id="rStart" type="date"></label>
+<label class="full">Note<input id="rNote" autocomplete="off"></label>
+<label class="full" id="rFileL">File, photo or PDF (optional)<input id="rFile" type="file" accept="image/*,application/pdf"></label>
+<div class="full"><button class="btn" type="submit">Save</button> <span class="note" id="rMsg" role="status"></span></div>
+</form></div></div>
+<div class="box"><h2>Records</h2><div id="orList"></div></div>
+<div class="box"><h2>Rent roll</h2><p class="sum" id="orRollSum">Built from the leases you file here.</p><div id="orRoll"></div></div>
+</section>
+<section id="v-ordrep" hidden>
+<div class="tools"><label for="oqProp" class="note">Property</label><select id="oqProp"></select><label for="oqYr" class="note">Year</label><select id="oqYr"></select><button class="btn q" id="oqCopy" type="button">Copy summary</button><button class="btn q" id="oqCsv" type="button">Export P&amp;L (CSV)</button><span class="note" id="oqMsg" role="status"></span></div>
+<div class="cols">
+<div class="box"><h2 id="oqPlT">Profit and loss</h2><div id="oqPl"></div></div>
+<div class="box"><h2>Project cost and funding</h2><div id="oqCost"></div></div>
+</div>
+<div class="box"><h2>Lender and investor summary</h2><div id="oqSum"></div></div>
+<div class="box"><h2>Papers a lender asks for</h2><p class="sum" id="oqDocsSum"></p><ul class="chk" id="oqDocs"></ul></div>
+<p class="note">Built from your books and records. Rough figures for you, your lender and your CPA, not tax, legal or financial advice.</p>
 </section>
 <section id="v-wf" hidden>
 <div class="box"><h2>Loose ends</h2><p class="sum" id="wfLooseSum">Loading…</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><ul id="wfLoose"></ul></div></div>
@@ -749,7 +863,7 @@ button.btn[disabled]{opacity:.55;cursor:default}
 <script>
 (()=>{
 const CFG={url:"https://husgkyoreuhllxfjrmlk.supabase.co",key:"sb_publishable_erkj6BYnQ8ZPzB7g413mbw_WmkF9aw2"};
-const TABLES=new Set(["leads","touches","clients","metrics","invoices","expenses","pitches"]);
+const TABLES=new Set(["leads","touches","clients","metrics","invoices","expenses","pitches","ord_props","ord_ledger","ord_records"]);
 const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});
 const listeners={};
 let ready,readyResolve,done=false;ready=new Promise(r=>readyResolve=r);
@@ -770,7 +884,7 @@ const db={
  // hub_feed: what the n8n workflows send to the hub, by business. Owners can read it and mark items done.
  async feed(){const{data,error}=await sb.from("hub_feed").select("id,business,source,kind,title,data,needs_you,status,created_at,updated_at").order("created_at",{ascending:false}).limit(500);if(error)throw error;return data||[]},
  async feedStatus(id,status){const{error}=await sb.from("hub_feed").update({status,updated_at:new Date().toISOString()}).eq("id",id);if(error)throw error},
- // Orange Route Commercial: what its finders send (owner-only), and its private plan and settings.
+ // Orange Route Development: what its finders send (owner-only), and its private plan and settings.
  async orc(){const{data,error}=await sb.from("orc_feed").select("id,kind,source,title,data,score,needs_you,status,created_at,updated_at").order("created_at",{ascending:false}).limit(500);if(error)throw error;return data||[]},
  async orcStatus(id,status){const{error}=await sb.from("orc_feed").update({status,updated_at:new Date().toISOString()}).eq("id",id);if(error)throw error},
  async orcDocs(){const{data,error}=await sb.from("orc_docs").select("id,data");if(error)throw error;return data||[]}
@@ -1460,9 +1574,9 @@ $("botPrice").addEventListener("click",async e=>{const b=e.target.closest("[data
 
 
 /* ---------- home: what needs you first, picture card numbers, details ---------- */
-const AREA={hub:"",orcplan:"Orange Route Commercial",orcan:"Orange Route Commercial",orcdeals:"Orange Route Commercial",orcland:"Orange Route Commercial",orcinv:"Orange Route Commercial",today:"Back Office Trades",leads:"Back Office Trades",quotes:"Back Office Trades",clients:"Back Office Trades",money:"Back Office Trades",bot:"Back Office Trades",deals:"Orange Route Homes",rdf:"Orange Route Homes",okh:"Orange Route Homes",finds:"Orange Route Trading",kik:"Kody in Kontrol",pitch:"Kody in Kontrol",mail:"Everyday",wf:"Everyday",mentor:"Everyday",roadmap:"Everyday"};
-const GRP={orcplan:"orc",orcan:"orc",orcdeals:"orc",orcland:"orc",orcinv:"orc",today:"bot",leads:"bot",quotes:"bot",clients:"bot",money:"bot",bot:"bot",deals:"homes",rdf:"homes",okh:"homes",finds:"trading",kik:"kik",pitch:"kik",mail:"sys",wf:"sys",mentor:"sys",roadmap:"sys"};
-const HIMG={orcplan:"orcplan.svg",orcan:"orcan.svg",orcdeals:"orc.svg",orcland:"orcland.svg",orcinv:"orcinv.svg",today:"bot.jpg",leads:"leads.svg",quotes:"quotes.svg",deals:"deals.svg",finds:"finds.svg",clients:"clients.svg",money:"money.svg",bot:"pricing.svg",okh:"rdf.svg",kik:"kik.jpg",pitch:"pitches.svg",mail:"mail.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
+const AREA={hub:"",orcplan:"Orange Route Development",orcan:"Orange Route Development",orcdeals:"Orange Route Development",orcland:"Orange Route Development",orcinv:"Orange Route Development",ordprops:"Orange Route Development",ordbooks:"Orange Route Development",ordrecs:"Orange Route Development",ordrep:"Orange Route Development",today:"Back Office Trades",leads:"Back Office Trades",quotes:"Back Office Trades",clients:"Back Office Trades",money:"Back Office Trades",bot:"Back Office Trades",deals:"Orange Route Homes",rdf:"Orange Route Homes",okh:"Orange Route Homes",finds:"Orange Route Trading",kik:"Kody in Kontrol",pitch:"Kody in Kontrol",mail:"Everyday",wf:"Everyday",mentor:"Everyday",roadmap:"Everyday"};
+const GRP={orcplan:"orc",orcan:"orc",orcdeals:"orc",orcland:"orc",orcinv:"orc",ordprops:"orc",ordbooks:"orc",ordrecs:"orc",ordrep:"orc",today:"bot",leads:"bot",quotes:"bot",clients:"bot",money:"bot",bot:"bot",deals:"homes",rdf:"homes",okh:"homes",finds:"trading",kik:"kik",pitch:"kik",mail:"sys",wf:"sys",mentor:"sys",roadmap:"sys"};
+const HIMG={orcplan:"orcplan.svg",orcan:"orcan.svg",orcdeals:"orc.svg",orcland:"orcland.svg",orcinv:"orcinv.svg",ordprops:"ordprops.svg",ordbooks:"ordbooks.svg",ordrecs:"ordrecs.svg",ordrep:"ordrep.svg",today:"bot.jpg",leads:"leads.svg",quotes:"quotes.svg",deals:"deals.svg",finds:"finds.svg",clients:"clients.svg",money:"money.svg",bot:"pricing.svg",okh:"rdf.svg",kik:"kik.jpg",pitch:"pitches.svg",mail:"mail.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
 const setT=(id,t)=>{const e=$(id);if(e)e.textContent=t};
 function renderHome(){
  const box=$("needTiles");if(!box)return;
@@ -1499,6 +1613,8 @@ function renderHome(){
  if(ORCOK){const dn=orcNew("deal").filter(x=>x.needs_you),ln=orcNew("land").filter(x=>x.needs_you);
   T.push({to:"orcdeals",n:dn.length,l:"commercial buildings to look at",s:dn[0]?"Best: "+dn[0].title:orcOn("Building finder")?"Nothing scored 7 or more yet":"Building finder is switched off"});
   T.push({to:"orcland",n:ln.length,l:"build sites to look at",s:ln[0]?"Best: "+ln[0].title:orcOn("Build site finder")?"Nothing scored 7 or more yet":"Build site finder is switched off"});}
+ if(OLOAD.l){const lw=oLien(OLED).length;if(lw)T.push({to:"ordbooks",n:lw,l:"lien waivers to collect",s:"Orange Route Development books"})}
+ if(OLOAD.r){const ex=oSoon("*",30);if(ex.length)T.push({to:"ordrecs",n:ex.length,l:"records expiring soon",s:ex[0].title+(ex[0].expires<today?" has expired":" ends "+nice(ex[0].expires)),hot:ex.some(r=>r.expires<today)})}
  if(SNAP)T.push({to:"wf",n:SNAP.loose.length,l:"loose ends to finish",s:"In your workflows and systems"});
  if(!T.length){box.innerHTML='<div class="msg">Loading what needs you…</div>';return}
  T.sort((a,b)=>(b.hot-a.hot)||((b.n>0)-(a.n>0)));
@@ -1517,13 +1633,13 @@ function renderSnapExtra(){if(!SNAP)return;
  const rd=snapGroup("Rental deal finder"),me=snapGroup("Mentor outreach");
  setT("rdfWfSum",onOf(rd)+".");if($("rdfWf"))$("rdfWf").innerHTML=wfList(rd);
  setT("mentorWfSum",onOf(me)+".");if($("mentorWf"))$("mentorWf").innerHTML=wfList(me);
- const groups=SNAP.workflows.concat(orcWf().length?[{group:"Orange Route Commercial",items:orcWf()}]:[]);
+ const groups=SNAP.workflows.concat(orcWf().length?[{group:"Orange Route Development",items:orcWf()}]:[]);
  $("wfGroups").innerHTML=groups.map(gr=>`<div class="box"><h2>${esc(gr.group)}</h2><p class="sum">${esc(onOf(gr.items))}.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden>${wfList(gr.items)}</div></div>`).join("");
  const all=groups.flatMap(g=>g.items);$("wfOn").textContent=all.filter(w=>w.on).length;$("wfAll").textContent=all.reduce((n,w)=>n+(w.count||1),0);
 }
-const DET={orcplan:"Orange Route Commercial plan",orcan:"Commercial deal analyzer",orcdeals:"Buildings for sale",orcland:"Build sites",orcinv:"Private investors",bot:"Back Office Trades",quotes:"Quote requests",deals:"Rental deals",renters:"Renters and properties",finds:"Product finds",trading:"Orange Route Trading",okh:"Section 8 plan and screener",kik:"Kody in Kontrol",mail:"Mail check-in",leads:"Leads",clients:"Clients",money:"Money",pricing:"Pricing and client log",pitch:"Pitches",wf:"Workflows",rdf:"Rental deal finder",mentor:"Mentor outreach",roadmap:"Roadmap"};
-const DIMG={orcplan:"orcplan.svg",orcan:"orcan.svg",orcdeals:"orc.svg",orcland:"orcland.svg",orcinv:"orcinv.svg",bot:"bot.jpg",quotes:"quotes.svg",deals:"deals.svg",renters:"okh.svg",finds:"finds.svg",trading:"trading.svg",okh:"rdf.svg",kik:"kik.jpg",mail:"mail.svg",leads:"leads.svg",clients:"clients.svg",money:"money.svg",pricing:"pricing.svg",pitch:"pitches.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
-const DGO={orcplan:"orcplan",orcan:"orcan",orcdeals:"orcdeals",orcland:"orcland",orcinv:"orcinv",bot:"today",quotes:"quotes",deals:"deals",finds:"finds",okh:"okh",kik:"kik",mail:"mail",leads:"leads",clients:"clients",money:"money",pricing:"bot",pitch:"pitch",wf:"wf",rdf:"rdf",mentor:"mentor",roadmap:"roadmap"};
+const DET={orcplan:"Orange Route Development plan",orcan:"Development deal analyzer",orcdeals:"Buildings for sale",orcland:"Build sites",orcinv:"Private investors",ordprops:"Properties and projects",ordbooks:"Books",ordrecs:"Records",ordrep:"P&L and lender summary",bot:"Back Office Trades",quotes:"Quote requests",deals:"Rental deals",renters:"Renters and properties",finds:"Product finds",trading:"Orange Route Trading",okh:"Section 8 plan and screener",kik:"Kody in Kontrol",mail:"Mail check-in",leads:"Leads",clients:"Clients",money:"Money",pricing:"Pricing and client log",pitch:"Pitches",wf:"Workflows",rdf:"Rental deal finder",mentor:"Mentor outreach",roadmap:"Roadmap"};
+const DIMG={orcplan:"orcplan.svg",orcan:"orcan.svg",orcdeals:"orc.svg",orcland:"orcland.svg",orcinv:"orcinv.svg",ordprops:"ordprops.svg",ordbooks:"ordbooks.svg",ordrecs:"ordrecs.svg",ordrep:"ordrep.svg",bot:"bot.jpg",quotes:"quotes.svg",deals:"deals.svg",renters:"okh.svg",finds:"finds.svg",trading:"trading.svg",okh:"rdf.svg",kik:"kik.jpg",mail:"mail.svg",leads:"leads.svg",clients:"clients.svg",money:"money.svg",pricing:"pricing.svg",pitch:"pitches.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
+const DGO={orcplan:"orcplan",orcan:"orcan",orcdeals:"orcdeals",orcland:"orcland",orcinv:"orcinv",ordprops:"ordprops",ordbooks:"ordbooks",ordrecs:"ordrecs",ordrep:"ordrep",bot:"today",quotes:"quotes",deals:"deals",finds:"finds",okh:"okh",kik:"kik",mail:"mail",leads:"leads",clients:"clients",money:"money",pricing:"bot",pitch:"pitch",wf:"wf",rdf:"rdf",mentor:"mentor",roadmap:"roadmap"};
 const meta=rows=>`<div class="meta">${rows.map(([a,b])=>`<div><i>${esc(a)}</i>${esc(b)}</div>`).join("")}</div>`;
 const wfs=n=>{const w=snapGroup(n);return w.length?`<h4>Workflows (${esc(onOf(w))})</h4>`+wfList(w):""};
 const later=()=>SNAP?"":'<p class="note">More shows here once your data loads.</p>';
@@ -1560,14 +1676,18 @@ function detBody(k){
   return`<p>Products worth selling for Orange Route Trading, picked by the product trend finder with rough profit per unit on Shopify, TikTok Shop and Amazon. It buys nothing and contacts nobody.</p>${meta([["New to look at",nw.length],["Reviewed",f.length-nw.length]])}<p class="note">${f.length?"":"No finds yet. "}The trend finder is built and switched off. Once it's on, it runs Mondays and Thursdays at 6 AM.</p>`}
  case"mentor":return`<p>Finds business owners to connect with and drafts an intro for you to approve. All six steps are switched off today.</p>${meta([["Finding","Weekdays at 7 AM once on"],["Drafting","Weekdays at 8 AM, as drafts"],["Sending","Off until you say yes, then at most 10 a day"],["Still needed","Your own words for the pitch"]])}<p class="note">Names and contact details stay in n8n and never show here.</p>${wfs("Mentor outreach")}`;
  case"orcplan":{const p=ORCDOC.plan;if(!ORCOK)return orcWait();
-  return`<p>Your starter plan for Orange Route Commercial, under Orange Route Systems: what your budget can do, first deal options, ways to pay, taking money from investors and the main risks.</p>${p&&Array.isArray(p.sections)?`<h4>What's in it</h4><ul>${p.sections.map(x=>`<li>${esc(x.h)}</li>`).join("")}</ul>`:'<p class="note">The plan shows here once it loads.</p>'}<p class="note">Rough numbers to learn from, not financial, tax or legal advice.</p>`}
+  return`<p>Your starter plan for Orange Route Development, under Orange Route Systems: what your budget can do, first deal options, ways to pay, taking money from investors and the main risks.</p>${p&&Array.isArray(p.sections)?`<h4>What's in it</h4><ul>${p.sections.map(x=>`<li>${esc(x.h)}</li>`).join("")}</ul>`:'<p class="note">The plan shows here once it loads.</p>'}<p class="note">Rough numbers to learn from, not financial, tax or legal advice.</p>`}
  case"orcan":return`<p>Two ways to check a deal. Buy a building: NOI, cap rate, value at the market cap rate, DSCR, cash flow, cash needed and the highest price a loan supports. Build on land: total cost, yield on cost, value when leased, equity created, and what a cash-out refinance gives back.</p><p class="note">It runs on this page only. Nothing is saved or sent.</p>`;
  case"orcdeals":{if(!ORCOK)return orcWait();const a=orcOf("deal"),nw=a.filter(x=>x.status!=="done");
-  return`<p>Small commercial buildings for sale in central Virginia, from the building finder, scored 1 to 10 on cap rate, cash needed, upside and type. It buys nothing and contacts nobody.</p>${meta([["To look at",nw.length],["Scored 7 or more",nw.filter(x=>x.needs_you).length],["Reviewed",a.length-nw.length],["Finder",orcOn("Building finder")?"On":"Switched off"]])}`}
+  return`<p>Small commercial buildings for sale across 29 U.S. markets, from the building finder, each with an estimated return and its best use, ranked best first. It buys nothing and contacts nobody.</p>${meta([["To look at",nw.length],["Scored 7 or more",nw.filter(x=>x.needs_you).length],["Reviewed",a.length-nw.length],["Finder",orcOn("Building finder")?"On":"Switched off"]])}`}
  case"orcland":{if(!ORCOK)return orcWait();const a=orcOf("land"),nw=a.filter(x=>x.status!=="done");
-  return`<p>Commercial and industrial land for sale in central Virginia, from the build site finder, with rough math for a first small building on each.</p>${meta([["To look at",nw.length],["Scored 7 or more",nw.filter(x=>x.needs_you).length],["Reviewed",a.length-nw.length],["Finder",orcOn("Build site finder")?"On":"Switched off"]])}`}
+  return`<p>Commercial and industrial land for sale across 29 U.S. markets, from the build site finder, with the best thing to build on each and its estimated return, ranked best first.</p>${meta([["To look at",nw.length],["Scored 7 or more",nw.filter(x=>x.needs_you).length],["Reviewed",a.length-nw.length],["Finder",orcOn("Build site finder")?"On":"Switched off"]])}`}
  case"orcinv":{if(!ORCOK)return orcWait();const a=orcOf("investor"),nw=a.filter(x=>x.status!=="done");
-  return`<p>Investor groups, private lenders and funds in Virginia from public search results. It's a list only. Nobody is contacted, and you decide who to reach out to.</p>${meta([["New to look at",nw.length],["Reviewed",a.length-nw.length],["Finder",orcOn("Private investor finder")?"On":"Switched off"]])}<p class="note">Before taking money from investors, talk with a securities attorney.</p>`}
+  return`<p>Investor groups, private lenders and funds in Virginia, plus construction and DSCR lenders that lend nationwide, from public search results. It's a list only. Nobody is contacted, and you decide who to reach out to.</p>${meta([["New to look at",nw.length],["Reviewed",a.length-nw.length],["Finder",orcOn("Private investor finder")?"On":"Switched off"]])}<p class="note">Before taking money from investors, talk with a securities attorney.</p>`}
+ case"ordprops":return`<p>Every building and build site you own or have under contract, with its budget, loan, what's been spent and drawn, and its NOI. Add a property here before any money moves.</p>${OLOAD.p?meta([["On file",OPROPS.length],["Underway",OPROPS.filter(p=>UNDERWAY.includes(p.status)).length]]):""}<p class="note">Private to your sign-in.</p>`;
+ case"ordbooks":return`<p>Money in and out for each property and project, sorted the way a lender or CPA expects: income, operating costs, build costs, loan draws, loan payments and reserves. Attach the receipt or draw request to each entry and track lien waivers.</p>${OLOAD.l?meta([["Entries this year",OLED.filter(e=>(e.date||"").startsWith(today.slice(0,4))).length],["Lien waivers to collect",oLien(OLED).length]]):""}<p class="note">A running record, not tax advice.</p>`;
+ case"ordrecs":return`<p>The papers for each property: deal file, contracts, appraisal, survey, permits, insurance, closing papers, lien waivers and leases. Leases build the rent roll, and anything with an end date shows up before it runs out.</p>${OLOAD.r?meta([["Records",ORECS.length],["Expiring in 60 days",oSoon("*",60).length]]):""}`;
+ case"ordrep":return`<p>A profit and loss for each property or all of them, project cost against budget, money drawn against the loan, and a summary for a lender, investor or CPA with the papers they usually ask for. Copy the summary or export the P&amp;L.</p><p class="note">Built from your own books, not audited.</p>`;
  case"roadmap":return`<p>What the hub does today and what gets built next.</p><h4>Next, in order</h4><ol><li>Lead finders feed this page (started).</li><li>Payment reminders and pay links.</li><li>Missed-call text-back and call log.</li><li>Job calendar.</li><li>Estimate to job to invoice.</li><li>Review requests.</li></ol>`;
  }return""}
 function openDet(k){
@@ -1648,7 +1768,7 @@ function checkHomes(){fetch("/hub/homes/",{method:"HEAD",cache:"no-store"}).then
  document.querySelectorAll(".homesLink").forEach(a=>a.hidden=!r.ok);const w=$("rentWait");if(w)w.hidden=r.ok;
  const p=$("rentPill");if(p&&r.ok){p.className="pill on";p.textContent="Ready"}}).catch(()=>{})}
 
-/* ---------- Orange Route Commercial: plan, analyzer, finders ---------- */
+/* ---------- Orange Route Development: plan, analyzer, finders ---------- */
 let ORC=[],ORCOK=false,ORCERR=false,ORCDOC={},amode="buy";
 const orcOf=k=>ORC.filter(x=>x.kind===k);
 const orcNew=k=>orcOf(k).filter(x=>x.status!=="done").sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0));
@@ -1659,15 +1779,16 @@ const pct=(v,d=1)=>v==null||!isFinite(v)?"–":(v*100).toFixed(d)+"%";
 const sqft=v=>v==null||v===""||isNaN(Number(v))?"–":Math.round(Number(v)).toLocaleString("en-US")+" sq ft";
 function oBtn(x,label){return x.status==="done"?`<button class="btn q s" type="button" data-os="new" data-id="${esc(x.id)}">Move back</button>`:`<button class="btn s" type="button" data-os="done" data-id="${esc(x.id)}">${esc(label)}</button>`}
 function oSub(x,parts){return esc(parts.concat([x.score!=null?"score "+x.score+" of 10":"",x.data&&x.data.found?"found "+nice(x.data.found):""]).filter(Boolean).join(" · "))}
-function ocDealItem(x){const d=x.data||{},u=https(d.url);
- const inner=(d.why?`<p>${esc(d.why)}</p>`:"")+(d.value_add?`<p><b>Upside:</b> ${esc(d.value_add)}</p>`:"")+(d.risk?`<p><b>Risk:</b> ${esc(d.risk)}</p>`:"")+(d.note?`<p class="note">${esc(d.note)}</p>`:"")+(u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">Open the listing</a></p>`:"");
- return`<div class="fi${x.status==="done"?" done":""}"><h3>${esc(x.title)}</h3><p class="sub">${oSub(x,[d.type,[d.city,d.state].filter(Boolean).join(", ")])}</p>
-${meta([["Price",usd(d.price)],["Size",d.units?d.units+" units":sqft(d.sqft)],["NOI a year",usd(d.noi)],["Cap rate",d.cap!=null?pct(Number(d.cap)/100):"–"],["Cash needed, rough",usd(d.cash_needed)],["Price per sq ft",d.price&&d.sqft?usd2(d.price/d.sqft):"–"]])}
+function oUse(d){return d.best_use?`<p><b>Best use: ${esc(d.best_use)}.</b>${d.best_use_why?" "+esc(d.best_use_why):""}</p>`:""}
+function ocDealItem(x){const d=x.data||{},u=https(d.url),r=d.roi||null,est=r&&r.noi_basis&&r.noi_basis!=="listing";
+ const inner=(d.why?`<p>${esc(d.why)}</p>`:"")+(r?meta([["NOI a year"+(est?", estimated":""),usd(r.noi)],["Where NOI came from",r.noi_basis||"–"],["Loan payments a year",usd(r.debt)],["DSCR",r.dscr!=null?Number(r.dscr).toFixed(2):"–"],["Value at the market cap rate",usd(r.value)],["Market cap rate",r.market_cap!=null?pct(Number(r.market_cap)/100):"–"],["Highest price for DSCR 1.25",usd(r.max_price)],["Market rent, estimated",r.rent_est!=null?usd2(r.rent_est)+(r.rent_unit?" "+r.rent_unit:""):"–"]]):"")+(d.value_add?`<p><b>Upside:</b> ${esc(d.value_add)}</p>`:"")+(d.risk?`<p><b>Risk:</b> ${esc(d.risk)}</p>`:"")+(d.note?`<p class="note">${esc(d.note)}</p>`:"")+(u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">Open the listing</a></p>`:"");
+ return`<div class="fi${x.status==="done"?" done":""}"><h3>${esc(x.title)}</h3><p class="sub">${oSub(x,[d.type,[d.city,d.state].filter(Boolean).join(", ")])}</p>${oUse(d)}
+${meta([["Price",usd(d.price)],["Size",d.units?d.units+" units":sqft(d.sqft)],["Cap rate"+(est?", estimated":""),d.cap!=null?pct(Number(d.cap)/100):"–"],["Cash on cash, estimated",r&&r.coc!=null?pct(Number(r.coc)/100):"–"],["Cash flow a year, estimated",r?usd(r.cash_flow):"–"],["Cash needed, rough",usd(d.cash_needed)]])}
 <div class="go">${d.price?`<button class="btn q s" type="button" data-oa="${esc(x.id)}">Check the numbers</button>`:""}${oBtn(x,"Mark reviewed")}</div>${fMore(inner)}</div>`}
 function ocLandItem(x){const d=x.data||{},u=https(d.url),p=d.p1||null;
- const inner=(d.build_idea?`<p><b>First building:</b> ${esc(d.build_idea)}</p>`:"")+(p?meta([["Rough total cost",usd(p.cost)],["NOI when leased",usd(p.noi)],["Yield on cost",pct(Number(p.yoc)/100)],["Value when leased",usd(p.value)],["Equity created",usd(p.equity)],["Building size",sqft(p.sf)]]):"")+meta([["Utilities",d.utilities||"–"],["Frontage",d.frontage||"–"],["Near",d.near||"–"]])+(d.risk?`<p><b>Risk:</b> ${esc(d.risk)}</p>`:"")+(d.note?`<p class="note">${esc(d.note)}</p>`:"")+(u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">Open the listing</a></p>`:"");
- return`<div class="fi${x.status==="done"?" done":""}"><h3>${esc(x.title)}</h3><p class="sub">${oSub(x,[[d.city,d.state].filter(Boolean).join(", ")])}</p>
-${meta([["Price",usd(d.price)],["Acres",d.acres!=null?String(d.acres):"–"],["Price per acre",usd(d.ppa)],["Zoning",(d.zoning||"Not shown")+(d.zoning_ok?" (fits)":"")],["Yield on cost, rough",p?pct(Number(p.yoc)/100):"–"],["Equity created, rough",p?usd(p.equity):"–"]])}
+ const inner=(d.build_idea?`<p><b>First building:</b> ${esc(d.build_idea)}</p>`:"")+(p?meta([["Building",(p.units?p.units+" units, ":"")+sqft(p.sf)],["Total cost, rough",usd(p.cost)],["NOI when leased",usd(p.noi)],["Value when leased",usd(p.value)],["Market cap rate",p.market_cap!=null?pct(Number(p.market_cap)/100):"–"],["Equity created",usd(p.equity)],["Cash during the build",usd(p.cash_in)],["Refinance loan",usd(p.refi)],["Cash left in after refinance",usd(p.left_in)],["Cash flow a year after refinance",usd(p.cash_flow_after)],["Build cost for the area",p.cost_index?"x"+Number(p.cost_index).toFixed(2)+" of the national average":"–"]]):"")+meta([["Utilities",d.utilities||"–"],["Frontage",d.frontage||"–"],["Near",d.near||"–"]])+(d.risk?`<p><b>Risk:</b> ${esc(d.risk)}</p>`:"")+(d.note?`<p class="note">${esc(d.note)}</p>`:"")+(u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">Open the listing</a></p>`:"");
+ return`<div class="fi${x.status==="done"?" done":""}"><h3>${esc(x.title)}</h3><p class="sub">${oSub(x,[[d.city,d.state].filter(Boolean).join(", ")])}</p>${oUse(d)}
+${meta([["Price",usd(d.price)],["Acres",d.acres!=null?String(d.acres):"–"],["Zoning",(d.zoning||"Not shown")+(d.zoning_ok?" (fits)":"")],["Yield on cost, estimated",p?pct(Number(p.yoc)/100):"–"],["Cash to start, estimated",p?usd(p.cash_to_start!=null?p.cash_to_start:p.cash_in):"–"],["Cash back at refinance",p?(Number(p.cash_back)>=0?usd(p.cash_back):"You'd add "+usd(-Number(p.cash_back))):"–"]])}
 <div class="go">${d.price?`<button class="btn q s" type="button" data-oa="${esc(x.id)}">Check the numbers</button>`:""}${oBtn(x,"Mark reviewed")}</div>${fMore(inner)}</div>`}
 function ocInvItem(x){const d=x.data||{},w=https(d.website),u=https(d.url);
  const inner=(d.why?`<p>${esc(d.why)}</p>`:"")+(d.note?`<p class="note">${esc(d.note)}</p>`:"")+(u&&u!==w?`<p><a href="${esc(u)}" target="_blank" rel="noopener">Where it was found</a></p>`:"");
@@ -1725,8 +1846,8 @@ function setAm(m){amode=m;document.querySelectorAll("[data-am]").forEach(b=>b.se
 document.addEventListener("click",e=>{const b=e.target.closest("[data-am]");if(b)setAm(b.dataset.am)});
 ["anBuy","anBuild"].forEach(id=>{const f=$(id);if(f)f.addEventListener("input",calc)});
 function prefill(x){const d=x.data||{},set=(id,v)=>{if(v!=null&&isFinite(v)&&$(id))$(id).value=Math.round(v*100)/100};
- if(x.kind==="deal"){set("aPrice",d.price);set("aSqft",d.sqft);if(d.noi){set("aRent",d.noi);set("aVac",0);set("aCost",0)}setAm("buy")}
- else{set("bLand",d.price);if(d.p1)set("bSqft",d.p1.sf);setAm("build")}
+ if(x.kind==="deal"){const r=d.roi||{},noi=d.noi||r.noi;set("aPrice",d.price);set("aSqft",d.sqft);if(noi){set("aRent",noi);set("aVac",0);set("aCost",0)}if(r.market_cap)set("aCap",r.market_cap);setAm("buy")}
+ else{const p=d.p1||{};set("bLand",d.price);set("bSqft",p.sf);set("bCost",p.build_psf);set("bSite",p.site);set("bSoft",p.soft);set("bRent",p.rent_psf);set("bVac",p.vac);set("bRes",p.opex_psf);set("bCap",p.market_cap);setAm("build")}
  go("orcan");window.scrollTo(0,0)}
 document.addEventListener("click",async e=>{
  const a=e.target.closest("[data-oa]");if(a){const x=ORC.find(z=>z.id===a.dataset.oa);if(x)prefill(x);return}
@@ -1734,11 +1855,11 @@ document.addEventListener("click",async e=>{
  const x=ORC.find(z=>z.id===b.dataset.id);if(!x)return;const st=b.dataset.os;b.disabled=true;b.textContent="Saving…";
  try{await db.orcStatus(x.id,st);x.status=st;renderOrc();renderHome()}catch(err){b.disabled=false;b.textContent="Couldn't save. Try again."}});
 
-const VIEWS=["hub","mail","today","leads","quotes","clients","money","bot","deals","rdf","okh","finds","orcplan","orcan","orcdeals","orcland","orcinv","kik","pitch","wf","mentor","roadmap"];
+const VIEWS=["hub","mail","today","leads","quotes","clients","money","bot","deals","rdf","okh","finds","orcplan","orcan","orcdeals","orcland","orcinv","ordprops","ordbooks","ordrecs","ordrep","kik","pitch","wf","mentor","roadmap"];
 function go(v,push=true){
  if(!VIEWS.includes(v))v="hub";view=v;
  const bot=["today","leads","quotes","clients","money","bot"].includes(v);$("figsBar").hidden=!bot;
- const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Section 8 plan and screener","Your plan, the deal analyzer and the screener workflows."],quotes:["Quote requests","Shops asking for a quote on backofficetrades.com."],deals:["Rental deals","This morning's report and the best houses to look at."],finds:["Product finds","Products worth selling for Orange Route Trading."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. You send them yourself."],wf:["Workflows","Every n8n workflow, on and off."],orcplan:["Orange Route Commercial plan","How to start in commercial real estate."],orcan:["Commercial deal analyzer","Check a building to buy or one to build."],orcdeals:["Buildings for sale","Small commercial buildings worth a look."],orcland:["Build sites","Land to build a first small building on."],orcinv:["Private investors","People and groups to get to know. You reach out yourself."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
+ const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Section 8 plan and screener","Your plan, the deal analyzer and the screener workflows."],quotes:["Quote requests","Shops asking for a quote on backofficetrades.com."],deals:["Rental deals","This morning's report and the best houses to look at."],finds:["Product finds","Products worth selling for Orange Route Trading."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. You send them yourself."],wf:["Workflows","Every n8n workflow, on and off."],orcplan:["Orange Route Development plan","How to start in commercial real estate."],orcan:["Deal analyzer","Check a building to buy or one to build."],orcdeals:["Buildings for sale","Across the U.S., ranked by estimated return."],orcland:["Build sites","Land across the U.S., with the best thing to build and its return."],orcinv:["Private investors","People and groups to get to know. You reach out yourself."],ordprops:["Properties and projects","Every building and build, with its budget and loan."],ordbooks:["Books","Money in and out for each property and project."],ordrecs:["Records","The papers for each property, and the rent roll."],ordrep:["P&L and lender summary","Profit and loss, and a summary for a lender or CPA."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
  $("hTitle").textContent=T[0];$("today").textContent=dayTxt+". "+T[1];
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
@@ -1801,10 +1922,174 @@ $("expList").addEventListener("click",async e=>{const b=e.target.closest("[data-
 $("yr").addEventListener("change",renderBooks);
 $("csvInv").addEventListener("click",()=>exportCsv("inv"));$("csvExp").addEventListener("click",()=>exportCsv("exp"));
 
-renderSnap();renderBotStatus();renderFeed();renderOrc();checkHomes();go(location.hash.slice(1)||"hub",false);mv("inv");renderClients();fillInv();renderExp();
+/* ---------- Orange Route Development: back office (properties, books, records, report) ---------- */
+let OPROPS=[],OLED=[],ORECS=[],OLOAD={p:false,l:false,r:false},OERR=false,pEdit=null;
+const OTYPES=[
+ ["income","Income",["Base rent","CAM and NNN reimbursements","Late fees","Other income"]],
+ ["opex","Operating expense",["Property taxes","Insurance","Utilities","Repairs and maintenance","Landscaping and snow","Property management","Legal and professional","Advertising and leasing","Software and office","Bank fees","Other operating"]],
+ ["build","Build or purchase cost",["Land","Purchase price","Closing costs","Due diligence","Architecture and engineering","Permits and fees","Site work","Building contract","Change orders","Construction interest","Loan fees","Builder's risk insurance","Leasing commissions","Tenant improvements","Contingency","Other build cost"]],
+ ["funding","Money in",["Construction loan draw","Your cash in","Investor money in","Refinance proceeds","Other loan"]],
+ ["debt","Loan payment",["Loan payment","Interest only payment"]],
+ ["reserve","Reserves",["Reserve deposit","Reserve used"]]];
+const OTN=Object.fromEntries(OTYPES.map(t=>[t[0],t[1]]));
+const RTYPES=["Deal file or LOI","Purchase contract","Appraisal","Survey","Environmental report","Inspection report","Title and closing statement","Plans and drawings","Permit","Construction contract","Change order","Lien waiver","Insurance policy","Loan documents","Lease","Rent roll","Tax bill","Operating agreement","Other"];
+const LDOCS=[["Purchase contract","Purchase contract"],["Title and closing statement","Title work and closing statement"],["Appraisal","Appraisal"],["Survey","Survey"],["Environmental report","Environmental report (Phase I)"],["Insurance policy","Current insurance policy"],["Plans and drawings","Plans and drawings"],["Permit","Building permit"],["Construction contract","Construction contract"],["Operating agreement","LLC operating agreement"],["Lease","Signed leases"],["Tax bill","Latest tax bill"]];
+const UNDERWAY=["Under contract","Building","Leasing up"];
+const oAmt=e=>num(e.amount);
+const oPid=e=>e.propId||"";
+const oProp=id=>OPROPS.find(p=>p.id===id)||null;
+const oName=id=>id?(oProp(id)||{}).name||"Removed property":"Company";
+const oMatch=(e,pid)=>pid==="*"||oPid(e)===pid;
+const oAgo=d=>{const t=new Date(Date.now()-d*864e5);return ymd(t)};
+const oAhead=d=>{const t=new Date(Date.now()+d*864e5);return ymd(t)};
+function oOpt(v,l,cur){return`<option value="${esc(v)}"${v===cur?" selected":""}>${esc(l)}</option>`}
+function oFillProp(id,all){const e=$(id);if(!e||document.activeElement===e)return;let cur=e.value;const ps=OPROPS.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+ const vals=(all?["*"]:[]).concat(ps.map(p=>p.id),[""]);if(!e.options.length||!vals.includes(cur))cur=all?"*":(ps[0]?ps[0].id:"");
+ e.innerHTML=(all?oOpt("*","All properties",cur):"")+ps.map(p=>oOpt(p.id,p.name||"Untitled",cur)).join("")+oOpt("","Company",cur)}
+function oFillYr(id){const e=$(id);if(!e||document.activeElement===e)return;const ys=new Set([today.slice(0,4)]);OLED.forEach(x=>x.date&&ys.add(x.date.slice(0,4)));const cur=e.value||today.slice(0,4);
+ e.innerHTML=oOpt("","All years",cur)+[...ys].sort().reverse().map(y=>oOpt(y,y,cur)).join("")}
+function oSum(rows,type,cat){return rows.filter(e=>e.type===type&&(!cat||e.category===cat)).reduce((t,e)=>t+oAmt(e),0)}
+function oRes(rows){return rows.reduce((t,e)=>e.type==="reserve"?t+(e.category==="Reserve used"?-oAmt(e):oAmt(e)):t,0)}
+function oPl(rows){const inc=oSum(rows,"income"),op=oSum(rows,"opex"),debt=oSum(rows,"debt"),int=rows.filter(e=>e.type==="debt").reduce((t,e)=>t+num(e.interest),0);return{inc,op,noi:inc-op,debt,int,cf:inc-op-debt}}
+function oLien(rows){return rows.filter(e=>e.lien==="needed")}
+function oLeases(pid){return ORECS.filter(r=>r.type==="Lease"&&oMatch(r,pid)&&(!r.expires||r.expires>=today)&&(!r.start||r.start<=oAhead(365)))}
+function oSoon(pid,days){const lim=oAhead(days);return ORECS.filter(r=>oMatch(r,pid)&&r.expires&&r.expires<=lim).sort((a,b)=>a.expires.localeCompare(b.expires))}
+const oFile=x=>x.fileId?`<a href="/_blob/${encodeURIComponent(x.fileId)}" target="_blank" rel="noopener">${esc(x.fileName||"Open")}</a>`:"";
+function oWait(){return OERR?'<div class="msg">Couldn\'t load this just now. Try reloading.</div>':'<div class="msg">Loading…</div>'}
+
+function renderOrdProps(){const L=$("odpList");if(!L)return;
+ if(!OLOAD.p){L.innerHTML=oWait();setT("odpSum",OERR?"Couldn't load your properties.":"Loading…");return}
+ setT("odpSum",OPROPS.length?`${OPROPS.length} on file. Add costs and papers to each in Books and Records.`:"Nothing on file yet. Add your first property or project below, before any money moves.");
+ const ttm=oAgo(365);
+ L.innerHTML=OPROPS.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||"")).map(p=>{const all=OLED.filter(e=>oPid(e)===p.id),yr=all.filter(e=>(e.date||"")>=ttm),pl=oPl(yr),cost=oSum(all,"build"),drawn=oSum(all,"funding","Construction loan draw"),recs=ORECS.filter(r=>oPid(r)===p.id).length,lien=oLien(all).length;
+  return`<div class="fi"><h3>${esc(p.name||"Untitled")}</h3><p class="sub">${esc([p.kind,p.status,p.address].filter(Boolean).join(" · "))}</p>
+${meta([["Purchase price",usd(p.price)],["Budget",usd(p.budget)],["Spent on the project",money(Math.round(cost))+(num(p.budget)?" ("+Math.round(cost/num(p.budget)*100)+"% of budget)":"")],["Loan",p.loan?usd(p.loan)+(p.lender?" from "+p.lender:""):"–"],["Loan drawn so far",money(Math.round(drawn))],["NOI, last 12 months",money(Math.round(pl.noi))],["Records filed",recs],["Lien waivers to collect",lien]])}
+${p.note?`<p class="note">${esc(p.note)}</p>`:""}<div class="go"><button class="btn q s" type="button" data-opgo="ordbooks" data-id="${esc(p.id)}">Books</button><button class="btn q s" type="button" data-opgo="ordrecs" data-id="${esc(p.id)}">Records</button><button class="btn q s" type="button" data-opgo="ordrep" data-id="${esc(p.id)}">Report</button><button class="btn q s" type="button" data-pe="${esc(p.id)}">Edit</button><button class="btn q s" type="button" data-pdel="${esc(p.id)}">Delete</button></div></div>`}).join("");
+}
+function oTypeCats(){const t=OTYPES.find(x=>x[0]===$("bType").value)||OTYPES[0];const cur=$("bCat").value;$("bCat").innerHTML=t[2].map(c=>oOpt(c,c,cur)).join("");oBookFields()}
+function oBookFields(){const t=$("bType").value,c=$("bCat").value;$("bIntL").hidden=t!=="debt";$("bCoL").hidden=c!=="Change orders";$("bDrawL").hidden=c!=="Construction loan draw";$("bLienL").hidden=t!=="build"}
+function renderOrdBooks(){const L=$("obList");if(!L)return;
+ oFillProp("obProp",true);oFillProp("bProp",false);oFillYr("obYr");
+ if(!$("bType").options.length){$("bType").innerHTML=OTYPES.map(t=>oOpt(t[0],t[1],"opex")).join("");oTypeCats()}
+ if(!$("bDate").value)$("bDate").value=today;$("bFileL").hidden=!assets;
+ if(!OLOAD.l){L.innerHTML=oWait();$("obTot").innerHTML="";return}
+ const pid=$("obProp").value,y=$("obYr").value,rows=OLED.filter(e=>oMatch(e,pid)&&(!y||(e.date||"").startsWith(y))),pl=oPl(rows),allP=OLED.filter(e=>oMatch(e,pid));
+ setT("obTotT",(pid==="*"?"All properties":oName(pid))+", "+(y||"all years"));
+ $("obTot").innerHTML=meta([["Income",money(pl.inc)],["Operating expenses",money(pl.op)],["NOI",money(pl.noi)],["Loan payments",money(pl.debt)],["Cash flow",money(pl.cf)],["Build and purchase costs",money(oSum(rows,"build"))],["Money in",money(oSum(rows,"funding"))],["Reserves on hand, all years",money(oRes(allP))],["Lien waivers to collect",oLien(allP).length]]);
+ const list=rows.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ L.innerHTML=list.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Property</th><th>Kind</th><th>Paid to or from</th><th class="n">Amount</th><th>File</th><th></th></tr></thead><tbody>${list.map(e=>`<tr><td>${esc(nice(e.date))}</td><td>${esc(oName(oPid(e)))}</td><td>${esc(OTN[e.type]||e.type)}<br><small class="note">${esc(e.category||"")}${e.co?", change order "+esc(e.co):""}${e.draw?", draw "+esc(e.draw):""}${e.type==="debt"&&num(e.interest)?", interest "+money(num(e.interest)):""}</small></td><td>${esc(e.payee||"")}${e.memo?`<br><small class="note">${esc(e.memo)}</small>`:""}${e.lien?`<br><small class="note">Lien waiver ${e.lien==="received"?"received":"needed"}</small>`:""}</td><td class="n">${money(oAmt(e))}</td><td>${oFile(e)}</td><td>${e.lien==="needed"?`<button class="btn q s" type="button" data-olw="${esc(e.id)}">Waiver received</button> `:""}<button class="btn q s" type="button" data-oxl="${esc(e.id)}">Delete</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="msg">No entries here yet.</div>';
+}
+function oRecFields(){const lease=$("rType").value==="Lease";document.querySelectorAll("#orF .rl").forEach(l=>l.hidden=!lease);$("rExpL").firstChild.textContent=lease?"Lease ends":"Expires"}
+function renderOrdRecs(){const L=$("orList");if(!L)return;
+ oFillProp("orProp",true);oFillProp("rProp",false);
+ if(!$("rType").options.length){$("rType").innerHTML=RTYPES.map(t=>oOpt(t,t,"Purchase contract")).join("");oRecFields()}
+ $("rFileL").hidden=!assets;
+ if(!OLOAD.r){L.innerHTML=oWait();setT("orSoonSum","Loading…");return}
+ const pid=$("orProp").value,rows=ORECS.filter(r=>oMatch(r,pid)).sort((a,b)=>(a.type||"").localeCompare(b.type||"")||(b.date||"").localeCompare(a.date||""));
+ const soon=oSoon(pid,60);
+ setT("orSoonSum",soon.length?`${soon.length} expiring or ending in the next 60 days.`:"Nothing expires in the next 60 days.");
+ $("orSoon").innerHTML=soon.length?`<ul class="hist">${soon.map(r=>`<li><span class="pill ${r.expires<today?"off":"on"}">${r.expires<today?"Expired":"Soon"}</span> <b>${esc(r.title)}</b> · ${esc(r.type)} · ${esc(oName(oPid(r)))}<br><small class="note">${r.expires<today?"Expired":"Expires"} ${esc(nice(r.expires))}${r.party?", "+esc(r.party):""}</small></li>`).join("")}</ul>`:"";
+ L.innerHTML=rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Title</th><th>Property</th><th>Date</th><th>Expires</th><th>File</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.type)}</td><td>${esc(r.title)}${r.party?`<br><small class="note">${esc(r.party)}</small>`:""}${r.note?`<br><small class="note">${esc(r.note)}</small>`:""}</td><td>${esc(oName(oPid(r)))}</td><td>${esc(nice(r.date))}</td><td>${esc(nice(r.expires))}</td><td>${oFile(r)}</td><td><button class="btn q s" type="button" data-oxr="${esc(r.id)}">Delete</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="msg">No records here yet.</div>';
+ const ls=oLeases(pid),mo=ls.reduce((t,r)=>t+num(r.rent),0),sf=ls.reduce((t,r)=>t+num(r.sf),0);
+ setT("orRollSum",ls.length?`${ls.length} active ${ls.length===1?"lease":"leases"}, ${money(mo)} a month${sf?" on "+Math.round(sf).toLocaleString("en-US")+" sq ft":""}.`:"No active leases yet. File each signed lease as a Lease record and it shows here.");
+ $("orRoll").innerHTML=ls.length?`<div class="scroll"><table class="stack"><thead><tr><th>Tenant</th><th>Space</th><th>Property</th><th class="n">Sq ft</th><th class="n">Rent a month</th><th>Starts</th><th>Ends</th></tr></thead><tbody>${ls.map(r=>`<tr><td>${esc(r.tenant||r.party||r.title)}</td><td>${esc(r.space||"")}</td><td>${esc(oName(oPid(r)))}</td><td class="n">${r.sf?Math.round(num(r.sf)).toLocaleString("en-US"):""}</td><td class="n">${money(num(r.rent))}</td><td>${esc(nice(r.start))}</td><td>${esc(nice(r.expires))}</td></tr>`).join("")}</tbody></table></div>`:"";
+}
+function oReport(){const pid=$("oqProp").value,y=$("oqYr").value,p=pid==="*"?null:oProp(pid),all=OLED.filter(e=>oMatch(e,pid)),rows=all.filter(e=>!y||(e.date||"").startsWith(y)),ttm=all.filter(e=>(e.date||"")>=oAgo(365)),pl=oPl(rows),tp=oPl(ttm);
+ const cats=type=>(OTYPES.find(t=>t[0]===type)||[0,0,[]])[2].map(c=>[c,oSum(rows,type,c)]).filter(x=>x[1]);
+ const bcats=(OTYPES.find(t=>t[0]==="build")[2]).map(c=>[c,oSum(all,"build",c)]).filter(x=>x[1]),fcats=(OTYPES.find(t=>t[0]==="funding")[2]).map(c=>[c,oSum(all,"funding",c)]).filter(x=>x[1]);
+ const cost=oSum(all,"build"),co=all.filter(e=>e.category==="Change orders"),drawn=oSum(all,"funding","Construction loan draw"),own=oSum(all,"funding","Your cash in")+oSum(all,"funding","Investor money in");
+ const props=pid==="*"?OPROPS:p?[p]:[],budget=props.reduce((t,x)=>t+num(x.budget),0),loan=props.reduce((t,x)=>t+num(x.loan),0),bsf=props.reduce((t,x)=>t+num(x.sqft),0);
+ const ls=oLeases(pid),mo=ls.reduce((t,r)=>t+num(r.rent),0),lsf=ls.reduce((t,r)=>t+num(r.sf),0),dscr=tp.debt?tp.noi/tp.debt:null;
+ const recs=ORECS.filter(r=>oMatch(r,pid)),docs=LDOCS.map(([t,l])=>[l,recs.some(r=>r.type===t&&(t!=="Insurance policy"||!r.expires||r.expires>=today))]);
+ return{pid,y,p,all,rows,pl,tp,cats,bcats,fcats,cost,co,drawn,own,budget,loan,bsf,ls,mo,lsf,dscr,docs,lien:oLien(all).length,res:oRes(all)}}
+function oTable(rs){return`<div class="scroll"><table><tbody>${rs.map(([l,v,b])=>`<tr><td>${b?"<b>"+esc(l)+"</b>":esc(l)}</td><td class="n">${b?"<b>"+money(Math.round(v))+"</b>":money(Math.round(v))}</td></tr>`).join("")}</tbody></table></div>`}
+function renderOrdRep(){const box=$("oqPl");if(!box)return;
+ oFillProp("oqProp",true);oFillYr("oqYr");
+ if(!(OLOAD.p&&OLOAD.l&&OLOAD.r)){box.innerHTML=oWait();["oqCost","oqSum"].forEach(i=>$(i).innerHTML="");$("oqDocs").innerHTML="";return}
+ const R=oReport();
+ setT("oqPlT","Profit and loss, "+(R.y||"all years"));
+ box.innerHTML=(R.rows.some(e=>["income","opex","debt"].includes(e.type))?oTable([...R.cats("income"),["Total income",R.pl.inc,1],...R.cats("opex"),["Total operating expenses",R.pl.op,1],["NOI",R.pl.noi,1],["Loan payments",R.pl.debt],["Cash flow after the loan",R.pl.cf,1]])+(R.pl.int?`<p class="note">Interest in those loan payments: ${money(Math.round(R.pl.int))}.</p>`:""):'<div class="msg">No income or operating costs in this period yet.</div>');
+ $("oqCost").innerHTML=(R.bcats.length||R.fcats.length)?oTable([...R.bcats,["Total project cost",R.cost,1],...R.fcats,["Total money in",R.fcats.reduce((t,x)=>t+x[1],0),1]])+meta([["Budget",R.budget?money(R.budget):"–"],["Left in the budget",R.budget?money(Math.round(R.budget-R.cost)):"–"],["Change orders",R.co.length?R.co.length+", "+money(Math.round(R.co.reduce((t,e)=>t+oAmt(e),0))):"None"],["Loan drawn",R.loan?money(Math.round(R.drawn))+" of "+money(R.loan):money(Math.round(R.drawn))],["Reserves on hand",money(Math.round(R.res))],["Lien waivers to collect",R.lien]]):'<div class="msg">No build costs or money in yet. Every cost here comes from Books, all years.</div>';
+ const p=R.p;
+ $("oqSum").innerHTML=meta([["Property",R.pid==="*"?"All properties ("+OPROPS.length+")":oName(R.pid)],["Address",p&&p.address||"–"],["What it is",p?[p.kind,p.status].filter(Boolean).join(", "):"–"],["Building size",R.bsf?Math.round(R.bsf).toLocaleString("en-US")+" sq ft":"–"],["Purchase price",p&&p.price?money(num(p.price))+(p.date?" on "+nice(p.date):""):"–"],["Project cost to date",money(Math.round(R.cost))],["Your cash and investor money in",money(Math.round(R.own))],["Loan",R.loan?money(R.loan)+(p&&p.lender?" from "+p.lender:"")+(p&&p.rate?" at "+p.rate+"%":""):"–"],["Leased",R.ls.length?R.ls.length+(R.ls.length===1?" lease":" leases")+(R.bsf&&R.lsf?", "+Math.round(R.lsf/R.bsf*100)+"% of the space":""):"None yet"],["Rent roll a month",money(R.mo)],["NOI, last 12 months",money(Math.round(R.tp.noi))],["DSCR, last 12 months",R.dscr!=null?R.dscr.toFixed(2):"–"]]);
+ const have=R.docs.filter(d=>d[1]).length;setT("oqDocsSum",`${have} of ${R.docs.length} on file in Records.`);
+ $("oqDocs").innerHTML=R.docs.map(([l,ok])=>chk(ok,l)).join("");
+}
+function oSummaryText(){const R=oReport(),p=R.p,L=[];
+ L.push((R.pid==="*"?"All properties":oName(R.pid))+": summary from the Orange Route Development books, "+nice(today));
+ if(p){if(p.address)L.push("Address: "+p.address);L.push("Type and status: "+[p.kind,p.status].filter(Boolean).join(", "));if(p.sqft)L.push("Building size: "+Math.round(num(p.sqft)).toLocaleString("en-US")+" sq ft");if(p.price)L.push("Purchase price: "+money(num(p.price))+(p.date?" ("+nice(p.date)+")":""))}
+ L.push("Budget: "+(R.budget?money(R.budget):"not set")+". Project cost to date: "+money(Math.round(R.cost))+(R.co.length?", including "+R.co.length+(R.co.length===1?" change order":" change orders")+" totaling "+money(Math.round(R.co.reduce((t,e)=>t+oAmt(e),0))):"")+".");
+ if(R.loan||R.drawn)L.push("Loan: "+(R.loan?money(R.loan):"not set")+(p&&p.lender?" from "+p.lender:"")+". Drawn so far: "+money(Math.round(R.drawn))+".");
+ L.push("Owner and investor cash in: "+money(Math.round(R.own))+". Reserves on hand: "+money(Math.round(R.res))+".");
+ L.push("Last 12 months: income "+money(Math.round(R.tp.inc))+", operating expenses "+money(Math.round(R.tp.op))+", NOI "+money(Math.round(R.tp.noi))+", loan payments "+money(Math.round(R.tp.debt))+(R.dscr!=null?", DSCR "+R.dscr.toFixed(2):"")+".");
+ L.push("Rent roll: "+(R.ls.length?R.ls.length+" active leases, "+money(R.mo)+" a month":"no active leases yet")+".");
+ if(R.ls.length)R.ls.forEach(r=>L.push("  - "+(r.tenant||r.party||r.title)+(r.space?", "+r.space:"")+": "+money(num(r.rent))+" a month"+(r.expires?", ends "+nice(r.expires):"")));
+ L.push("Lien waivers outstanding: "+R.lien+".");
+ L.push("Papers on file: "+R.docs.filter(d=>d[1]).map(d=>d[0]).join(", ")+(R.docs.some(d=>!d[1])?". Still to file: "+R.docs.filter(d=>!d[1]).map(d=>d[0]).join(", "):"")+".");
+ L.push("Figures come from owner-kept books and are not audited.");
+ return L.join("\n")}
+function renderOrd(){
+ if(OLOAD.p){setT("odpAll",OPROPS.length);setT("odpAct",OPROPS.filter(p=>UNDERWAY.includes(p.status)).length)}
+ if(OLOAD.l){setT("odbYr",OLED.filter(e=>(e.date||"").startsWith(today.slice(0,4))).length);setT("odbLien",oLien(OLED).length)}
+ if(OLOAD.r){setT("odrAll",ORECS.length);setT("odrExp",oSoon("*",60).length)}
+ renderOrdProps();renderOrdBooks();renderOrdRecs();renderOrdRep();
+}
+function oOpenForm(btn){const b=$(btn);if(b&&b.getAttribute("aria-expanded")!=="true")b.click()}
+function oPForm(p){pEdit=p?p.id:null;const v=(id,x)=>{$(id).value=x==null?"":x};
+ v("opName",p&&p.name);v("opAddr",p&&p.address);$("opKind").value=p&&p.kind||"Build project";$("opStat").value=p&&p.status||"Looking";v("opDate",p&&p.date);v("opPrice",p&&p.price);v("opBudget",p&&p.budget);v("opLoan",p&&p.loan);v("opLender",p&&p.lender);v("opRate",p&&p.rate);v("opSqft",p&&p.sqft);v("opUnits",p&&p.units);v("opNote",p&&p.note);
+ $("opCancel").hidden=!p;setT("opFT",p?"Edit "+(p.name||"property"):"Add a property or project")}
+async function oDelArmed(b,fn){if(b.dataset.armed!=="1"){b.dataset.armed="1";const t=b.textContent;b.textContent="Tap again to delete";setTimeout(()=>{b.dataset.armed="";b.textContent=t},4000);return}await fn()}
+function oWire(){
+ $("odpF").addEventListener("submit",async e=>{e.preventDefault();const m=$("opMsg");if(!db){m.textContent="Saving isn't available right now.";return}
+  const n=id=>{const x=$(id).value;return x===""?null:num(x)},old=pEdit?oProp(pEdit)||{}:{};
+  const rec={...old,name:$("opName").value.trim(),address:$("opAddr").value.trim(),kind:$("opKind").value,status:$("opStat").value,date:$("opDate").value,price:n("opPrice"),budget:n("opBudget"),loan:n("opLoan"),lender:$("opLender").value.trim(),rate:n("opRate"),sqft:n("opSqft"),units:n("opUnits"),note:$("opNote").value.trim(),created:old.created||today};delete rec.id;
+  if(!rec.name){m.textContent="Give it a name first.";return}
+  try{m.textContent="Saving…";await db.doc("ord_props/"+(pEdit||uid("prop"))).set(rec);say(m,"Saved.");oPForm(null)}catch(err){m.textContent="Couldn't save. Try again."}});
+ $("opCancel").addEventListener("click",()=>oPForm(null));
+ $("obF").addEventListener("submit",async e=>{e.preventDefault();const m=$("bMsg");if(!db){m.textContent="Saving isn't available right now.";return}
+  const t=$("bType").value,c=$("bCat").value,rec={date:$("bDate").value,propId:$("bProp").value,type:t,category:c,payee:$("bPayee").value.trim(),amount:num($("bAmt").value),memo:$("bMemo").value.trim(),created:today};
+  if(!(rec.amount>0)){m.textContent="Type the amount first.";return}
+  if(t==="debt"&&$("bInt").value!=="")rec.interest=num($("bInt").value);if(c==="Change orders"&&$("bCo").value.trim())rec.co=$("bCo").value.trim();if(c==="Construction loan draw"&&$("bDraw").value.trim())rec.draw=$("bDraw").value.trim();if(t==="build"&&$("bLien").value)rec.lien=$("bLien").value;
+  const file=$("bFile").files[0];
+  try{if(file&&assets){m.textContent="Uploading file…";const a=await assets.upload(file);rec.fileId=a.id;rec.fileName=file.name}
+   m.textContent="Saving…";await db.doc("ord_ledger/"+uid("led")).set(rec);say(m,"Saved.");["bPayee","bAmt","bMemo","bInt","bCo","bDraw"].forEach(k=>$(k).value="");$("bLien").value="";$("bFile").value=""}
+  catch(err){m.textContent="Couldn't save. Try again."}});
+ $("bType").addEventListener("change",oTypeCats);$("bCat").addEventListener("change",oBookFields);
+ $("orF").addEventListener("submit",async e=>{e.preventDefault();const m=$("rMsg");if(!db){m.textContent="Saving isn't available right now.";return}
+  const t=$("rType").value,rec={propId:$("rProp").value,type:t,title:$("rTitle").value.trim(),date:$("rDate").value,expires:$("rExp").value,party:$("rParty").value.trim(),note:$("rNote").value.trim(),created:today};
+  if(t==="Lease"){rec.tenant=$("rTen").value.trim();rec.space=$("rSpace").value.trim();rec.sf=$("rSf").value===""?null:num($("rSf").value);rec.rent=$("rRent").value===""?null:num($("rRent").value);rec.start=$("rStart").value}
+  if(!rec.title){m.textContent="Give it a title first.";return}
+  const file=$("rFile").files[0];
+  try{if(file&&assets){m.textContent="Uploading file…";const a=await assets.upload(file);rec.fileId=a.id;rec.fileName=file.name}
+   m.textContent="Saving…";await db.doc("ord_records/"+uid("rec")).set(rec);say(m,"Saved.");["rTitle","rDate","rExp","rParty","rNote","rTen","rSpace","rSf","rRent","rStart"].forEach(k=>$(k).value="");$("rFile").value=""}
+  catch(err){m.textContent="Couldn't save. Try again."}});
+ $("rType").addEventListener("change",oRecFields);
+ ["obProp","obYr"].forEach(i=>$(i).addEventListener("change",renderOrdBooks));$("orProp").addEventListener("change",renderOrdRecs);["oqProp","oqYr"].forEach(i=>$(i).addEventListener("change",renderOrdRep));
+ document.addEventListener("click",async e=>{
+  const g=e.target.closest("[data-opgo]");if(g){const v=g.dataset.opgo,sel={ordbooks:"obProp",ordrecs:"orProp",ordrep:"oqProp"}[v];go(v);if(sel&&$(sel)){$(sel).value=g.dataset.id;renderOrd()}window.scrollTo(0,0);return}
+  const pe=e.target.closest("[data-pe]");if(pe){const p=oProp(pe.dataset.pe);if(p){oPForm(p);oOpenForm("opOpen");$("odpF").scrollIntoView({behavior:"smooth",block:"start"})}return}
+  const pd=e.target.closest("[data-pdel]");if(pd){const id=pd.dataset.pdel,m=$("opMsg");if(OLED.some(x=>oPid(x)===id)||ORECS.some(x=>oPid(x)===id)){pd.textContent="Has entries or records";setTimeout(()=>{pd.textContent="Delete"},4000);return}
+   await oDelArmed(pd,async()=>{try{await db.doc("ord_props/"+id).delete();if(pEdit===id)oPForm(null);say(m,"Deleted.")}catch(err){pd.textContent="Couldn't delete"}});return}
+  const lw=e.target.closest("[data-olw]");if(lw){const x=OLED.find(z=>z.id===lw.dataset.olw);if(!x||!db)return;lw.disabled=true;const rec={...x,lien:"received"};delete rec.id;try{await db.doc("ord_ledger/"+x.id).set(rec)}catch(err){lw.disabled=false;lw.textContent="Couldn't save"}return}
+  const xl=e.target.closest("[data-oxl]");if(xl){const x=OLED.find(z=>z.id===xl.dataset.oxl);if(!x||!db)return;await oDelArmed(xl,async()=>{try{await db.doc("ord_ledger/"+x.id).delete();if(x.fileId&&assets)assets.delete(x.fileId).catch(()=>{});say($("obMsg"),"Deleted.")}catch(err){xl.textContent="Couldn't delete"}});return}
+  const xr=e.target.closest("[data-oxr]");if(xr){const x=ORECS.find(z=>z.id===xr.dataset.oxr);if(!x||!db)return;await oDelArmed(xr,async()=>{try{await db.doc("ord_records/"+x.id).delete();if(x.fileId&&assets)assets.delete(x.fileId).catch(()=>{});say($("orMsg"),"Deleted.")}catch(err){xr.textContent="Couldn't delete"}});return}
+ });
+ $("obCsv").addEventListener("click",async()=>{const pid=$("obProp").value,y=$("obYr").value,rows=OLED.filter(e=>oMatch(e,pid)&&(!y||(e.date||"").startsWith(y))).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+  const text=toCsv([["Date","Property","Kind","Category","Paid to or received from","Amount","Interest part","Change order","Draw","Lien waiver","Note","File attached"],...rows.map(e=>[e.date,oName(oPid(e)),OTN[e.type]||e.type,e.category,e.payee,oAmt(e).toFixed(2),e.interest!=null?num(e.interest).toFixed(2):"",e.co||"",e.draw||"",e.lien||"",e.memo,e.fileId?"Yes":"No"])]);
+  await oSave(`orange-route-development-books-${pid==="*"?"all":pid===""?"company":"property"}-${y||"all-years"}.csv`,text,$("obMsg"))});
+ $("oqCsv").addEventListener("click",async()=>{const R=oReport(),rs=[["Section","Category","Amount"]];
+  OTYPES.forEach(([t,l,cs])=>cs.forEach(c=>{const v=oSum(t==="build"||t==="funding"||t==="reserve"?R.all:R.rows,t,c);if(v)rs.push([l+(t==="build"||t==="funding"||t==="reserve"?", all years":""),c,v.toFixed(2)])}));
+  rs.push(["Totals","NOI",R.pl.noi.toFixed(2)],["Totals","Cash flow after the loan",R.pl.cf.toFixed(2)]);
+  await oSave(`orange-route-development-pnl-${R.y||"all-years"}.csv`,toCsv(rs),$("oqMsg"))});
+ $("oqCopy").addEventListener("click",async()=>{const m=$("oqMsg");try{await navigator.clipboard.writeText(oSummaryText());say(m,"Copied. Paste it into an email or a document.")}catch(err){m.textContent="Couldn't copy here."}});
+}
+async function oSave(name,text,m){if(downloads){try{await downloads.save({filename:name,data:text});m.textContent="Saved "+name+".";return}catch(e){if(e&&e.code==="declined"){m.textContent="";return}}}
+ try{await navigator.clipboard.writeText(text);m.textContent="Copied as CSV. Paste it into a spreadsheet."}catch(e){m.textContent="Couldn't save or copy here."}}
+oWire();
+renderSnap();renderBotStatus();renderFeed();renderOrc();renderOrd();checkHomes();go(location.hash.slice(1)||"hub",false);mv("inv");renderClients();fillInv();renderExp();
 
 const timer=setTimeout(()=>{if(!loaded.leads){$("acts").innerHTML='<div class="msg">This is taking a while to load. Check your connection, or ask Claude in the chat to look.</div>';$("list").innerHTML='<div class="msg">Your leads are taking a while to load.</div>'}},10000);
-claude.use("assets").then(a=>{assets=a;renderExp()}).catch(()=>{});
+claude.use("assets").then(a=>{assets=a;renderExp();renderOrd()}).catch(()=>{});
 claude.use("downloads").then(d=>{downloads=d}).catch(()=>{});
 claude.use("db").then(d=>{
  if(!d){clearTimeout(timer);$("acts").innerHTML='<div class="msg">Sign in to see your dashboard.</div>';$("list").innerHTML='<div class="msg">Sign in to see your leads.</div>';return}
@@ -1816,6 +2101,8 @@ claude.use("db").then(d=>{
  sub("metrics",r=>{const s=r.find(x=>x.id==="hub-snapshot");if(s){SNAP=s;renderSnap()}DIGEST=r.find(x=>x.id==="daily-digest")||null;renderDigest();PRICING=r.find(x=>x.id==="bot-pricing")||null;BOTLOG=r.filter(x=>/^botlog-/.test(x.id));renderBot();metrics=r.filter(x=>x.id!=="hub-snapshot"&&x.id!=="daily-digest"&&x.id!=="bot-pricing"&&!/^botlog-/.test(x.id))});
  sub("invoices",r=>{invoices=r});
  sub("expenses",r=>{expenses=r});
+ const osub=(t,k,fn)=>db.collection(t).onSnapshot(s=>{fn(s.docs.map(x=>({id:x.id,...x.data()})));OLOAD[k]=true;renderOrd();renderHome()},()=>{OERR=true;renderOrd()});
+ osub("ord_props","p",r=>{OPROPS=r});osub("ord_ledger","l",r=>{OLED=r});osub("ord_records","r",r=>{ORECS=r});
  loadFeed();loadOrc();setInterval(()=>{loadFeed();loadOrc()},5*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){loadFeed();loadOrc()}});
  db.collection("pitches").onSnapshot(s=>{pitches=s.docs.map(x=>({id:x.id,...x.data()}));pitchLoaded=true;renderPitches()},()=>{$("pList").innerHTML='<div class="msg">Your pitch list isn\'t set up yet.</div>';$("pSum").innerHTML='<p class="note">Pitches show here once they\'re added.</p>'});
 });
