@@ -73,6 +73,9 @@ pre{white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;background:var(--card);b
 .btn.q{background:transparent;color:var(--ink);border:1px solid var(--line)}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn.s{min-height:36px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.sendbox{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:8px}
+.sendbox p{margin:0 0 10px}
 form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
 form.f.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 form.f label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
@@ -404,7 +407,7 @@ button.btn[disabled]{opacity:.55;cursor:default}
 <article class="pcard" data-card="pitch">
 <div class="pimg"><img src="img/pitches.svg" alt="" loading="lazy"></div>
 <div class="pbody"><h3>Pitches</h3>
-<p class="sum">Sponsor and affiliate pitches for Kody in Kontrol. You send them yourself.</p>
+<p class="sum">Sponsor and affiliate pitches for Kody in Kontrol. Email pitches go out when you press Send on each one.</p>
 <div class="mini"><div><b id="dPOpen">–</b><span>still open</span></div><div><b id="dPNext">–</b><span>next deadline</span></div></div>
 <div class="go"><button class="btn" type="button" data-to="pitch">Open</button><button class="btn q" type="button" data-det="pitch">Details</button></div></div>
 </article>
@@ -1443,7 +1446,7 @@ function renderPitches(){
  const soon=pitches.filter(x=>pOpen(x)&&pDays(x.deadline)!=null&&pDays(x.deadline)>=0).sort((a,b)=>pDays(a.deadline)-pDays(b.deadline))[0];
  if(kp)kp.textContent=pitches.length?`${pitches.length} pitches: ${c.drafted} drafted, ${c.sent} sent, ${c.replied} replied, ${c.approved} approved.`+(soon?` ${soon.brand} closes ${soon.deadline}.`:""):"";
  $("pSum").innerHTML=pitches.length?`<div class="meta" style="grid-template-columns:repeat(5,minmax(0,1fr))">${P_ST.map(s=>`<div><i>${P_LBL[s]}</i><b class="big" style="font-size:28px">${c[s]||0}</b></div>`).join("")}</div>
-  <p class="note">Send from kody@kodyinkontrol.com yourself, then mark each one Sent here. ${soon?`Next deadline: <b>${esc(soon.brand)}</b>, ${esc(soon.deadline)}.`:""} Forms that ask you to accept terms or make an account are yours to tick.</p>`
+  <p class="note">Open a drafted email pitch and press Send to email it from kody@kodyinkontrol.com. It's marked Sent here on its own. Nothing goes out until you press Send. ${soon?`Next deadline: <b>${esc(soon.brand)}</b>, ${esc(soon.deadline)}.`:""} Forms that ask you to accept terms or make an account are yours to tick.</p>`
   :`<p class="note">No pitches yet. Add one with "Add a pitch".</p>`;
  const chips=[["open","Still open"],["all","All"],...P_ST.map(s=>[s,P_LBL[s]])];
  $("pChips").innerHTML=chips.map(([v,l])=>`<button class="chip" type="button" data-pst="${v}" aria-pressed="${pStF===v}">${esc(l)}</button>`).join("");
@@ -1453,6 +1456,33 @@ function renderPitches(){
  $("pList").innerHTML=f.length?f.map(x=>`<button class="row" type="button" data-pid="${esc(x.id)}" aria-current="${x.id===pCur&&!pAdding}"><b>${esc(x.brand)}</b><small>${esc(x.program||"")}${x.program?" · ":""}${esc(x.route||"")}</small><br>${pPill(x.status)} ${pDue(x)} <span class="tag dim">${esc(x.kind||"")}</span></button>`).join(""):`<div class="msg">Nothing here.</div>`;
  const fo=document.activeElement;if(fo&&$("pDetail").contains(fo)&&/^(INPUT|TEXTAREA|SELECT)$/.test(fo.tagName))return;
  renderPitchDetail();
+}
+const P_SEND_URL="https://kodyinkontrol.app.n8n.cloud/webhook/pitch-send";
+const pIsMail=x=>/Email/i.test(x.route||"");
+const pEmailOk=v=>/^[^\s@<>(),;:"]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(String(v||"").trim());
+let pSending=null,pConfirm=null;
+function pSendBox(x){
+ if(!pIsMail(x))return"";
+ const st=x.status||"drafted";
+ if(st!=="drafted")return x.sentAt||x.sentOn?`<p class="note">Sent ${esc(x.sentAt||x.sentOn)}${x.to?" to "+esc(x.to):""}.</p>`:"";
+ if(pSending===x.id)return`<div class="sendbox"><button class="btn" type="button" disabled>Sending…</button> <span class="note" id="pSendM" role="status">Sending to ${esc(x.to)}.</span></div>`;
+ if(!pEmailOk(x.to))return`<div class="sendbox"><button class="btn" type="button" disabled>Send</button> <span class="note" id="pSendM" role="status">Add an email address under Send to and press Save, then Send.</span></div>`;
+ if(x.bouncedTo&&String(x.bouncedTo).toLowerCase()===String(x.to).toLowerCase())return`<div class="sendbox"><button class="btn" type="button" disabled>Send</button> <span class="note" id="pSendM" role="status">Mail to ${esc(x.to)} bounced before. Put a different address under Send to and press Save.</span></div>`;
+ if(!x.subject||!x.text)return`<div class="sendbox"><button class="btn" type="button" disabled>Send</button> <span class="note" id="pSendM" role="status">This pitch needs a subject and text before it can go.</span></div>`;
+ if(pConfirm===x.id)return`<div class="sendbox"><p>Send this email to <b>${esc(x.to)}</b> from kody@kodyinkontrol.com now?</p><button class="btn" type="button" id="pSendYes">Yes, send it</button> <button class="btn q" type="button" id="pSendNo">Cancel</button> <span class="note" id="pSendM" role="status"></span></div>`;
+ return`<div class="sendbox"><button class="btn" type="button" id="pSend">Send</button> <span class="note" id="pSendM" role="status">Goes to ${esc(x.to)} from kody@kodyinkontrol.com.</span></div>`;
+}
+async function pDoSend(x){
+ pSending=x.id;pConfirm=null;renderPitchDetail();let msg="";
+ try{
+  const {data}=await sb.auth.getSession();const tok=data&&data.session&&data.session.access_token;
+  if(!tok)throw new Error("Sign in again, then press Send.");
+  const r=await fetch(P_SEND_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},body:JSON.stringify({id:x.id})});
+  let j={};try{j=await r.json()}catch(_){}
+  if(r.ok&&j.ok){const i=pitches.findIndex(p=>p.id===x.id);if(i>-1)pitches[i]={...pitches[i],status:"sent",sentAt:pToday(),sentOn:pToday()};msg="Sent to "+(j.to||x.to)+".";}
+  else{const e=String(j.error||"");msg=/already sending/i.test(e)?"This one is already sending. Give it a minute.":/JWT|401|sign in/i.test(e)?"Your sign-in ran out. Sign in again, then press Send.":/already/i.test(e)?"This pitch isn't a draft any more, so it wasn't sent again.":/not allowed/i.test(e)?"Only the owner account can send. Sign in again, then press Send.":/bounced/i.test(e)?"That address bounced before. Change Send to first.":/no email|empty/i.test(e)?"This pitch needs an address, a subject and text before it can go.":"It didn't send. Nothing went out. Try again in a minute."}
+ }catch(err){msg=err&&/Sign in/.test(err.message)?err.message:"It didn't send. Nothing went out. Check your connection and try again."}
+ pSending=null;renderPitches();renderPitchDetail();const m=$("pSendM");if(m)m.textContent=msg;else{const d=$("pDetail");if(d)d.insertAdjacentHTML("afterbegin",`<p class="note" role="status">${esc(msg)}</p>`)}
 }
 function renderPitchDetail(){
  const d=$("pDetail");
@@ -1476,19 +1506,24 @@ function renderPitchDetail(){
  <div><i>Send from</i>${esc(x.sentFrom||"kody@kodyinkontrol.com")}</div><div><i>Deadline</i>${esc(x.deadline||"None")}</div></div>
  <form class="f" id="pEd"><label>Status<select id="eSt">${P_ST.map(s=>`<option value="${s}"${(x.status||"drafted")===s?" selected":""}>${P_LBL[s]}</option>`).join("")}</select></label>
  <label>Deadline<input id="eD" type="date" value="${esc(x.deadline||"")}"></label>
+ ${pIsMail(x)?`<label class="full">Send to (email address)<input id="eTo" type="email" value="${esc(x.to||"")}" autocomplete="off"></label>`:""}
  <label class="full">Notes<textarea id="eN">${esc(x.notes||"")}</textarea></label>
  <div class="full"><button class="btn" type="submit">Save</button> <span class="note" id="eM" role="status"></span></div></form>
  ${x.subject?`<h3>Subject</h3><pre>${esc(x.subject)}</pre>`:""}
  <h3>${/Email/.test(x.route||"")?"Email":"What to paste"}</h3><pre id="pTxt">${esc(x.text||"No text yet.")}</pre>
  <p><button class="btn s" type="button" id="pCopy">Copy${x.subject?" subject and text":" text"}</button> <span class="note" id="pCopyM" role="status"></span></p>
+ ${pSendBox(x)}
  ${x.source?`<p class="note">From ${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.source)}</a>`:esc(x.source)}.</p>`:""}
  ${hist.length?`<h3>History</h3><ul class="hist">${hist.map(h=>`<li>${esc(P_LBL[h.status]||h.status||"")} <small>${esc(h.at||"")}${h.note?" · "+esc(h.note):""}</small></li>`).join("")}</ul>`:""}`;
 }
 document.addEventListener("click",e=>{
  const c=e.target.closest("[data-pst]");if(c){pStF=c.dataset.pst;pCur=null;renderPitches();return}
- const r=e.target.closest("[data-pid]");if(r){pCur=r.dataset.pid;pAdding=false;renderPitches();if(innerWidth<900)$("pDetail").scrollIntoView({behavior:"smooth",block:"start"});return}
+ const r=e.target.closest("[data-pid]");if(r){pCur=r.dataset.pid;pConfirm=null;pAdding=false;renderPitches();if(innerWidth<900)$("pDetail").scrollIntoView({behavior:"smooth",block:"start"});return}
  if(e.target.id==="pAdd"){pAdding=true;pCur=null;renderPitches();renderPitchDetail();$("nB")&&$("nB").focus();return}
  if(e.target.id==="nC"){pAdding=false;renderPitches();renderPitchDetail();return}
+ if(e.target.id==="pSend"){const x=pitches.find(p=>p.id===pCur);if(!x)return;const f=$("eTo");if(f&&f.value.trim()!==(x.to||"")){const m=$("pSendM");if(m)m.textContent="Press Save to keep the new address first, then Send.";return}pConfirm=x.id;renderPitchDetail();$("pSendYes")&&$("pSendYes").focus();return}
+ if(e.target.id==="pSendNo"){pConfirm=null;renderPitchDetail();return}
+ if(e.target.id==="pSendYes"){const x=pitches.find(p=>p.id===pCur);if(!x||pSending)return;pDoSend(x);return}
  if(e.target.id==="pCopy"){const x=pitches.find(p=>p.id===pCur);if(!x)return;const t=(x.subject?"Subject: "+x.subject+"\n\n":"")+(x.text||"");
   navigator.clipboard.writeText(t).then(()=>$("pCopyM").textContent="Copied.",()=>$("pCopyM").textContent="Couldn't copy here. Select the text above instead.")}
 });
@@ -1497,7 +1532,8 @@ document.addEventListener("change",e=>{if(e.target.id==="pKind")renderPitches()}
 document.addEventListener("submit",async e=>{
  if(e.target.id==="pEd"){e.preventDefault();const x=pitches.find(p=>p.id===pCur);if(!x||!db)return;const st=$("eSt").value,m=$("eM");
   const nx={...x};delete nx.id;nx.notes=$("eN").value;nx.deadline=$("eD").value;
-  if(st!==(x.status||"drafted")){nx.status=st;nx.history=[...(x.history||[]),{at:pToday(),status:st}];if(st==="sent"&&!x.sentOn)nx.sentOn=pToday()}
+  if($("eTo")){const t=$("eTo").value.trim();if(t&&!pEmailOk(t)){m.textContent="That email address doesn't look right.";return}if(t!==(x.to||"")){nx.to=t;nx.history=[...(nx.history||x.history||[]),{at:pToday(),status:x.status||"drafted",note:"Send to changed to "+t}]}}
+  if(st!==(x.status||"drafted")){nx.status=st;nx.history=[...(nx.history||[]),{at:pToday(),status:st}];if(st==="sent"&&!x.sentOn)nx.sentOn=pToday()}
   m.textContent="Saving…";try{await db.doc("pitches/"+x.id).set(nx);m.textContent="Saved."}catch(err){m.textContent="Couldn't save. Try again."}}
  if(e.target.id==="pNew"){e.preventDefault();if(!db)return;const b=$("nB").value.trim();if(!b)return;
   const id=(b.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"pitch")+"-"+Date.now().toString(36);
@@ -1663,7 +1699,7 @@ function detBody(k){
   return`<p>What each package earns after your costs, and a log of each client's real setup time, setup cash and monthly costs, compared with the estimates. Prices and costs load only after you sign in.</p>${SNAP?meta(SNAP.bot.packages.map(p=>[p.name,money(p.monthly)+" a month"])):""}${x.picked?`<p>Full Service over 20 employees: ${esc(money(x.picked))} per extra employee, as you picked.</p>`:""}<p class="note">${typeof BOTLOG!=="undefined"&&BOTLOG.length?BOTLOG.length+" clients in the log.":"No clients in the log yet."} You can also tell Claude in chat, like "Al Gleeson took 30 days and $900 to set up", and Claude adds the line.</p>`}
  case"pitch":{if(!pitchLoaded)return'<p class="note">Your pitches load after you sign in.</p>';const c={};pitches.forEach(x=>{const s=x.status||"drafted";c[s]=(c[s]||0)+1});
   const soon=pitches.filter(x=>pOpen(x)&&pDays(x.deadline)!=null&&pDays(x.deadline)>=0).sort((a,b)=>pDays(a.deadline)-pDays(b.deadline)).slice(0,4);
-  return`<p>Sponsor, free gear and affiliate pitches for Kody in Kontrol. You send each one yourself, then mark it Sent here.</p>${meta(P_ST.map(s=>[P_LBL[s],c[s]||0]))}${soon.length?`<h4>Next deadlines</h4><ul>${soon.map(x=>`<li><b>${esc(x.brand)}</b>, ${esc(nice(x.deadline))}</li>`).join("")}</ul>`:""}`}
+  return`<p>Sponsor, free gear and affiliate pitches for Kody in Kontrol. Press Send on an email pitch to send it from kody@kodyinkontrol.com. Forms and sign-ups you fill in yourself.</p>${meta(P_ST.map(s=>[P_LBL[s],c[s]||0]))}${soon.length?`<h4>Next deadlines</h4><ul>${soon.map(x=>`<li><b>${esc(x.brand)}</b>, ${esc(nice(x.deadline))}</li>`).join("")}</ul>`:""}`}
  case"wf":{if(!SNAP)return later();const all=SNAP.workflows.flatMap(g=>g.items);
   return`<p>Every n8n workflow across your businesses, with what's on, what's off and when each one last ran.</p>${meta(SNAP.workflows.map(g=>[g.group,onOf(g.items)]))}<p class="note">${esc(SNAP.errorsNote||"")}</p><h4>Loose ends</h4><ul>${SNAP.loose.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="note">${all.filter(w=>w.on).length} switched on in total. Snapshot from ${esc(snapAt())}.</p>`}
  case"rdf":return`<p>Looks for rental houses to buy every day and emails you a report. It never contacts sellers or agents.</p>${meta([["Search","Daily at 4:00 AM"],["Report email","Daily at 4:45 AM"],["A good deal","$500+ a month cash flow, 12% cash on cash, DSCR 1.25 financed"],["Limit","45 RentCast lookups a month"]])}<p class="note">Error alerts aren't switched on yet. Each morning's report and its best 40 deals come to Rental deals on this page.</p>${wfs("Rental deal finder")}<div class="go"><button class="btn q s" type="button" data-to="deals">Rental deals</button></div>`;
@@ -1859,7 +1895,7 @@ const VIEWS=["hub","mail","today","leads","quotes","clients","money","bot","deal
 function go(v,push=true){
  if(!VIEWS.includes(v))v="hub";view=v;
  const bot=["today","leads","quotes","clients","money","bot"].includes(v);$("figsBar").hidden=!bot;
- const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Section 8 plan and screener","Your plan, the deal analyzer and the screener workflows."],quotes:["Quote requests","Shops asking for a quote on backofficetrades.com."],deals:["Rental deals","This morning's report and the best houses to look at."],finds:["Product finds","Products worth selling for Orange Route Trading."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. You send them yourself."],wf:["Workflows","Every n8n workflow, on and off."],orcplan:["Orange Route Development plan","How to start in commercial real estate."],orcan:["Deal analyzer","Check a building to buy or one to build."],orcdeals:["Buildings for sale","Across the U.S., ranked by estimated return."],orcland:["Build sites","Land across the U.S., with the best thing to build and its return."],orcinv:["Private investors","People and groups to get to know. You reach out yourself."],ordprops:["Properties and projects","Every building and build, with its budget and loan."],ordbooks:["Books","Money in and out for each property and project."],ordrecs:["Records","The papers for each property, and the rent roll."],ordrep:["P&L and lender summary","Profit and loss, and a summary for a lender or CPA."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
+ const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Section 8 plan and screener","Your plan, the deal analyzer and the screener workflows."],quotes:["Quote requests","Shops asking for a quote on backofficetrades.com."],deals:["Rental deals","This morning's report and the best houses to look at."],finds:["Product finds","Products worth selling for Orange Route Trading."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. Press Send on an email pitch to send it."],wf:["Workflows","Every n8n workflow, on and off."],orcplan:["Orange Route Development plan","How to start in commercial real estate."],orcan:["Deal analyzer","Check a building to buy or one to build."],orcdeals:["Buildings for sale","Across the U.S., ranked by estimated return."],orcland:["Build sites","Land across the U.S., with the best thing to build and its return."],orcinv:["Private investors","People and groups to get to know. You reach out yourself."],ordprops:["Properties and projects","Every building and build, with its budget and loan."],ordbooks:["Books","Money in and out for each property and project."],ordrecs:["Records","The papers for each property, and the rent roll."],ordrep:["P&L and lender summary","Profit and loss, and a summary for a lender or CPA."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
  $("hTitle").textContent=T[0];$("today").textContent=dayTxt+". "+T[1];
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
