@@ -2296,6 +2296,7 @@ function tabRenters(){
  const ap=recs("applicant").sort((x,y)=>String(y.data.signed_at||"").localeCompare(String(x.data.signed_at||"")));
  return `<div class="box"><h2>Applicants</h2>${ap.length?ap.map(appCard).join(""):`<p class="note">No applications yet. Once your application page is live, each one shows up here with its own checklist.</p>`}</div>
  <div class="box"><h2>How to screen</h2>
+ <p><b>Your application link:</b> <a href="/apply/" target="_blank" rel="noopener">orangeroutesystems.com/apply</a>. Text or email it to anyone who wants to rent. Their answers show up under Applicants.</p>
  <p>Use the same written rules for every applicant. Virginia law bars turning someone down for paying with a voucher. Owners with 4 or fewer rental units in Virginia have a narrow exception, but treat everyone the same either way.</p>
  ${checkList(SCREEN_SETUP)}
  <h3>For each applicant</h3><ol>${SCREEN_STEPS.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
