@@ -32,6 +32,7 @@ nav button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);col
 main{padding:16px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
 .box{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);margin-bottom:20px}
+.hmap{height:320px;border-radius:10px;border:1px solid var(--line);background:var(--card)}.htabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.htabs .chip[aria-pressed=true]{background:var(--orbg);border-color:var(--or);color:var(--orink)}.hck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.hck input{width:20px;height:20px;margin-top:2px;flex:none}.hck small{display:block;color:var(--mute)}.hneed{padding:10px 0;border-top:1px solid var(--line)}.hneed:first-child{border-top:0}.htbl{width:100%;border-collapse:collapse;font-size:14px}.htbl th,.htbl td{text-align:start;padding:8px;border-bottom:1px solid var(--line)}.hnum{width:120px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .box h2{font-size:24px;margin-bottom:10px}
 h3{font-size:19px;margin:20px 0 8px}
 .note{color:var(--mute);font-size:14px}
@@ -202,9 +203,9 @@ button.btn[disabled]{opacity:.55;cursor:default}
 <button data-v="bot" aria-pressed="false">Pricing</button>
 </span>
 <span class="grp" data-g="homes" hidden>
+<button data-v="homes" aria-pressed="false">Overview</button>
 <button data-v="deals" aria-pressed="false">Rental deals</button>
 <button data-v="rdf" aria-pressed="false">Deal finder</button>
-<button data-v="okh" aria-pressed="false">Plan and screener</button>
 <a class="navl homesLink" href="/hub/homes/" hidden>Renters and properties</a>
 </span>
 <span class="grp" data-g="trading" hidden>
@@ -284,33 +285,15 @@ button.btn[disabled]{opacity:.55;cursor:default}
 </article>
 </div>
 
-<div class="sec bz homes"><h2>Orange Route Homes</h2><p class="note">Rental houses to buy, and the renters in the ones you own.</p></div>
+<div class="sec bz homes"><h2>Orange Route Homes</h2><p class="note">Your rentals, your renters, Section 8, and houses to buy.</p></div>
 <div class="cards">
-<article class="pcard" data-card="deals">
-<div class="pimg"><img src="img/deals.svg" alt="" loading="lazy"><span class="pill on">Report 4:45 AM</span></div>
-<div class="pbody"><h3>Rental deals</h3>
-<p class="sum">Each morning's deal report and the best houses, ranked by cash flow for the cash you'd put in.</p>
-<div class="mini"><div><b id="hdQ">–</b><span>qualified to look at</span></div><div><b id="hdN">–</b><span>deals on the list</span></div></div>
-<div class="go"><button class="btn" type="button" data-to="deals">Open</button><button class="btn q" type="button" data-det="deals">Details</button></div></div>
-</article>
-<article class="pcard" data-card="rdf">
-<div class="pimg"><img src="img/leads.svg" alt="" loading="lazy"><span class="pill on">Running</span></div>
-<div class="pbody"><h3>Deal finder</h3>
-<p class="sum">Looks for rental houses to buy and emails you a report at 4:45 AM.</p>
-<div class="go"><button class="btn" type="button" data-to="rdf">Open</button><button class="btn q" type="button" data-det="rdf">Details</button></div></div>
-</article>
-<article class="pcard" data-card="renters">
-<div class="pimg"><img src="img/okh.svg" alt="" loading="lazy"><span class="pill off" id="rentPill">Being built</span></div>
-<div class="pbody"><h3>Renters and properties</h3>
-<p class="sum">Repair and complaint requests from your renters, on the Orange Route Homes owner page.</p>
-<div class="go"><a class="btn homesLink" href="/hub/homes/" hidden>Open</a><button class="btn" type="button" id="rentWait" disabled>Not built yet</button><button class="btn q" type="button" data-det="renters">Details</button></div></div>
-</article>
-<article class="pcard" data-card="okh">
-<div class="pimg"><img src="img/rdf.svg" alt="" loading="lazy"><span class="pill off">Built, switched off</span></div>
-<div class="pbody"><h3>Section 8 plan and screener</h3>
-<p class="sum">Your BRRRR plan, the deal analyzer and the go or no-go screener.</p>
-<div class="mini"><div><b id="okhOn">–</b><span>workflows on</span></div><div><b id="okhDeals">0</b><span>deals checked</span></div></div>
-<div class="go"><button class="btn" type="button" data-to="okh">Open</button><button class="btn q" type="button" data-det="okh">Details</button></div></div>
+<article class="pcard" data-card="homes">
+<div class="pimg"><img src="img/okh.svg" alt="" loading="lazy"><span class="pill on">Deals 4:45 AM</span></div>
+<div class="pbody"><h3>Orange Route Homes</h3>
+<p class="sum">Your properties on a map, what needs you, renters, Section 8 and houses to buy.</p>
+<div class="mini"><div><b id="hNeed">–</b><span>need you</span></div><div><b id="hdQ">–</b><span>deals to look at</span></div></div>
+<span hidden id="hdN"></span><span hidden id="okhOn"></span><span hidden id="okhDeals"></span>
+<div class="go"><button class="btn" type="button" data-to="homes">Open</button></div></div>
 </article>
 </div>
 
@@ -670,6 +653,18 @@ button.btn[disabled]{opacity:.55;cursor:default}
 <div class="box"><h2>The details behind the prices</h2><p class="sum">How each price and cost was worked out.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="botMore"></div></div></div>
 </section>
 
+<section id="v-homes" hidden>
+<div class="box"><h2>Your properties</h2><div id="hMap" class="hmap" role="img" aria-label="Map of your properties"></div><p class="note" id="hMapNote">Loading…</p></div>
+<div class="box"><h2>Needs your attention</h2><div id="hNeedList"><p class="note">Loading…</p></div></div>
+<div class="htabs" role="tablist" aria-label="Orange Route Homes">
+<button class="chip" type="button" data-ht="renters" aria-pressed="true">Renters</button>
+<button class="chip" type="button" data-ht="s8" aria-pressed="false">Section 8</button>
+<button class="chip" type="button" data-ht="money" aria-pressed="false">Money</button>
+<button class="chip" type="button" data-ht="buy" aria-pressed="false">Houses to buy</button>
+</div>
+<div id="hTab"></div>
+</section>
+
 <section id="v-okh" hidden>
 <div class="cols">
 <div><div class="box"><h2>Deals</h2><div id="okhList"></div></div>
@@ -890,6 +885,9 @@ const db={
  // Orange Route Development: what its finders send (owner-only), and its private plan and settings.
  async orc(){const{data,error}=await sb.from("orc_feed").select("id,kind,source,title,data,score,needs_you,status,created_at,updated_at").order("created_at",{ascending:false}).limit(500);if(error)throw error;return data||[]},
  async orcStatus(id,status){const{error}=await sb.from("orc_feed").update({status,updated_at:new Date().toISOString()}).eq("id",id);if(error)throw error},
+ // Orange Route Homes: properties, plan, checklists (okh_records) and renter requests (owner-only).
+ async homes(){const[r,q]=await Promise.all([sb.from("okh_records").select("id,kind,data,updated_at"),sb.from("okh_requests").select("id,ref,kind,urgency,property,unit,status,created_at").order("created_at",{ascending:false}).limit(200)]);if(r.error)throw r.error;if(q.error)throw q.error;return{records:r.data||[],requests:q.data||[]}},
+ async homesSave(id,kind,data){const{error}=await sb.from("okh_records").upsert({id,kind,data,updated_at:new Date().toISOString()});if(error)throw error},
  async orcDocs(){const{data,error}=await sb.from("orc_docs").select("id,data");if(error)throw error;return data||[]}
 };
 const assets={
@@ -1610,9 +1608,9 @@ $("botPrice").addEventListener("click",async e=>{const b=e.target.closest("[data
 
 
 /* ---------- home: what needs you first, picture card numbers, details ---------- */
-const AREA={hub:"",orcplan:"Orange Route Development",orcan:"Orange Route Development",orcdeals:"Orange Route Development",orcland:"Orange Route Development",orcinv:"Orange Route Development",ordprops:"Orange Route Development",ordbooks:"Orange Route Development",ordrecs:"Orange Route Development",ordrep:"Orange Route Development",today:"Back Office Trades",leads:"Back Office Trades",quotes:"Back Office Trades",clients:"Back Office Trades",money:"Back Office Trades",bot:"Back Office Trades",deals:"Orange Route Homes",rdf:"Orange Route Homes",okh:"Orange Route Homes",finds:"Orange Route Trading",kik:"Kody in Kontrol",pitch:"Kody in Kontrol",mail:"Everyday",wf:"Everyday",mentor:"Everyday",roadmap:"Everyday"};
-const GRP={orcplan:"orc",orcan:"orc",orcdeals:"orc",orcland:"orc",orcinv:"orc",ordprops:"orc",ordbooks:"orc",ordrecs:"orc",ordrep:"orc",today:"bot",leads:"bot",quotes:"bot",clients:"bot",money:"bot",bot:"bot",deals:"homes",rdf:"homes",okh:"homes",finds:"trading",kik:"kik",pitch:"kik",mail:"sys",wf:"sys",mentor:"sys",roadmap:"sys"};
-const HIMG={orcplan:"orcplan.svg",orcan:"orcan.svg",orcdeals:"orc.svg",orcland:"orcland.svg",orcinv:"orcinv.svg",ordprops:"ordprops.svg",ordbooks:"ordbooks.svg",ordrecs:"ordrecs.svg",ordrep:"ordrep.svg",today:"bot.jpg",leads:"leads.svg",quotes:"quotes.svg",deals:"deals.svg",finds:"finds.svg",clients:"clients.svg",money:"money.svg",bot:"pricing.svg",okh:"rdf.svg",kik:"kik.jpg",pitch:"pitches.svg",mail:"mail.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
+const AREA={hub:"",homes:"Orange Route Homes",orcplan:"Orange Route Development",orcan:"Orange Route Development",orcdeals:"Orange Route Development",orcland:"Orange Route Development",orcinv:"Orange Route Development",ordprops:"Orange Route Development",ordbooks:"Orange Route Development",ordrecs:"Orange Route Development",ordrep:"Orange Route Development",today:"Back Office Trades",leads:"Back Office Trades",quotes:"Back Office Trades",clients:"Back Office Trades",money:"Back Office Trades",bot:"Back Office Trades",deals:"Orange Route Homes",rdf:"Orange Route Homes",okh:"Orange Route Homes",finds:"Orange Route Trading",kik:"Kody in Kontrol",pitch:"Kody in Kontrol",mail:"Everyday",wf:"Everyday",mentor:"Everyday",roadmap:"Everyday"};
+const GRP={homes:"homes",orcplan:"orc",orcan:"orc",orcdeals:"orc",orcland:"orc",orcinv:"orc",ordprops:"orc",ordbooks:"orc",ordrecs:"orc",ordrep:"orc",today:"bot",leads:"bot",quotes:"bot",clients:"bot",money:"bot",bot:"bot",deals:"homes",rdf:"homes",okh:"homes",finds:"trading",kik:"kik",pitch:"kik",mail:"sys",wf:"sys",mentor:"sys",roadmap:"sys"};
+const HIMG={homes:"okh.svg",orcplan:"orcplan.svg",orcan:"orcan.svg",orcdeals:"orc.svg",orcland:"orcland.svg",orcinv:"orcinv.svg",ordprops:"ordprops.svg",ordbooks:"ordbooks.svg",ordrecs:"ordrecs.svg",ordrep:"ordrep.svg",today:"bot.jpg",leads:"leads.svg",quotes:"quotes.svg",deals:"deals.svg",finds:"finds.svg",clients:"clients.svg",money:"money.svg",bot:"pricing.svg",okh:"rdf.svg",kik:"kik.jpg",pitch:"pitches.svg",mail:"mail.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
 const setT=(id,t)=>{const e=$(id);if(e)e.textContent=t};
 function renderHome(){
  const box=$("needTiles");if(!box)return;
@@ -1675,7 +1673,7 @@ function renderSnapExtra(){if(!SNAP)return;
 }
 const DET={orcplan:"Orange Route Development plan",orcan:"Development deal analyzer",orcdeals:"Buildings for sale",orcland:"Build sites",orcinv:"Private investors",ordprops:"Properties and projects",ordbooks:"Books",ordrecs:"Records",ordrep:"P&L and lender summary",bot:"Back Office Trades",quotes:"Quote requests",deals:"Rental deals",renters:"Renters and properties",finds:"Product finds",trading:"Orange Route Trading",okh:"Section 8 plan and screener",kik:"Kody in Kontrol",mail:"Mail check-in",leads:"Leads",clients:"Clients",money:"Money",pricing:"Pricing and client log",pitch:"Pitches",wf:"Workflows",rdf:"Rental deal finder",mentor:"Mentor outreach",roadmap:"Roadmap"};
 const DIMG={orcplan:"orcplan.svg",orcan:"orcan.svg",orcdeals:"orc.svg",orcland:"orcland.svg",orcinv:"orcinv.svg",ordprops:"ordprops.svg",ordbooks:"ordbooks.svg",ordrecs:"ordrecs.svg",ordrep:"ordrep.svg",bot:"bot.jpg",quotes:"quotes.svg",deals:"deals.svg",renters:"okh.svg",finds:"finds.svg",trading:"trading.svg",okh:"rdf.svg",kik:"kik.jpg",mail:"mail.svg",leads:"leads.svg",clients:"clients.svg",money:"money.svg",pricing:"pricing.svg",pitch:"pitches.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
-const DGO={orcplan:"orcplan",orcan:"orcan",orcdeals:"orcdeals",orcland:"orcland",orcinv:"orcinv",ordprops:"ordprops",ordbooks:"ordbooks",ordrecs:"ordrecs",ordrep:"ordrep",bot:"today",quotes:"quotes",deals:"deals",finds:"finds",okh:"okh",kik:"kik",mail:"mail",leads:"leads",clients:"clients",money:"money",pricing:"bot",pitch:"pitch",wf:"wf",rdf:"rdf",mentor:"mentor",roadmap:"roadmap"};
+const DGO={homes:"homes",orcplan:"orcplan",orcan:"orcan",orcdeals:"orcdeals",orcland:"orcland",orcinv:"orcinv",ordprops:"ordprops",ordbooks:"ordbooks",ordrecs:"ordrecs",ordrep:"ordrep",bot:"today",quotes:"quotes",deals:"deals",finds:"finds",okh:"okh",kik:"kik",mail:"mail",leads:"leads",clients:"clients",money:"money",pricing:"bot",pitch:"pitch",wf:"wf",rdf:"rdf",mentor:"mentor",roadmap:"roadmap"};
 const meta=rows=>`<div class="meta">${rows.map(([a,b])=>`<div><i>${esc(a)}</i>${esc(b)}</div>`).join("")}</div>`;
 const wfs=n=>{const w=snapGroup(n);return w.length?`<h4>Workflows (${esc(onOf(w))})</h4>`+wfList(w):""};
 const later=()=>SNAP?"":'<p class="note">More shows here once your data loads.</p>';
@@ -1891,11 +1889,11 @@ document.addEventListener("click",async e=>{
  const x=ORC.find(z=>z.id===b.dataset.id);if(!x)return;const st=b.dataset.os;b.disabled=true;b.textContent="Saving…";
  try{await db.orcStatus(x.id,st);x.status=st;renderOrc();renderHome()}catch(err){b.disabled=false;b.textContent="Couldn't save. Try again."}});
 
-const VIEWS=["hub","mail","today","leads","quotes","clients","money","bot","deals","rdf","okh","finds","orcplan","orcan","orcdeals","orcland","orcinv","ordprops","ordbooks","ordrecs","ordrep","kik","pitch","wf","mentor","roadmap"];
+const VIEWS=["hub","mail","today","leads","quotes","clients","money","bot","homes","deals","rdf","okh","finds","orcplan","orcan","orcdeals","orcland","orcinv","ordprops","ordbooks","ordrecs","ordrep","kik","pitch","wf","mentor","roadmap"];
 function go(v,push=true){
  if(!VIEWS.includes(v))v="hub";view=v;
  const bot=["today","leads","quotes","clients","money","bot"].includes(v);$("figsBar").hidden=!bot;
- const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Section 8 plan and screener","Your plan, the deal analyzer and the screener workflows."],quotes:["Quote requests","Shops asking for a quote on backofficetrades.com."],deals:["Rental deals","This morning's report and the best houses to look at."],finds:["Product finds","Products worth selling for Orange Route Trading."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. Press Send on an email pitch to send it."],wf:["Workflows","Every n8n workflow, on and off."],orcplan:["Orange Route Development plan","How to start in commercial real estate."],orcan:["Deal analyzer","Check a building to buy or one to build."],orcdeals:["Buildings for sale","Across the U.S., ranked by estimated return."],orcland:["Build sites","Land across the U.S., with the best thing to build and its return."],orcinv:["Private investors","People and groups to get to know. You reach out yourself."],ordprops:["Properties and projects","Every building and build, with its budget and loan."],ordbooks:["Books","Money in and out for each property and project."],ordrecs:["Records","The papers for each property, and the rent roll."],ordrep:["P&L and lender summary","Profit and loss, and a summary for a lender or CPA."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
+ const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],homes:["Orange Route Homes","Your properties, what needs you, renters and Section 8."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Section 8 plan and screener","Your plan, the deal analyzer and the screener workflows."],quotes:["Quote requests","Shops asking for a quote on backofficetrades.com."],deals:["Rental deals","This morning's report and the best houses to look at."],finds:["Product finds","Products worth selling for Orange Route Trading."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. Press Send on an email pitch to send it."],wf:["Workflows","Every n8n workflow, on and off."],orcplan:["Orange Route Development plan","How to start in commercial real estate."],orcan:["Deal analyzer","Check a building to buy or one to build."],orcdeals:["Buildings for sale","Across the U.S., ranked by estimated return."],orcland:["Build sites","Land across the U.S., with the best thing to build and its return."],orcinv:["Private investors","People and groups to get to know. You reach out yourself."],ordprops:["Properties and projects","Every building and build, with its budget and loan."],ordbooks:["Books","Money in and out for each property and project."],ordrecs:["Records","The papers for each property, and the rent roll."],ordrep:["P&L and lender summary","Profit and loss, and a summary for a lender or CPA."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
  $("hTitle").textContent=T[0];$("today").textContent=dayTxt+". "+T[1];
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
@@ -1905,6 +1903,7 @@ function go(v,push=true){
  closeDet();
  if(push&&location.hash!=="#"+v){try{history.replaceState(null,"","#"+v)}catch(e){}}
  if(v==="clients")renderClients();
+ if(v==="homes"&&window.renderHomes)window.renderHomes();
 }
 function mv(m){mview=m;document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));["inv","exp","books"].forEach(x=>$("m-"+x).hidden=x!==m)}
 
@@ -2143,6 +2142,185 @@ claude.use("db").then(d=>{
  db.collection("pitches").onSnapshot(s=>{pitches=s.docs.map(x=>({id:x.id,...x.data()}));pitchLoaded=true;renderPitches()},()=>{$("pList").innerHTML='<div class="msg">Your pitch list isn\'t set up yet.</div>';$("pSum").innerHTML='<p class="note">Pitches show here once they\'re added.</p>'});
 });
 }
+</script>
+<script>
+// Orange Route Homes page: map, needs your attention, and tabs for Renters, Section 8, Money and Houses to buy.
+// Personal numbers (your properties, mortgage, checklists) live only in the owner-only okh_records table, never in this file.
+(()=>{
+const el=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=n=>n==null||n===""||isNaN(+n)?"–":(+n<0?"-":"")+"$"+Math.abs(Math.round(+n)).toLocaleString("en-US");
+let H={records:[],requests:[]},loaded=false,tab="renters",map=null,layer=null,leafletP=null,saveT=null;
+
+// Public figures. Virginia Housing payment standards for Orange County, effective Jan 1, 2027 (read Dec 19, 2026).
+const PS={src:"https://virginiahousing.com/partners/housing-choice-vouchers/payment-standards",date:"Jan 1, 2027",by:{0:1037,1:1043,2:1262,3:1747,4:1953}};
+
+const S8_STEPS=[
+ ["s8-reno","Finish the reno and close out the permits","Final inspections signed off, so both units can be lived in."],
+ ["s8-list","List each unit as voucher-friendly","On GoSection8 and with Virginia Housing's landlord listings. You post these yourself."],
+ ["s8-screen","Screen every applicant the same way","Use the Renters tab criteria for voucher holders and everyone else."],
+ ["s8-rfta","Fill out the Request for Tenancy Approval with the renter","The renter gets the form from their housing authority. You fill in the rent, utilities and unit details."],
+ ["s8-rent","Housing authority checks the rent","It must be at or under the payment standard and in line with similar rentals nearby."],
+ ["s8-insp","Pass the housing authority inspection","Use the inspection checklist below before they come out."],
+ ["s8-hap","Sign the lease and the HAP contract","The HAP contract is between you and the housing authority."],
+ ["s8-pay","Collect rent each month","The housing authority pays its share to you directly. The renter pays the rest."]
+];
+const INSPECT=[
+ ["in-smoke","Smoke alarms","In every bedroom, outside each sleeping area and on every level, all working."],
+ ["in-co","Carbon monoxide alarms","Where there's a fuel-burning appliance or an attached garage."],
+ ["in-gfci","GFCI outlets near water","Kitchen counters, bathrooms, laundry, outside and unfinished basement."],
+ ["in-wire","No exposed wiring","Covers on every outlet, switch and junction box. Panels labeled with clear access."],
+ ["in-meter","Each unit's power on its own meter and panel","Matches the second meter base in your plan."],
+ ["in-heat","Permanent heat that works","Each unit can hold a safe temperature in winter."],
+ ["in-hw","Water heater safe","Pressure relief valve with a discharge pipe pointing down to near the floor."],
+ ["in-egress","Every bedroom has a window that opens","Big enough to climb out and stays open on its own. The basement bedroom needs one too."],
+ ["in-stairs","Handrails on stairs","Any stair with 4 or more steps, solid and secure."],
+ ["in-win","Windows and doors lock","No broken glass, no gaps, exterior doors lock."],
+ ["in-paint","No peeling or chipped paint","If the house was built before 1978, follow lead-safe rules."],
+ ["in-kitchen","Working kitchen","Sink with hot and cold water, stove and oven, space and power for a fridge."],
+ ["in-bath","Working bathroom","Toilet, sink, tub or shower, and a fan or window that opens."],
+ ["in-leak","No leaks, mold or pests","Check under sinks, around the water heater and in the basement."]
+];
+const SCREEN_SETUP=[
+ ["sc-criteria","Write down your screening rules","Income, rental history, credit and background. The same for every applicant, voucher or not."],
+ ["sc-app","Have an application ready","Name, contact, where they lived the last 2 years with landlord contacts, income, people living there."],
+ ["sc-fee","Set the application fee","Virginia caps it at $50, plus what the screening service actually charges."],
+ ["sc-service","Pick a screening service","TransUnion SmartMove or RentPrep. The applicant can pay for the report. Signing up is your step."]
+];
+const SCREEN_STEPS=[
+ "Take the application and the fee.",
+ "Run the credit and background report through your screening service.",
+ "Call their last two landlords: did they pay on time, and did they leave the place clean?",
+ "Check income the same way for everyone. With a voucher, look at the part of the rent the renter pays.",
+ "Approve or deny in writing, using only your written rules."
+];
+
+function recs(k){return H.records.filter(r=>r.kind===k)}
+function checks(){const c=H.records.find(r=>r.id==="orh-checks");return(c&&c.data&&c.data.done)||{}}
+function isDone(k){return!!checks()[k]}
+async function setDone(k,v){
+ let c=H.records.find(r=>r.id==="orh-checks");
+ if(!c){c={id:"orh-checks",kind:"checks",data:{done:{}}};H.records.push(c)}
+ c.data.done=Object.assign({},c.data.done||{},{[k]:v});
+ try{const db=await window.claude.use("db");await db.homesSave("orh-checks","checks",c.data)}catch(e){alert("That didn't save. Check your connection and try again.")}
+ renderNeed();
+}
+function checkList(items){return items.map(([k,t,d])=>`<label class="hck"><input type="checkbox" data-hck="${esc(k)}"${isDone(k)?" checked":""}><span><b>${esc(t)}</b><small>${esc(d)}</small></span></label>`).join("")}
+function countDone(items){return items.filter(([k])=>isDone(k)).length}
+
+function needItems(){
+ const out=[],props=recs("property");
+ H.requests.filter(r=>!["done","closed"].includes(String(r.status||"").toLowerCase())).forEach(r=>{
+  out.push({hot:String(r.urgency||"").toLowerCase()==="emergency",t:(r.kind?r.kind.replace(/_/g," "):"Request")+" at "+(r.property||"a property")+(r.unit?" ("+r.unit+")":""),s:"Renter request "+(r.ref||"")+", "+(r.urgency||"normal")})});
+ recs("lease").forEach(l=>{const d=l.data||{};if(!d.end)return;const days=Math.round((new Date(d.end)-Date.now())/864e5);
+  if(days<=60)out.push({hot:days<=30,t:"Lease for "+(d.tenant||"a renter")+" ends "+(days<0?"was due "+new Date(d.end).toLocaleDateString():"in "+days+" days"),s:"Send a renewal offer or start re-leasing."})});
+ const notRented=props.filter(p=>String((p.data||{}).status||"")!=="Rented");
+ notRented.forEach(p=>{const d=p.data||{};out.push({t:(d.unit||d.address||"A property")+" unit: "+(d.status||"not rented yet"),s:String(d.address||"").replace(/\s*\(.*?\)/,"")})});
+ if(notRented.length){const ins=countDone(INSPECT),st=S8_STEPS.find(([k])=>!isDone(k));
+  out.push({t:st?"Next Section 8 step: "+st[1]:"Section 8 steps all done",s:"Inspection checklist "+ins+" of "+INSPECT.length+" done. Both are on the Section 8 tab."})}
+ const set=SCREEN_SETUP.filter(([k])=>!isDone(k));
+ if(set.length&&props.length)out.push({t:"Get renter screening ready",s:set.length+" setup steps left on the Renters tab."});
+ return out;
+}
+function renderNeed(){
+ const it=needItems(),box=el("hNeedList");
+ const n=el("hNeed");if(n)n.textContent=it.length;
+ if(!box)return;
+ box.innerHTML=it.length?it.map(x=>`<div class="hneed"><b>${x.hot?"⚠ ":""}${esc(x.t)}</b><div class="note">${esc(x.s)}</div></div>`).join(""):`<p class="note">Nothing needs you right now.</p>`;
+}
+
+function loadLeaflet(){
+ if(window.L)return Promise.resolve();
+ if(leafletP)return leafletP;
+ leafletP=new Promise((ok,bad)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";document.head.append(c);
+  const j=document.createElement("script");j.src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";j.onload=ok;j.onerror=bad;document.head.append(j)});
+ return leafletP;
+}
+async function renderMap(){
+ const pts=recs("property").filter(p=>p.data&&isFinite(+p.data.lat)&&isFinite(+p.data.lng));
+ const note=el("hMapNote");
+ note.textContent=recs("property").length?recs("property").length+" units at "+new Set(recs("property").map(p=>String(p.data.address||"").replace(/\s*\(.*?\)/,""))).size+" address"+(new Set(recs("property").map(p=>String(p.data.address||"").replace(/\s*\(.*?\)/,""))).size===1?"":"es")+".":"Add a property to see it here.";
+ try{await loadLeaflet()}catch(e){el("hMap").innerHTML='<p class="note" style="padding:12px">The map couldn\'t load. Your properties are listed below.</p>';return}
+ if(!map){map=L.map("hMap",{scrollWheelZoom:false});L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap contributors"}).addTo(map)}
+ if(layer)layer.remove();layer=L.layerGroup().addTo(map);
+ const by={};pts.forEach(p=>{const k=(+p.data.lat).toFixed(5)+","+(+p.data.lng).toFixed(5);(by[k]=by[k]||[]).push(p)});
+ const ll=[];Object.values(by).forEach(g=>{const d=g[0].data;ll.push([+d.lat,+d.lng]);
+  L.marker([+d.lat,+d.lng]).addTo(layer).bindPopup("<b>"+esc(String(d.address).replace(/\s*\(.*?\)/,""))+"</b><br>"+g.map(p=>esc((p.data.unit||"Unit")+": "+(p.data.beds||"?")+" bed, "+(p.data.status||""))).join("<br>"))});
+ if(ll.length===1)map.setView(ll[0],14);else if(ll.length)map.fitBounds(ll,{padding:[30,30]});else map.setView([37.5,-79],6);
+ setTimeout(()=>map.invalidateSize(),50);
+}
+
+function tabRenters(){
+ const ap=recs("applicant");
+ return `<div class="box"><h2>Screening rules</h2>
+ <p>Use the same written rules for every applicant. Virginia law bars turning someone down for paying with a voucher. Owners with 4 or fewer rental units in Virginia have a narrow exception, but you plan to take vouchers, so treat everyone the same.</p>
+ ${checkList(SCREEN_SETUP)}</div>
+ <div class="box"><h2>For each applicant</h2><ol>${SCREEN_STEPS.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+ <p class="note">Sources: Va. Code 36-96.2 (source of funds, read Dec 19, 2026) and 55.1-1203 (application fee cap).</p></div>
+ <div class="box"><h2>Applicants</h2>${ap.length?`<table class="htbl"><thead><tr><th>Name</th><th>Unit</th><th>Stage</th></tr></thead><tbody>${ap.map(a=>`<tr><td>${esc(a.data.name)}</td><td>${esc(a.data.property||"–")}</td><td>${esc(a.data.stage||"–")}</td></tr>`).join("")}</tbody></table>`:`<p class="note">No applicants yet. They'll show here once units are listed.</p>`}</div>`;
+}
+function tabS8(){
+ const props=recs("property");
+ return `<div class="box"><h2>Rent the voucher can cover</h2>
+ <table class="htbl"><thead><tr><th>Unit</th><th>Beds</th><th>Voucher max</th><th>Your estimate</th></tr></thead><tbody>
+ ${props.map(p=>{const d=p.data||{};const ps=PS.by[Math.min(4,+d.beds||0)];return `<tr><td>${esc(d.unit||d.address)}</td><td>${esc(d.beds)}</td><td><b>${usd(ps)}</b></td><td>${d.marketRent?usd(d.marketRent)+(d.marketRentHigh?" to "+usd(d.marketRentHigh):""):"–"}</td></tr>`}).join("")||`<tr><td colspan="4">No properties yet.</td></tr>`}
+ </tbody></table>
+ <p class="note">Voucher max is Virginia Housing's payment standard for Orange County from ${PS.date}: 1 bed ${usd(PS.by[1])}, 2 bed ${usd(PS.by[2])}, 3 bed ${usd(PS.by[3])}. It covers rent plus any utilities the renter pays, so if renters pay utilities, the rent you get is lower. The housing authority also checks the rent against similar rentals nearby. <a href="${PS.src}" target="_blank" rel="noopener">Virginia Housing payment standards</a></p></div>
+ <div class="box"><h2>Section 8 steps</h2>${checkList(S8_STEPS)}</div>
+ <div class="box"><h2>Pass the inspection</h2><p class="note">Build these into the reno so the housing authority inspection passes the first time.</p>${checkList(INSPECT)}</div>`;
+}
+function tabMoney(){
+ const plans=recs("plan"),props=recs("property");
+ if(!plans.length)return `<div class="box"><p class="note">No money plan yet.</p></div>`;
+ return plans.map(pl=>{const d=pl.data||{};
+  const cost=(+d.mortgage||0)+(+d.heloc||0)+(+d.other||0);
+  const units=props.filter(p=>String(p.data.address||"").startsWith(String(d.name||"").split(",")[0]));
+  const s8=units.reduce((a,p)=>a+(PS.by[Math.min(4,+p.data.beds||0)]||0),0);
+  const lo=units.reduce((a,p)=>a+(+p.data.marketRent||0),0),hi=units.reduce((a,p)=>a+(+p.data.marketRentHigh||+p.data.marketRent||0),0);
+  return `<div class="box"><h2>${esc(d.name)}: income and costs each month</h2>
+  <table class="htbl"><tbody>
+  <tr><th>Mortgage</th><td><input class="hnum" type="number" min="0" step="1" data-plan="${esc(pl.id)}" data-f="mortgage" value="${esc(d.mortgage||0)}"></td></tr>
+  <tr><th>HELOC payment</th><td><input class="hnum" type="number" min="0" step="1" data-plan="${esc(pl.id)}" data-f="heloc" value="${esc(d.heloc||0)}"></td></tr>
+  <tr><th>Other costs you pay (insurance, taxes, utilities if not in the mortgage)</th><td><input class="hnum" type="number" min="0" step="1" data-plan="${esc(pl.id)}" data-f="other" value="${esc(d.other||0)}"></td></tr>
+  <tr><th>Total costs</th><td><b>${usd(cost)}</b></td></tr>
+  </tbody></table>
+  <table class="htbl" style="margin-top:12px"><thead><tr><th>If you rent at</th><th>Rent in</th><th>Left each month</th></tr></thead><tbody>
+  <tr><td>Voucher max for both units</td><td>${usd(s8)}</td><td><b>${usd(s8-cost)}</b></td></tr>
+  <tr><td>Your low estimate</td><td>${usd(lo)}</td><td><b>${usd(lo-cost)}</b></td></tr>
+  <tr><td>Your high estimate</td><td>${usd(hi)}</td><td><b>${usd(hi-cost)}</b></td></tr>
+  </tbody></table>
+  <p class="note">Before repairs, vacancy and any utilities you cover. ${esc(d.note||"")}</p></div>`}).join("");
+}
+function tabBuy(){
+ return `<div class="box"><h2>Houses to buy</h2><p>The deal finder checks houses every morning, and DSCR-fit ones land in your 5:15 AM email.</p>
+ <div class="go"><button class="btn" type="button" data-hgo="deals">Rental deals</button> <button class="btn" type="button" data-hgo="rdf">Deal finder</button> <button class="btn q" type="button" data-hgo="okh">Plan and workflows</button></div>
+ <p><a href="https://claude.ai/artifact/KmNudhGfb8nic2jqaMNTj1" target="_blank" rel="noopener">Deal analyzer</a>: run the numbers on one house.</p></div>`;
+}
+function renderTab(){
+ document.querySelectorAll("[data-ht]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ht===tab));
+ el("hTab").innerHTML=tab==="s8"?tabS8():tab==="money"?tabMoney():tab==="buy"?tabBuy():tabRenters();
+}
+async function load(){
+ const db=await window.claude.use("db");
+ H=await db.homes();loaded=true;
+}
+window.renderHomes=async()=>{
+ try{if(!loaded)await load()}catch(e){el("hNeedList").innerHTML='<p class="note">Couldn\'t load your properties. Refresh to try again.</p>';return}
+ renderNeed();renderTab();renderMap();
+};
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-ht]");if(t){tab=t.dataset.ht;renderTab();return}
+ const g=e.target.closest("[data-hgo]");if(g){location.hash=g.dataset.hgo;window.scrollTo(0,0)}
+});
+document.addEventListener("change",e=>{
+ const c=e.target.closest("[data-hck]");if(c){setDone(c.dataset.hck,c.checked);return}
+ const f=e.target.closest("[data-plan]");if(f){const pl=H.records.find(r=>r.id===f.dataset.plan);if(!pl)return;pl.data=Object.assign({},pl.data,{[f.dataset.f]:Math.max(0,Math.round(+f.value||0))});
+  clearTimeout(saveT);saveT=setTimeout(async()=>{try{const db=await window.claude.use("db");await db.homesSave(pl.id,"plan",pl.data)}catch(err){alert("That didn't save. Check your connection and try again.")}renderTab()},300)}
+});
+// Fill the home card's "need you" count once signed in.
+window.claude.use("db").then(async()=>{try{await load();renderNeed()}catch(e){}});
+})();
+
 </script>
 </body>
 </html>
