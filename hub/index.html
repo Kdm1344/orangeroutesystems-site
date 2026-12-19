@@ -2150,7 +2150,7 @@ claude.use("db").then(d=>{
 const el=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const usd=n=>n==null||n===""||isNaN(+n)?"–":(+n<0?"-":"")+"$"+Math.abs(Math.round(+n)).toLocaleString("en-US");
-let H={records:[],requests:[]},loaded=false,tab="renters",map=null,layer=null,leafletP=null,saveT=null;
+const OPEN=new Set();let H={records:[],requests:[]},loaded=false,tab="renters",map=null,layer=null,leafletP=null,saveT=null;
 
 // Public figures. Virginia Housing payment standards for Orange County, effective Jan 1, 2027 (read Dec 19, 2026).
 const PS={src:"https://virginiahousing.com/partners/housing-choice-vouchers/payment-standards",date:"Jan 1, 2027",by:{0:1037,1:1043,2:1262,3:1747,4:1953}};
@@ -2187,8 +2187,12 @@ const SCREEN_SETUP=[
  ["sc-fee","Set the application fee","Virginia caps it at $50, plus what the screening service actually charges."],
  ["sc-service","Pick a screening service","TransUnion SmartMove or RentPrep. The applicant can pay for the report. Signing up is your step."]
 ];
+const APP_CHECKS=[
+ ["app","Application in"],["rep_ord","Screening report ordered (they pay the service)"],["rep_in","Screening report back"],
+ ["ll1","Landlord 1 called"],["ll2","Landlord 2 called"],["inc","Income checked (pay stubs or employer call)"],["dec","Decision sent in writing"]];
+const STAGES=["New","Screening","Approved","Denied","Withdrawn"];
 const SCREEN_STEPS=[
- "Take the application and the fee.",
+ "Text or email them your application link. They fill it out online, and it lands here.",
  "Run the credit and background report through your screening service.",
  "Call their last two landlords: did they pay on time, and did they leave the place clean?",
  "Check income the same way for everyone. With a voucher, look at the part of the rent the renter pays.",
@@ -2196,6 +2200,8 @@ const SCREEN_STEPS=[
 ];
 
 function recs(k){return H.records.filter(r=>r.kind===k)}
+function marketPlan(){return recs("plan").some(p=>(p.data||{}).rentPlan==="market")}
+async function saveRec(r){try{const db=await window.claude.use("db");await db.homesSave(r.id,r.kind,r.data)}catch(e){alert("That didn't save. Check your connection and try again.")}}
 function checks(){const c=H.records.find(r=>r.id==="orh-checks");return(c&&c.data&&c.data.done)||{}}
 function isDone(k){return!!checks()[k]}
 async function setDone(k,v){
@@ -2214,10 +2220,13 @@ function needItems(){
   out.push({hot:String(r.urgency||"").toLowerCase()==="emergency",t:(r.kind?r.kind.replace(/_/g," "):"Request")+" at "+(r.property||"a property")+(r.unit?" ("+r.unit+")":""),s:"Renter request "+(r.ref||"")+", "+(r.urgency||"normal")})});
  recs("lease").forEach(l=>{const d=l.data||{};if(!d.end)return;const days=Math.round((new Date(d.end)-Date.now())/864e5);
   if(days<=60)out.push({hot:days<=30,t:"Lease for "+(d.tenant||"a renter")+" ends "+(days<0?"was due "+new Date(d.end).toLocaleDateString():"in "+days+" days"),s:"Send a renewal offer or start re-leasing."})});
+ recs("applicant").filter(a=>(a.data||{}).stage==="New").forEach(a=>out.push({hot:true,t:"New rental application from "+(a.data.name||"someone"),s:(a.data.property||"Any unit")+(a.data.moveIn?", wants to move in "+a.data.moveIn:"")+". Open the Renters tab."}));
+ recs("applicant").filter(a=>(a.data||{}).stage==="Screening").forEach(a=>{const c=(a.data.checks||{}),left=APP_CHECKS.filter(([k])=>!c[k]);if(left.length)out.push({t:"Finish screening "+(a.data.name||"an applicant"),s:"Next: "+left[0][1]+"."})});
  const notRented=props.filter(p=>String((p.data||{}).status||"")!=="Rented");
  notRented.forEach(p=>{const d=p.data||{};out.push({t:(d.unit||d.address||"A property")+" unit: "+(d.status||"not rented yet"),s:String(d.address||"").replace(/\s*\(.*?\)/,"")})});
- if(notRented.length){const ins=countDone(INSPECT),st=S8_STEPS.find(([k])=>!isDone(k));
-  out.push({t:st?"Next Section 8 step: "+st[1]:"Section 8 steps all done",s:"Inspection checklist "+ins+" of "+INSPECT.length+" done. Both are on the Section 8 tab."})}
+ if(notRented.length){const ins=countDone(INSPECT);
+  if(marketPlan())out.push({t:"Make the units rent-ready",s:"Rent-ready checklist "+ins+" of "+INSPECT.length+" done, on the Section 8 tab."});
+  else{const st=S8_STEPS.find(([k])=>!isDone(k));out.push({t:st?"Next Section 8 step: "+st[1]:"Section 8 steps all done",s:"Inspection checklist "+ins+" of "+INSPECT.length+" done. Both are on the Section 8 tab."})}}
  const set=SCREEN_SETUP.filter(([k])=>!isDone(k));
  if(set.length&&props.length)out.push({t:"Get renter screening ready",s:set.length+" setup steps left on the Renters tab."});
  return out;
@@ -2250,18 +2259,42 @@ async function renderMap(){
  setTimeout(()=>map.invalidateSize(),50);
 }
 
+function appCard(a){const d=a.data||{},c=d.checks||{},h=Array.isArray(d.history)?d.history:[];
+ const done=APP_CHECKS.filter(([k])=>c[k]).length;
+ return `<details class="box" style="margin-bottom:10px" data-aid="${esc(a.id)}"${OPEN.has(a.id)?" open":""}><summary><b>${esc(d.name||"Applicant")}</b> · ${esc(d.stage||"New")} · ${done} of ${APP_CHECKS.length} checks${d.ref?" · "+esc(d.ref):""}</summary>
+ <p>${esc(d.property||"Any unit")}${d.moveIn?", move in "+esc(d.moveIn):""}${d.occupants?", "+esc(d.occupants)+" people":""}<br>${esc([d.phone,d.email].filter(Boolean).join(" · "))}</p>
+ <label>Stage <select data-astage="${esc(a.id)}">${STAGES.map(x=>`<option${x===(d.stage||"New")?" selected":""}>${x}</option>`).join("")}</select></label>
+ ${APP_CHECKS.map(([k,t])=>`<label class="hck"><input type="checkbox" data-acheck="${esc(a.id)}" data-k="${k}"${c[k]?" checked":""}><span>${esc(t)}</span></label>`).join("")}
+ <h4>Income</h4><p>${esc(d.employer||"No employer listed")}${d.employer_phone?" · "+esc(d.employer_phone):""}${d.job_start?", since "+esc(d.job_start):""}<br>Monthly income ${d.monthly_income?usd(d.monthly_income):"–"}${d.other_income?" · Other: "+esc(d.other_income):""}</p>
+ <h4>Rental history</h4>${h.length?h.map((x,i)=>`<p><b>${i===0?"Now":"Before"}:</b> ${esc(x.address||"–")} (${esc(x.from||"?")} to ${esc(x.to||"now")})${x.rent?", "+usd(x.rent)+"/mo":""}<br>Landlord: ${esc(x.landlord||"–")}${x.landlord_phone?" · "+esc(x.landlord_phone):""}${x.landlord_email?" · "+esc(x.landlord_email):""}${x.reason?"<br>Why moving: "+esc(x.reason):""}</p>`).join(""):"<p>None listed.</p>"}
+ <p>Eviction in last 7 years: <b>${esc(d.evicted||"not answered")}</b>${d.eviction_note?" · "+esc(d.eviction_note):""}<br>Pets: ${esc(d.pets||"–")} · Smoking: ${esc(d.smoking||"–")}${d.notes?"<br>Notes: "+esc(d.notes):""}</p>
+ <p class="note">${d.signature?"Signed by "+esc(d.signature)+(d.signed_at?" on "+new Date(d.signed_at).toLocaleDateString():"")+", with permission to contact references.":"No signed permission on file."}</p></details>`}
 function tabRenters(){
- const ap=recs("applicant");
- return `<div class="box"><h2>Screening rules</h2>
- <p>Use the same written rules for every applicant. Virginia law bars turning someone down for paying with a voucher. Owners with 4 or fewer rental units in Virginia have a narrow exception, but you plan to take vouchers, so treat everyone the same.</p>
- ${checkList(SCREEN_SETUP)}</div>
- <div class="box"><h2>For each applicant</h2><ol>${SCREEN_STEPS.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+ const ap=recs("applicant").sort((x,y)=>String(y.data.signed_at||"").localeCompare(String(x.data.signed_at||"")));
+ return `<div class="box"><h2>Applicants</h2>${ap.length?ap.map(appCard).join(""):`<p class="note">No applications yet. Once your application page is live, each one shows up here with its own checklist.</p>`}</div>
+ <div class="box"><h2>How to screen</h2>
+ <p>Use the same written rules for every applicant. Virginia law bars turning someone down for paying with a voucher. Owners with 4 or fewer rental units in Virginia have a narrow exception, but treat everyone the same either way.</p>
+ ${checkList(SCREEN_SETUP)}
+ <h3>For each applicant</h3><ol>${SCREEN_STEPS.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
  <p class="note">Sources: Va. Code 36-96.2 (source of funds, read Dec 19, 2026) and 55.1-1203 (application fee cap).</p></div>
- <div class="box"><h2>Applicants</h2>${ap.length?`<table class="htbl"><thead><tr><th>Name</th><th>Unit</th><th>Stage</th></tr></thead><tbody>${ap.map(a=>`<tr><td>${esc(a.data.name)}</td><td>${esc(a.data.property||"–")}</td><td>${esc(a.data.stage||"–")}</td></tr>`).join("")}</tbody></table>`:`<p class="note">No applicants yet. They'll show here once units are listed.</p>`}</div>`;
+ <div class="box"><h2>Checking past landlords</h2>
+ <ol><li><b>Make sure the landlord is real.</b> Look up the rental address in that county's property records (search the county name plus "property search" or "GIS"). The owner listed there should match the landlord they gave you, or be the company that manages it.</li>
+ <li><b>Call a number you found, not only the one they gave.</b> Get the owner's or management company's number from its own website or the county records. A friend posing as a landlord is the most common trick.</li>
+ <li><b>Call the landlord before the current one too.</b> The current landlord may say good things just to get a problem renter out.</li>
+ <li><b>Write down what they say</b> in the applicant's notes, with the date.</li></ol>
+ <h3>What to ask</h3><ol>
+ <li>"I'm calling about [name], who listed your property at [address] on a rental application. They gave written permission. Do you have a minute?"</li>
+ <li>"What dates did they rent from you, and what was the rent?"</li>
+ <li>"Did they pay on time? Any late or missed payments?"</li>
+ <li>"Any damage beyond normal wear, or complaints from neighbors?"</li>
+ <li>"Did they give proper notice before moving out?"</li>
+ <li>"Did you have to file for eviction or keep any of the deposit?"</li>
+ <li>"Would you rent to them again?"</li></ol>
+ <p class="note">Ask every landlord the same questions so every applicant gets the same treatment.</p></div>`;
 }
 function tabS8(){
  const props=recs("property");
- return `<div class="box"><h2>Rent the voucher can cover</h2>
+ return `${marketPlan()?`<div class="box"><p><b>You chose market rent for your house.</b> Keep this tab for future houses. The inspection checklist below is still a good rent-ready list for any unit.</p></div>`:""}<div class="box"><h2>Rent the voucher can cover</h2>
  <table class="htbl"><thead><tr><th>Unit</th><th>Beds</th><th>Voucher max</th><th>Your estimate</th></tr></thead><tbody>
  ${props.map(p=>{const d=p.data||{};const ps=PS.by[Math.min(4,+d.beds||0)];return `<tr><td>${esc(d.unit||d.address)}</td><td>${esc(d.beds)}</td><td><b>${usd(ps)}</b></td><td>${d.marketRent?usd(d.marketRent)+(d.marketRentHigh?" to "+usd(d.marketRentHigh):""):"–"}</td></tr>`}).join("")||`<tr><td colspan="4">No properties yet.</td></tr>`}
  </tbody></table>
@@ -2277,7 +2310,9 @@ function tabMoney(){
   const units=props.filter(p=>String(p.data.address||"").startsWith(String(d.name||"").split(",")[0]));
   const s8=units.reduce((a,p)=>a+(PS.by[Math.min(4,+p.data.beds||0)]||0),0);
   const lo=units.reduce((a,p)=>a+(+p.data.marketRent||0),0),hi=units.reduce((a,p)=>a+(+p.data.marketRentHigh||+p.data.marketRent||0),0);
+  const mk=d.rentPlan==="market";
   return `<div class="box"><h2>${esc(d.name)}: income and costs each month</h2>
+  <label>Plan for this house <select data-planrent="${esc(pl.id)}"><option value="market"${mk?" selected":""}>Market rent</option><option value="s8"${!mk?" selected":""}>Section 8</option></select></label>
   <table class="htbl"><tbody>
   <tr><th>Mortgage</th><td><input class="hnum" type="number" min="0" step="1" data-plan="${esc(pl.id)}" data-f="mortgage" value="${esc(d.mortgage||0)}"></td></tr>
   <tr><th>HELOC payment</th><td><input class="hnum" type="number" min="0" step="1" data-plan="${esc(pl.id)}" data-f="heloc" value="${esc(d.heloc||0)}"></td></tr>
@@ -2285,9 +2320,10 @@ function tabMoney(){
   <tr><th>Total costs</th><td><b>${usd(cost)}</b></td></tr>
   </tbody></table>
   <table class="htbl" style="margin-top:12px"><thead><tr><th>If you rent at</th><th>Rent in</th><th>Left each month</th></tr></thead><tbody>
-  <tr><td>Voucher max for both units</td><td>${usd(s8)}</td><td><b>${usd(s8-cost)}</b></td></tr>
-  <tr><td>Your low estimate</td><td>${usd(lo)}</td><td><b>${usd(lo-cost)}</b></td></tr>
-  <tr><td>Your high estimate</td><td>${usd(hi)}</td><td><b>${usd(hi-cost)}</b></td></tr>
+  ${mk?"":`<tr><td>Voucher max for both units${!mk?" (your plan)":""}</td><td>${usd(s8)}</td><td><b>${usd(s8-cost)}</b></td></tr>`}
+  <tr><td>Market rent, your low estimate${mk?" (your plan)":""}</td><td>${usd(lo)}</td><td><b>${usd(lo-cost)}</b></td></tr>
+  <tr><td>Market rent, your high estimate</td><td>${usd(hi)}</td><td><b>${usd(hi-cost)}</b></td></tr>
+  ${mk?`<tr><td>Section 8 voucher max, for comparison</td><td>${usd(s8)}</td><td>${usd(s8-cost)}</td></tr>`:""}
   </tbody></table>
   <p class="note">Before repairs, vacancy and any utilities you cover. ${esc(d.note||"")}</p></div>`}).join("");
 }
@@ -2314,13 +2350,16 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
  const c=e.target.closest("[data-hck]");if(c){setDone(c.dataset.hck,c.checked);return}
+ const ac=e.target.closest("[data-acheck]");if(ac){const a=H.records.find(r=>r.id===ac.dataset.acheck);if(!a)return;a.data=Object.assign({},a.data,{checks:Object.assign({},a.data.checks||{},{[ac.dataset.k]:ac.checked})});if(a.data.stage==="New")a.data.stage="Screening";saveRec(a).then(()=>{renderNeed();renderTab()});return}
+ const as=e.target.closest("[data-astage]");if(as){const a=H.records.find(r=>r.id===as.dataset.astage);if(!a)return;a.data=Object.assign({},a.data,{stage:as.value});saveRec(a).then(()=>{renderNeed();renderTab()});return}
+ const pr=e.target.closest("[data-planrent]");if(pr){const pl=H.records.find(r=>r.id===pr.dataset.planrent);if(!pl)return;pl.data=Object.assign({},pl.data,{rentPlan:pr.value});saveRec(pl).then(()=>{renderNeed();renderTab()});return}
  const f=e.target.closest("[data-plan]");if(f){const pl=H.records.find(r=>r.id===f.dataset.plan);if(!pl)return;pl.data=Object.assign({},pl.data,{[f.dataset.f]:Math.max(0,Math.round(+f.value||0))});
   clearTimeout(saveT);saveT=setTimeout(async()=>{try{const db=await window.claude.use("db");await db.homesSave(pl.id,"plan",pl.data)}catch(err){alert("That didn't save. Check your connection and try again.")}renderTab()},300)}
 });
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.aid){d.open?OPEN.add(d.dataset.aid):OPEN.delete(d.dataset.aid)}},true);
 // Fill the home card's "need you" count once signed in.
 window.claude.use("db").then(async()=>{try{await load();renderNeed()}catch(e){}});
 })();
-
 </script>
 </body>
 </html>
