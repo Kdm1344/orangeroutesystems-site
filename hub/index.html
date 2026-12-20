@@ -166,7 +166,7 @@ nav .grp button{flex:none}
 /* ---------- by business ---------- */
 .sec.bz{border-top:1px solid var(--line);padding-top:20px}
 .sec.bz h2::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--bzc,var(--or));margin-inline-end:10px;vertical-align:middle}
-.sec.bz.orc{--bzc:#1e4e79}.sec.bz.homes{--bzc:#2f6f4f}.sec.bz.trading{--bzc:#b45309}.sec.bz.kik{--bzc:#1f2328}.sec.bz.sys{--bzc:#5b3fa0}
+.sec.bz.orc{--bzc:#1e4e79}.sec.bz.homes{--bzc:#2f6f4f}.sec.bz.trading{--bzc:#b45309}.sec.bz.kik{--bzc:#1f2328}.sec.bz.sys{--bzc:#5b3fa0}.sec.bz.ideas{--bzc:#0f766e}
 .feed .fi{border-top:1px solid var(--line);padding:14px 0}
 .feed .fi:first-child{border-top:0;padding-top:4px}
 .fi h3{margin:0;font-size:18px;overflow-wrap:anywhere}.fi .sub{color:var(--mute);font-size:14px;margin:2px 0 0}
@@ -227,6 +227,9 @@ button.btn[disabled]{opacity:.55;cursor:default}
 <span class="grp" data-g="kik" hidden>
 <button data-v="kik" aria-pressed="false">Brand</button>
 <button data-v="pitch" aria-pressed="false">Pitches</button>
+</span>
+<span class="grp" data-g="ideas" hidden>
+<button data-v="ideas" aria-pressed="false">Business ideas</button>
 </span>
 <span class="grp" data-g="sys" hidden>
 <button data-v="mail" aria-pressed="false">Mail check-in</button>
@@ -404,6 +407,17 @@ button.btn[disabled]{opacity:.55;cursor:default}
 </article>
 </div>
 
+<div class="sec bz ideas"><h2>New business ideas</h2><p class="note">Business ideas that are growing right now, ranked for you.</p></div>
+<div class="cards">
+<article class="pcard" data-card="ideas">
+<div class="pimg"><img src="img/ideas.svg" alt="" loading="lazy"><span class="pill off" id="idPill">Finder switched off</span></div>
+<div class="pbody"><h3>Business ideas</h3>
+<p class="sum">Hot business ideas with startup cost, how they make money and a score, with ideas paid by the hour or rental flagged.</p>
+<div class="mini"><div><b id="idNew">–</b><span>to look at</span></div><div><b id="idHour">–</b><span>paid by the hour or rental</span></div></div>
+<div class="go"><button class="btn" type="button" data-to="ideas">Open</button><button class="btn q" type="button" data-det="ideas">Details</button></div></div>
+</article>
+</div>
+
 <div class="sec bz sys"><h2>Everyday and background</h2><p class="note">Your morning mail and the systems that run on their own.</p></div>
 <div class="cards">
 <article class="pcard" data-card="mail">
@@ -466,6 +480,12 @@ button.btn[disabled]{opacity:.55;cursor:default}
 <div class="box"><h2>Products to look at</h2><p class="note" id="fSum">Loading…</p><div id="fList" class="feed"></div></div>
 <div class="box"><h2>Reviewed</h2><p class="sum" id="fDoneSum">None yet.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="fDone" class="feed"></div></div></div>
 <div class="box"><h2>How the finder works</h2><p class="sum">Mondays and Thursdays at 6 AM, once you switch it on.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>It runs four web searches on car care, garage, trades and work gear trends, picks up to 6 products that fit a $2,500 start, and works out rough profit per unit on each channel before ad spend and returns. It buys nothing and contacts nobody. Your supplier quotes and orders live on the <a href="/trading/">store page</a>.</p></div></div>
+</section>
+
+<section id="v-ideas" hidden>
+<div class="box"><h2>Ideas to look at</h2><p class="note" id="iSum">Loading…</p><div class="chips" id="iChips" role="group" aria-label="Idea filter"></div><div id="iList" class="feed"></div></div>
+<div class="box"><h2>Reviewed</h2><p class="sum" id="iDoneSum">None yet.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="iDone" class="feed"></div></div></div>
+<div class="box"><h2>How the finder works</h2><p class="sum">Sundays at 7 AM, once you switch it on, with a ranked email to you.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><p>It runs four web searches from the past month on fast-growing business ideas, one of them on Reddit small business communities. Claude picks up to 8 new ideas the results show are growing, skips anything already here, and adds no facts the results don't show. Each idea gets a score out of 10 for demand, startup cost, repeat or by-the-hour money, whether it runs without you, fit around Fredericksburg, and how well your electrical, controls and car know-how fit it. Startup costs are rough estimates. It buys nothing and contacts nobody. Your first 30 ideas were checked against US Google search trends on Dec 19, 2026.</p></div></div>
 </section>
 
 <section id="v-rdf" hidden>
@@ -1621,9 +1641,9 @@ $("botPrice").addEventListener("click",async e=>{const b=e.target.closest("[data
 
 
 /* ---------- home: what needs you first, picture card numbers, details ---------- */
-const AREA={hub:"",homes:"Orange Route Homes",orcplan:"Orange Route Development",orcan:"Orange Route Development",orcdeals:"Orange Route Development",orcland:"Orange Route Development",orcinv:"Orange Route Development",orcbiz:"Orange Route Development",ordprops:"Orange Route Development",ordbooks:"Orange Route Development",ordrecs:"Orange Route Development",ordrep:"Orange Route Development",today:"Back Office Trades",leads:"Back Office Trades",quotes:"Back Office Trades",clients:"Back Office Trades",money:"Back Office Trades",bot:"Back Office Trades",deals:"Orange Route Homes",rdf:"Orange Route Homes",okh:"Orange Route Homes",finds:"Orange Route Trading",kik:"Kody in Kontrol",pitch:"Kody in Kontrol",mail:"Everyday",wf:"Everyday",mentor:"Everyday",roadmap:"Everyday"};
-const GRP={homes:"homes",orcplan:"orc",orcan:"orc",orcdeals:"orc",orcland:"orc",orcinv:"orc",orcbiz:"orc",ordprops:"orc",ordbooks:"orc",ordrecs:"orc",ordrep:"orc",today:"bot",leads:"bot",quotes:"bot",clients:"bot",money:"bot",bot:"bot",deals:"homes",rdf:"homes",okh:"homes",finds:"trading",kik:"kik",pitch:"kik",mail:"sys",wf:"sys",mentor:"sys",roadmap:"sys"};
-const HIMG={homes:"okh.svg",orcplan:"orcplan.svg",orcan:"orcan.svg",orcdeals:"orc.svg",orcland:"orcland.svg",orcinv:"orcinv.svg",orcbiz:"orcbiz.svg",ordprops:"ordprops.svg",ordbooks:"ordbooks.svg",ordrecs:"ordrecs.svg",ordrep:"ordrep.svg",today:"bot.jpg",leads:"leads.svg",quotes:"quotes.svg",deals:"deals.svg",finds:"finds.svg",clients:"clients.svg",money:"money.svg",bot:"pricing.svg",okh:"rdf.svg",kik:"kik.jpg",pitch:"pitches.svg",mail:"mail.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
+const AREA={hub:"",homes:"Orange Route Homes",orcplan:"Orange Route Development",orcan:"Orange Route Development",orcdeals:"Orange Route Development",orcland:"Orange Route Development",orcinv:"Orange Route Development",orcbiz:"Orange Route Development",ordprops:"Orange Route Development",ordbooks:"Orange Route Development",ordrecs:"Orange Route Development",ordrep:"Orange Route Development",today:"Back Office Trades",leads:"Back Office Trades",quotes:"Back Office Trades",clients:"Back Office Trades",money:"Back Office Trades",bot:"Back Office Trades",deals:"Orange Route Homes",rdf:"Orange Route Homes",okh:"Orange Route Homes",finds:"Orange Route Trading",kik:"Kody in Kontrol",pitch:"Kody in Kontrol",ideas:"New business ideas",mail:"Everyday",wf:"Everyday",mentor:"Everyday",roadmap:"Everyday"};
+const GRP={homes:"homes",orcplan:"orc",orcan:"orc",orcdeals:"orc",orcland:"orc",orcinv:"orc",orcbiz:"orc",ordprops:"orc",ordbooks:"orc",ordrecs:"orc",ordrep:"orc",today:"bot",leads:"bot",quotes:"bot",clients:"bot",money:"bot",bot:"bot",deals:"homes",rdf:"homes",okh:"homes",finds:"trading",kik:"kik",pitch:"kik",ideas:"ideas",mail:"sys",wf:"sys",mentor:"sys",roadmap:"sys"};
+const HIMG={ideas:"ideas.svg",homes:"okh.svg",orcplan:"orcplan.svg",orcan:"orcan.svg",orcdeals:"orc.svg",orcland:"orcland.svg",orcinv:"orcinv.svg",orcbiz:"orcbiz.svg",ordprops:"ordprops.svg",ordbooks:"ordbooks.svg",ordrecs:"ordrecs.svg",ordrep:"ordrep.svg",today:"bot.jpg",leads:"leads.svg",quotes:"quotes.svg",deals:"deals.svg",finds:"finds.svg",clients:"clients.svg",money:"money.svg",bot:"pricing.svg",okh:"rdf.svg",kik:"kik.jpg",pitch:"pitches.svg",mail:"mail.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
 const setT=(id,t)=>{const e=$(id);if(e)e.textContent=t};
 function renderHome(){
  const box=$("needTiles");if(!box)return;
@@ -1656,6 +1676,8 @@ function renderHome(){
   if(r&&r.needs_you&&r.status!=="done"){const h=(r.data&&r.data.health)||{};T.push({to:"deals",n:Number(h.errors_24h)||Number(h.stuck)||1,l:"deal finder problems",s:"In the "+nice(r.data.date)+" report",hot:true})}
   const f=feedOf("trading","find"),fn=f.filter(x=>x.status!=="done").sort((a,b)=>(b.data.score||0)-(a.data.score||0));setT("trNew",fn.length);setT("trAll",f.length);
   T.push({to:"finds",n:fn.length,l:"product finds to look at",s:fn[0]?"Best: "+fn[0].data.name:"Trend finder is switched off"});
+  const wk=new Date(Date.now()-8*864e5).toISOString().slice(0,10),ia=feedOf("hub","idea").filter(x=>x.status!=="done").sort((a,b)=>(Number(b.data.score)||0)-(Number(a.data.score)||0)),ib=ia.filter(x=>String(x.data.found||"")>=wk);
+  T.push({to:"ideas",n:ib.length,l:"new business ideas this week",s:ia[0]?"Best: "+ia[0].data.name:"Idea finder is switched off"});
  }
  if(ORCOK){const dn=orcNew("deal").filter(x=>x.needs_you),ln=orcNew("land").filter(x=>x.needs_you);
   T.push({to:"orcdeals",n:dn.length,l:"commercial buildings to look at",s:dn[0]?"Best: "+dn[0].title:orcOn("Building finder")?"Nothing scored 7 or more yet":"Building finder is switched off"});
@@ -1685,9 +1707,9 @@ function renderSnapExtra(){if(!SNAP)return;
  $("wfGroups").innerHTML=groups.map(gr=>`<div class="box"><h2>${esc(gr.group)}</h2><p class="sum">${esc(onOf(gr.items))}.</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden>${wfList(gr.items)}</div></div>`).join("");
  const all=groups.flatMap(g=>g.items);$("wfOn").textContent=all.filter(w=>w.on).length;$("wfAll").textContent=all.reduce((n,w)=>n+(w.count||1),0);
 }
-const DET={orcplan:"Orange Route Development plan",orcan:"Development deal analyzer",orcdeals:"Buildings for sale",orcland:"Build sites",orcinv:"Private investors",orcbiz:"Businesses to buy",ordprops:"Properties and projects",ordbooks:"Books",ordrecs:"Records",ordrep:"P&L and lender summary",bot:"Back Office Trades",quotes:"Quote requests",deals:"Rental deals",renters:"Renters and properties",finds:"Product finds",trading:"Orange Route Trading",okh:"Section 8 plan and screener",kik:"Kody in Kontrol",mail:"Mail check-in",leads:"Leads",clients:"Clients",money:"Money",pricing:"Pricing and client log",pitch:"Pitches",wf:"Workflows",rdf:"Rental deal finder",mentor:"Mentor outreach",roadmap:"Roadmap"};
-const DIMG={orcplan:"orcplan.svg",orcan:"orcan.svg",orcdeals:"orc.svg",orcland:"orcland.svg",orcinv:"orcinv.svg",orcbiz:"orcbiz.svg",ordprops:"ordprops.svg",ordbooks:"ordbooks.svg",ordrecs:"ordrecs.svg",ordrep:"ordrep.svg",bot:"bot.jpg",quotes:"quotes.svg",deals:"deals.svg",renters:"okh.svg",finds:"finds.svg",trading:"trading.svg",okh:"rdf.svg",kik:"kik.jpg",mail:"mail.svg",leads:"leads.svg",clients:"clients.svg",money:"money.svg",pricing:"pricing.svg",pitch:"pitches.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
-const DGO={homes:"homes",orcplan:"orcplan",orcan:"orcan",orcdeals:"orcdeals",orcland:"orcland",orcinv:"orcinv",orcbiz:"orcbiz",ordprops:"ordprops",ordbooks:"ordbooks",ordrecs:"ordrecs",ordrep:"ordrep",bot:"today",quotes:"quotes",deals:"deals",finds:"finds",okh:"okh",kik:"kik",mail:"mail",leads:"leads",clients:"clients",money:"money",pricing:"bot",pitch:"pitch",wf:"wf",rdf:"rdf",mentor:"mentor",roadmap:"roadmap"};
+const DET={ideas:"Business ideas",orcplan:"Orange Route Development plan",orcan:"Development deal analyzer",orcdeals:"Buildings for sale",orcland:"Build sites",orcinv:"Private investors",orcbiz:"Businesses to buy",ordprops:"Properties and projects",ordbooks:"Books",ordrecs:"Records",ordrep:"P&L and lender summary",bot:"Back Office Trades",quotes:"Quote requests",deals:"Rental deals",renters:"Renters and properties",finds:"Product finds",trading:"Orange Route Trading",okh:"Section 8 plan and screener",kik:"Kody in Kontrol",mail:"Mail check-in",leads:"Leads",clients:"Clients",money:"Money",pricing:"Pricing and client log",pitch:"Pitches",wf:"Workflows",rdf:"Rental deal finder",mentor:"Mentor outreach",roadmap:"Roadmap"};
+const DIMG={ideas:"ideas.svg",orcplan:"orcplan.svg",orcan:"orcan.svg",orcdeals:"orc.svg",orcland:"orcland.svg",orcinv:"orcinv.svg",orcbiz:"orcbiz.svg",ordprops:"ordprops.svg",ordbooks:"ordbooks.svg",ordrecs:"ordrecs.svg",ordrep:"ordrep.svg",bot:"bot.jpg",quotes:"quotes.svg",deals:"deals.svg",renters:"okh.svg",finds:"finds.svg",trading:"trading.svg",okh:"rdf.svg",kik:"kik.jpg",mail:"mail.svg",leads:"leads.svg",clients:"clients.svg",money:"money.svg",pricing:"pricing.svg",pitch:"pitches.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
+const DGO={ideas:"ideas",homes:"homes",orcplan:"orcplan",orcan:"orcan",orcdeals:"orcdeals",orcland:"orcland",orcinv:"orcinv",orcbiz:"orcbiz",ordprops:"ordprops",ordbooks:"ordbooks",ordrecs:"ordrecs",ordrep:"ordrep",bot:"today",quotes:"quotes",deals:"deals",finds:"finds",okh:"okh",kik:"kik",mail:"mail",leads:"leads",clients:"clients",money:"money",pricing:"bot",pitch:"pitch",wf:"wf",rdf:"rdf",mentor:"mentor",roadmap:"roadmap"};
 const meta=rows=>`<div class="meta">${rows.map(([a,b])=>`<div><i>${esc(a)}</i>${esc(b)}</div>`).join("")}</div>`;
 const wfs=n=>{const w=snapGroup(n);return w.length?`<h4>Workflows (${esc(onOf(w))})</h4>`+wfList(w):""};
 const later=()=>SNAP?"":'<p class="note">More shows here once your data loads.</p>';
@@ -1720,6 +1742,8 @@ function detBody(k){
  case"deals":{if(!FEEDOK)return feedWait();const r=latestReport(),dl=feedOf("homes","deal"),q=dl.filter(x=>x.needs_you&&x.status!=="done");
   return`<p>The rental deal finder searches every morning at 4:00 AM and sends its report at 4:45 AM. The report and its best 40 houses come here at the same time, ranked by cash flow for each $1,000 you'd put in.</p>${r?meta([["Report",nice(r.data.date)],["Qualified",(r.data.counts||{}).qualified||0],["To verify",(r.data.counts||{}).needs_verification||0],["New today",r.data.new||0]]):'<p class="note">No report here yet. The first one arrives after the next 4:45 AM run.</p>'}${q.length?`<h4>Qualified to look at</h4><ul>${q.slice(0,4).map(x=>`<li><b>${esc(x.title)}</b>: ${esc(dealLine(x.data))}</li>`).join("")}</ul>`:""}`}
  case"renters":return`<p>The renter side of Orange Route Homes: repair and complaint requests from your renters, contact info and your properties. It lives on its own owner page, with the same sign-in as this one.</p><p class="note">${HOMES_OK?"The owner page is ready to open.":"The owner page is still being built. This card opens it once it's published."}</p>`;
+ case"ideas":{if(!FEEDOK)return feedWait();const a=feedOf("hub","idea"),nw=a.filter(x=>x.status!=="done");
+  return`<p>Business ideas that are growing right now, each with startup cost, how it makes money, whether it runs without you, and a score out of 10. Ideas paid by the hour, ride, day or rental are flagged.</p>${meta([["To look at",nw.length],["Paid by the hour or rental",nw.filter(x=>x.data&&x.data.charges_by_time).length],["Reviewed",a.length-nw.length]])}<p class="note">The finder runs Sundays at 7 AM once it's switched on, and emails you the week's new ideas. It buys nothing and contacts nobody.</p>${wfs("New business ideas")}<div class="go"><button class="btn q s" type="button" data-to="ideas">Open ideas</button></div>`}
  case"finds":{if(!FEEDOK)return feedWait();const f=feedOf("trading","find"),nw=f.filter(x=>x.status!=="done");
   return`<p>Products worth selling for Orange Route Trading, picked by the product trend finder with rough profit per unit on Shopify, TikTok Shop and Amazon. It buys nothing and contacts nobody.</p>${meta([["New to look at",nw.length],["Reviewed",f.length-nw.length]])}<p class="note">${f.length?"":"No finds yet. "}The trend finder is built and switched off. Once it's on, it runs Mondays and Thursdays at 6 AM.</p>`}
  case"mentor":return`<p>Finds business owners to connect with and drafts an intro for you to approve. All six steps are switched off today.</p>${meta([["Finding","Weekdays at 7 AM once on"],["Drafting","Weekdays at 8 AM, as drafts"],["Sending","Off until you say yes, then at most 10 a day"],["Still needed","Your own words for the pitch"]])}<p class="note">Names and contact details stay in n8n and never show here.</p>${wfs("Mentor outreach")}`;
@@ -1806,8 +1830,34 @@ ${r.needs_you&&r.status!=="done"?`<div class="go">${fBtn(r,"Mark seen")}</div>`:
  const f=feedOf("trading","find"),fn=f.filter(x=>x.status!=="done").sort((a,b)=>(b.data.score||0)-(a.data.score||0)),fd=f.filter(x=>x.status==="done");
  $("fSum").textContent=fn.length?`${fn.length} to look at, best score first.`:f.length?"Nothing new. You've reviewed every find.":"No finds yet. The trend finder is built and switched off.";
  $("fList").innerHTML=fn.map(findItem).join("");$("fDoneSum").textContent=fd.length?fd.length+" reviewed.":"None yet.";$("fDone").innerHTML=fd.map(findItem).join("");
+ renderIdeas();
  const on=snapGroup("Orange Route Trading").some(w=>w.on),p=$("trPill");if(p){p.className="pill "+(on?"on":"off");p.textContent=on?"Finder running":"Finder switched off"}
 }
+var iTag="all";
+const ITAG=[["all","All"],["time","Paid by the hour or rental"],["away","Runs without you"],["cheap","Under $15K to start"],["skill","Uses your skills"]];
+const iOk=(d,t)=>t==="all"||(t==="time"&&d.charges_by_time)||(t==="away"&&Number(d.runs_without_you)>=2)||(t==="cheap"&&d.startup_low!=null&&Number(d.startup_low)<=15000)||(t==="skill"&&Number(d.skills_fit)>=1);
+const kUsd=v=>v==null||v===""||isNaN(Number(v))?"?":"$"+(Number(v)>=1000?Math.round(Number(v)/1000)+"K":Math.round(Number(v)));
+function ideaItem(x){const d=x.data||{},src=(Array.isArray(d.sources)?d.sources:[]).map(https).filter(Boolean);
+ const g=d.search_growth_pct;const growth=g==null||g===""?"Not checked yet":(Number(g)>=0?"Up ":"Down ")+Math.abs(Number(g))+"% in a year";
+ const lvl=["No","Partly","Yes"];
+ const inner=(d.why_now?`<p>${esc(d.why_now)}</p>`:"")+meta([["Main risk",d.risk||"–"],["Test it this week",d.first_step||"–"],["Repeat customers",["Mostly one-off","Some","Mostly"][Number(d.recurring)]||"–"],["Fits Fredericksburg",d.online?"Online":(["Poor","Possible","Strong"][Number(d.local_fit)]||"–")],["Search term",d.trend_keyword||"–"],["Found",d.found?nice(d.found)+(d.found_by?" ("+d.found_by+")":""):"–"]])+(src.length?`<p class="note">Sources: ${src.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join(", ")}</p>`:"");
+ return`<div class="fi${x.status==="done"?" done":""}"><h3>${esc(d.name||x.title)}</h3><p class="sub">${esc([d.category,d.charges_by_time?"paid by the hour or rental":"",d.score!=null?"score "+d.score+" of 10":""].filter(Boolean).join(" · "))}</p>
+<p>${esc(d.what||"")}</p>
+${meta([["Startup cost",kUsd(d.startup_low)+" to "+kUsd(d.startup_high)],["How it makes money",d.revenue_model||"–"],["Runs without you",lvl[Number(d.runs_without_you)]||"–"],["Search demand",growth]])}
+<div class="go">${fBtn(x,"Mark reviewed")}</div>${fMore(inner)}</div>`}
+function renderIdeas(){if(!$("iList"))return;
+ if(!FEEDOK){$("iList").innerHTML="";$("iSum").textContent=FEEDERR?"Couldn't load this just now. Try reloading.":"Loading…";return}
+ const a=feedOf("hub","idea"),open=a.filter(x=>x.status!=="done"),done=a.filter(x=>x.status==="done");
+ const by=(p,q)=>(Number(q.data.score)||0)-(Number(p.data.score)||0);
+ $("iChips").innerHTML=a.length?ITAG.map(([k,l])=>`<button class="chip" type="button" data-it="${k}" aria-pressed="${iTag===k}">${esc(l)} (${open.filter(x=>iOk(x.data||{},k)).length})</button>`).join(""):"";
+ const show=open.filter(x=>iOk(x.data||{},iTag)).sort(by);
+ $("iSum").textContent=a.length?(open.length?`${open.length} to look at, best score first.`:"Nothing new. You've reviewed every idea."):"No ideas yet. They show up here after the finder runs.";
+ $("iList").innerHTML=show.length?show.map(ideaItem).join(""):(open.length?'<div class="msg">No ideas in this group.</div>':"");
+ $("iDoneSum").textContent=done.length?done.length+" reviewed.":"None yet.";$("iDone").innerHTML=done.sort(by).map(ideaItem).join("");
+ setT("idNew",open.length);setT("idHour",open.filter(x=>x.data&&x.data.charges_by_time).length);
+ const on=snapGroup("New business ideas").some(w=>w.on),p=$("idPill");if(p){p.className="pill "+(on?"on":"off");p.textContent=on?"Sundays 7 AM":"Finder switched off"}
+}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-it]");if(c){iTag=c.dataset.it;renderIdeas()}});
 async function loadFeed(){if(!db||!db.feed)return;try{FEED=await db.feed();FEEDOK=true;FEEDERR=false}catch(e){FEEDERR=!FEEDOK}renderFeed();renderHome()}
 document.addEventListener("click",async e=>{
  const c=e.target.closest("[data-dt]");if(c){dTier=c.dataset.dt;renderFeed();return}
@@ -1912,11 +1962,11 @@ document.addEventListener("click",async e=>{
  const x=ORC.find(z=>z.id===b.dataset.id);if(!x)return;const st=b.dataset.os;b.disabled=true;b.textContent="Saving…";
  try{await db.orcStatus(x.id,st);x.status=st;renderOrc();renderHome()}catch(err){b.disabled=false;b.textContent="Couldn't save. Try again."}});
 
-const VIEWS=["hub","mail","today","leads","quotes","clients","money","bot","homes","deals","rdf","okh","finds","orcplan","orcan","orcdeals","orcland","orcinv","orcbiz","ordprops","ordbooks","ordrecs","ordrep","kik","pitch","wf","mentor","roadmap"];
+const VIEWS=["hub","ideas","mail","today","leads","quotes","clients","money","bot","homes","deals","rdf","okh","finds","orcplan","orcan","orcdeals","orcland","orcinv","orcbiz","ordprops","ordbooks","ordrecs","ordrep","kik","pitch","wf","mentor","roadmap"];
 function go(v,push=true){
  if(!VIEWS.includes(v))v="hub";view=v;
  const bot=["today","leads","quotes","clients","money","bot"].includes(v);$("figsBar").hidden=!bot;
- const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],homes:["Orange Route Homes","Your properties, what needs you, renters and Section 8."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Section 8 plan and screener","Your plan, the deal analyzer and the screener workflows."],quotes:["Quote requests","Shops asking for a quote on backofficetrades.com."],deals:["Rental deals","This morning's report and the best houses to look at."],finds:["Product finds","Products worth selling for Orange Route Trading."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. Press Send on an email pitch to send it."],wf:["Workflows","Every n8n workflow, on and off."],orcplan:["Orange Route Development plan","How to start in commercial real estate."],orcan:["Deal analyzer","Check a building to buy or one to build."],orcdeals:["Buildings for sale","Across the U.S., ranked by estimated return."],orcland:["Build sites","Land across the U.S., with the best thing to build and its return."],orcinv:["Private investors","People and groups to get to know. You reach out yourself."],orcbiz:["Businesses to buy","Seller-financed businesses for sale, trade shops first, with cash needed and payment."],ordprops:["Properties and projects","Every building and build, with its budget and loan."],ordbooks:["Books","Money in and out for each property and project."],ordrecs:["Records","The papers for each property, and the rent roll."],ordrep:["P&L and lender summary","Profit and loss, and a summary for a lender or CPA."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
+ const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],homes:["Orange Route Homes","Your properties, what needs you, renters and Section 8."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Section 8 plan and screener","Your plan, the deal analyzer and the screener workflows."],quotes:["Quote requests","Shops asking for a quote on backofficetrades.com."],deals:["Rental deals","This morning's report and the best houses to look at."],finds:["Product finds","Products worth selling for Orange Route Trading."],ideas:["Business ideas","Hot business ideas, ranked for you, with ideas paid by the hour or rental flagged."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. Press Send on an email pitch to send it."],wf:["Workflows","Every n8n workflow, on and off."],orcplan:["Orange Route Development plan","How to start in commercial real estate."],orcan:["Deal analyzer","Check a building to buy or one to build."],orcdeals:["Buildings for sale","Across the U.S., ranked by estimated return."],orcland:["Build sites","Land across the U.S., with the best thing to build and its return."],orcinv:["Private investors","People and groups to get to know. You reach out yourself."],orcbiz:["Businesses to buy","Seller-financed businesses for sale, trade shops first, with cash needed and payment."],ordprops:["Properties and projects","Every building and build, with its budget and loan."],ordbooks:["Books","Money in and out for each property and project."],ordrecs:["Records","The papers for each property, and the rent roll."],ordrep:["P&L and lender summary","Profit and loss, and a summary for a lender or CPA."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
  $("hTitle").textContent=T[0];$("today").textContent=dayTxt+". "+T[1];
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
