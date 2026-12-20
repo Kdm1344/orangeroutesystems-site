@@ -393,12 +393,12 @@ button.btn[disabled]{opacity:.55;cursor:default}
 </article>
 </div>
 
-<div class="sec bz ktx"><h2>Kinetrix Controls</h2><p class="note">Your controls and commissioning company, step by step.</p></div>
+<div class="sec bz ktx"><h2>Kinetrix Kontrols</h2><p class="note">Your controls and commissioning company, step by step.</p></div>
 <div class="cards">
 <article class="pcard" data-card="ktx">
 <div class="pimg"><img src="img/roadmap.svg" alt="" loading="lazy"><span class="pill" id="ktxPill">Checklist</span></div>
 <div class="pbody"><h3>Launch checklist</h3>
-<p class="sum">Every step to get Kinetrix Controls set up, licensed and ready for the first job. Tick them off as you go.</p>
+<p class="sum">Every step to get Kinetrix Kontrols set up, licensed and ready for the first job. Tick them off as you go.</p>
 <div class="go"><button class="btn" type="button" data-to="ktx">Open</button></div></div>
 </article>
 </div>
@@ -611,8 +611,8 @@ button.btn[disabled]{opacity:.55;cursor:default}
 
 <section id="v-ktx" hidden>
 <div class="box">
-<h2>Kinetrix Controls launch</h2>
-<p class="sum" id="ktxSum">Sign in to see your checklist.</p>
+<h2>Kinetrix Kontrols launch</h2>
+<p class="sum" id="ktxSum">Loading your checklist…</p>
 <div class="ktxbar"><i id="ktxBar" style="width:0%"></i></div>
 <p class="note">Tap a step to see how to do it. Tick the box when it's done. Every step that files, pays or contacts someone is yours to do.</p>
 <p class="note" id="ktxMsg" role="status"></p>
@@ -1666,7 +1666,7 @@ $("botPrice").addEventListener("click",async e=>{const b=e.target.closest("[data
 
 
 /* ---------- home: what needs you first, picture card numbers, details ---------- */
-const AREA={hub:"",ktx:"Kinetrix Controls",homes:"Orange Route Homes",orcplan:"Orange Route Development",orcan:"Orange Route Development",orcdeals:"Orange Route Development",orcland:"Orange Route Development",orcinv:"Orange Route Development",orcbiz:"Orange Route Development",ordprops:"Orange Route Development",ordbooks:"Orange Route Development",ordrecs:"Orange Route Development",ordrep:"Orange Route Development",today:"Back Office Trades",leads:"Back Office Trades",quotes:"Back Office Trades",clients:"Back Office Trades",money:"Back Office Trades",bot:"Back Office Trades",deals:"Orange Route Homes",rdf:"Orange Route Homes",okh:"Orange Route Homes",finds:"Orange Route Trading",kik:"Kody in Kontrol",pitch:"Kody in Kontrol",ideas:"New business ideas",mail:"Everyday",wf:"Everyday",mentor:"Everyday",roadmap:"Everyday"};
+const AREA={hub:"",ktx:"Kinetrix Kontrols",homes:"Orange Route Homes",orcplan:"Orange Route Development",orcan:"Orange Route Development",orcdeals:"Orange Route Development",orcland:"Orange Route Development",orcinv:"Orange Route Development",orcbiz:"Orange Route Development",ordprops:"Orange Route Development",ordbooks:"Orange Route Development",ordrecs:"Orange Route Development",ordrep:"Orange Route Development",today:"Back Office Trades",leads:"Back Office Trades",quotes:"Back Office Trades",clients:"Back Office Trades",money:"Back Office Trades",bot:"Back Office Trades",deals:"Orange Route Homes",rdf:"Orange Route Homes",okh:"Orange Route Homes",finds:"Orange Route Trading",kik:"Kody in Kontrol",pitch:"Kody in Kontrol",ideas:"New business ideas",mail:"Everyday",wf:"Everyday",mentor:"Everyday",roadmap:"Everyday"};
 const GRP={ktx:"ktx",homes:"homes",orcplan:"orc",orcan:"orc",orcdeals:"orc",orcland:"orc",orcinv:"orc",orcbiz:"orc",ordprops:"orc",ordbooks:"orc",ordrecs:"orc",ordrep:"orc",today:"bot",leads:"bot",quotes:"bot",clients:"bot",money:"bot",bot:"bot",deals:"homes",rdf:"homes",okh:"homes",finds:"trading",kik:"kik",pitch:"kik",ideas:"ideas",mail:"sys",wf:"sys",mentor:"sys",roadmap:"sys"};
 const HIMG={ideas:"ideas.svg",homes:"okh.svg",orcplan:"orcplan.svg",orcan:"orcan.svg",orcdeals:"orc.svg",orcland:"orcland.svg",orcinv:"orcinv.svg",orcbiz:"orcbiz.svg",ordprops:"ordprops.svg",ordbooks:"ordbooks.svg",ordrecs:"ordrecs.svg",ordrep:"ordrep.svg",today:"bot.jpg",leads:"leads.svg",quotes:"quotes.svg",deals:"deals.svg",finds:"finds.svg",clients:"clients.svg",money:"money.svg",bot:"pricing.svg",okh:"rdf.svg",kik:"kik.jpg",pitch:"pitches.svg",mail:"mail.svg",wf:"workflows.svg",rdf:"rdf.svg",mentor:"mentor.svg",roadmap:"roadmap.svg"};
 const setT=(id,t)=>{const e=$(id);if(e)e.textContent=t};
@@ -1987,9 +1987,9 @@ document.addEventListener("click",async e=>{
  const x=ORC.find(z=>z.id===b.dataset.id);if(!x)return;const st=b.dataset.os;b.disabled=true;b.textContent="Saving…";
  try{await db.orcStatus(x.id,st);x.status=st;renderOrc();renderHome()}catch(err){b.disabled=false;b.textContent="Couldn't save. Try again."}});
 
-let KTX=null;
+let KTX=null,KTXERR=false,KTXLOADED=false;
 function renderKtx(){const L=$("ktxList");if(!L)return;
- if(!KTX||!Array.isArray(KTX.phases)){L.innerHTML="";$("ktxSum").textContent=db?"Your checklist isn't set up yet.":"Sign in to see your checklist.";return}
+ if(!KTX||!Array.isArray(KTX.phases)){L.innerHTML="";$("ktxSum").textContent=!db?"Loading your checklist…":KTXERR?"Couldn't load your checklist. Pull down or reload the page to try again.":KTXLOADED?"Your checklist isn't set up yet.":"Loading your checklist…";return}
  const done=KTX.done||{};let n=0,d=0;
  L.innerHTML=KTX.phases.map(ph=>'<h3 class="ktxph">'+esc(ph.t)+'</h3>'+(ph.steps||[]).map(st=>{n++;const on=!!done[st.id];if(on)d++;
   return '<details class="ktxst'+(on?' done':'')+'"><summary><input type="checkbox" data-ktx="'+esc(st.id)+'"'+(on?' checked':'')+' aria-label="Done: '+esc(st.t)+'"><span>'+esc(st.t)+'</span></summary><p class="how">'+esc(st.how)+'</p></details>'}).join("")).join("");
@@ -2004,7 +2004,7 @@ const VIEWS=["hub","ideas","mail","today","leads","quotes","clients","money","bo
 function go(v,push=true){
  if(!VIEWS.includes(v))v="hub";view=v;
  const bot=["today","leads","quotes","clients","money","bot"].includes(v);$("figsBar").hidden=!bot;
- const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],ktx:["Kinetrix Controls launch","Your step-by-step list. Tap a step to see how."],homes:["Orange Route Homes","Your properties, what needs you, renters and Section 8."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Section 8 plan and screener","Your plan, the deal analyzer and the screener workflows."],quotes:["Quote requests","Shops asking for a quote on backofficetrades.com."],deals:["Rental deals","This morning's report and the best houses to look at."],finds:["Product finds","Products worth selling for Orange Route Trading."],ideas:["Business ideas","Hot business ideas, ranked for you, with ideas paid by the hour or rental flagged."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. Press Send on an email pitch to send it."],wf:["Workflows","Every n8n workflow, on and off."],orcplan:["Orange Route Development plan","How to start in commercial real estate."],orcan:["Deal analyzer","Check a building to buy or one to build."],orcdeals:["Buildings for sale","Across the U.S., ranked by estimated return."],orcland:["Build sites","Land across the U.S., with the best thing to build and its return."],orcinv:["Private investors","People and groups to get to know. You reach out yourself."],orcbiz:["Businesses to buy","Seller-financed businesses for sale, trade shops first, with cash needed and payment."],ordprops:["Properties and projects","Every building and build, with its budget and loan."],ordbooks:["Books","Money in and out for each property and project."],ordrecs:["Records","The papers for each property, and the rent roll."],ordrep:["P&L and lender summary","Profit and loss, and a summary for a lender or CPA."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
+ const T={hub:["Owner hub","Everything you run, in one place. What needs you is at the top."],ktx:["Kinetrix Kontrols launch","Your step-by-step list. Tap a step to see how."],homes:["Orange Route Homes","Your properties, what needs you, renters and Section 8."],mail:["Mail check-in","What came in overnight that's worth a look."],rdf:["Rental deal finder","Rental houses to buy, checked every morning."],mentor:["Mentor outreach","Owners to connect with, drafted for your OK."],today:["Today","What to do first for Back Office Trades."],leads:["Leads","Trade shops to call and follow up."],clients:["Clients","Setup and results for each signed shop."],money:["Money","Invoices, receipts and your books."],bot:["Pricing and client log","What each package earns, and each client's real numbers."],okh:["Section 8 plan and screener","Your plan, the deal analyzer and the screener workflows."],quotes:["Quote requests","Shops asking for a quote on backofficetrades.com."],deals:["Rental deals","This morning's report and the best houses to look at."],finds:["Product finds","Products worth selling for Orange Route Trading."],ideas:["Business ideas","Hot business ideas, ranked for you, with ideas paid by the hour or rental flagged."],kik:["Kody in Kontrol","Your brand and posting schedule."],pitch:["Pitches","Sponsor and affiliate pitches for Kody in Kontrol. Press Send on an email pitch to send it."],wf:["Workflows","Every n8n workflow, on and off."],orcplan:["Orange Route Development plan","How to start in commercial real estate."],orcan:["Deal analyzer","Check a building to buy or one to build."],orcdeals:["Buildings for sale","Across the U.S., ranked by estimated return."],orcland:["Build sites","Land across the U.S., with the best thing to build and its return."],orcinv:["Private investors","People and groups to get to know. You reach out yourself."],orcbiz:["Businesses to buy","Seller-financed businesses for sale, trade shops first, with cash needed and payment."],ordprops:["Properties and projects","Every building and build, with its budget and loan."],ordbooks:["Books","Money in and out for each property and project."],ordrecs:["Records","The papers for each property, and the rent roll."],ordrep:["P&L and lender summary","Profit and loss, and a summary for a lender or CPA."],roadmap:["Roadmap","What's built and what comes next."]}[v]||["Back Office Trades","Leads, clients and money for the trade back office."];
  $("hTitle").textContent=T[0];$("today").textContent=dayTxt+". "+T[1];
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
@@ -2240,11 +2240,14 @@ claude.use("downloads").then(d=>{downloads=d}).catch(()=>{});
 claude.use("db").then(d=>{
  if(!d){clearTimeout(timer);$("acts").innerHTML='<div class="msg">Sign in to see your dashboard.</div>';$("list").innerHTML='<div class="msg">Sign in to see your leads.</div>';return}
  db=d;
+ renderKtx();
+ db.collection("metrics").onSnapshot(()=>{},e=>{console.error("metrics load",e);KTXERR=true;renderKtx()});
+ setTimeout(()=>{if(!KTXLOADED){KTXERR=true;renderKtx()}},12000);
  const sub=(path,fn)=>db.collection(path).onSnapshot(s=>{fn(s.docs.map(x=>({id:x.id,...x.data()})));render()},()=>{});
  db.collection("leads").onSnapshot(s=>{clearTimeout(timer);leads=s.docs.map(x=>({id:x.id,...x.data()}));loaded.leads=true;if(!curLead){const f=filtered();curLead=f[0]?f[0].id:null}render()},()=>{clearTimeout(timer);$("list").innerHTML='<div class="msg">Couldn\'t load leads. Try reloading.</div>'});
  sub("touches",r=>{touches=r});
  sub("clients",r=>{clients={};r.forEach(c=>{clients[c.id]=c})});
- sub("metrics",r=>{KTX=r.find(x=>x.id==="kinetrix-launch")||null;renderKtx();const s=r.find(x=>x.id==="hub-snapshot");if(s){SNAP=s;renderSnap()}DIGEST=r.find(x=>x.id==="daily-digest")||null;renderDigest();PRICING=r.find(x=>x.id==="bot-pricing")||null;BOTLOG=r.filter(x=>/^botlog-/.test(x.id));renderBot();metrics=r.filter(x=>x.id!=="hub-snapshot"&&x.id!=="daily-digest"&&x.id!=="bot-pricing"&&!/^botlog-/.test(x.id)&&x.id!=="kinetrix-launch")});
+ sub("metrics",r=>{KTXLOADED=true;KTXERR=false;KTX=r.find(x=>x.id==="kinetrix-launch")||null;try{renderKtx()}catch(e){console.error("checklist",e)}const s=r.find(x=>x.id==="hub-snapshot");if(s){SNAP=s;renderSnap()}DIGEST=r.find(x=>x.id==="daily-digest")||null;renderDigest();PRICING=r.find(x=>x.id==="bot-pricing")||null;BOTLOG=r.filter(x=>/^botlog-/.test(x.id));renderBot();metrics=r.filter(x=>x.id!=="hub-snapshot"&&x.id!=="daily-digest"&&x.id!=="bot-pricing"&&!/^botlog-/.test(x.id)&&x.id!=="kinetrix-launch")});
  sub("invoices",r=>{invoices=r});
  sub("expenses",r=>{expenses=r});
  const osub=(t,k,fn)=>db.collection(t).onSnapshot(s=>{fn(s.docs.map(x=>({id:x.id,...x.data()})));OLOAD[k]=true;renderOrd();renderHome()},()=>{OERR=true;renderOrd()});
