@@ -734,6 +734,8 @@ button.btn[disabled]{opacity:.55;cursor:default}
 <div><div class="box"><h2>Followers</h2><p class="sum" id="kikStatsSum">Loading…</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="kikStats"></div></div></div></div>
 <div><div class="box"><h2>Posting schedule</h2><p class="sum" id="kikSchedSum">Loading…</p><button class="btn q s det" type="button" aria-expanded="false">Details</button><div class="more" hidden><div id="kikSched"></div></div></div></div>
 </div>
+<div class="box"><h2>Stories people sent</h2><p class="note">From the box on kodyinkontrol.com for people who lost someone to suicide. Private to you. Sending one is not a yes to being in the film, so talk with them first.</p><div id="kikStories"><p class="note">Loading…</p></div></div>
+<div class="box"><h2>Ideas people sent</h2><div id="kikIdeas"><p class="note">Loading…</p></div></div>
 </section>
 
 <section id="v-pitch" hidden>
@@ -944,6 +946,9 @@ const db={
  async orc(){const{data,error}=await sb.from("orc_feed").select("id,kind,source,title,data,score,needs_you,status,created_at,updated_at").order("created_at",{ascending:false}).limit(500);if(error)throw error;return data||[]},
  async orcStatus(id,status){const{error}=await sb.from("orc_feed").update({status,updated_at:new Date().toISOString()}).eq("id",id);if(error)throw error},
  // Orange Route Homes: properties, plan, checklists (okh_records) and renter requests (owner-only).
+ // kodyinkontrol.com: private stories (kik_stories) and ideas (kik_ideas), owner-only.
+ async kikInbox(){const[a,b]=await Promise.all([sb.from("kik_stories").select("id,created_at,name,contact,story,status").order("created_at",{ascending:false}).limit(200),sb.from("kik_ideas").select("id,created_at,name,contact,idea,kind,status").order("created_at",{ascending:false}).limit(200)]);if(a.error)throw a.error;if(b.error)throw b.error;return{stories:a.data||[],ideas:b.data||[]}},
+ async kikStoryStatus(id,status){const{error}=await sb.from("kik_stories").update({status}).eq("id",id);if(error)throw error},
  async homes(){const[r,q]=await Promise.all([sb.from("okh_records").select("id,kind,data,updated_at"),sb.from("okh_requests").select("id,ref,kind,urgency,property,unit,status,created_at").order("created_at",{ascending:false}).limit(200)]);if(r.error)throw r.error;if(q.error)throw q.error;return{records:r.data||[],requests:q.data||[]}},
  async homesSave(id,kind,data){const{error}=await sb.from("okh_records").upsert({id,kind,data,updated_at:new Date().toISOString()});if(error)throw error},
  async orcDocs(){const{data,error}=await sb.from("orc_docs").select("id,data");if(error)throw error;return data||[]}
@@ -2015,6 +2020,7 @@ function go(v,push=true){
  if(push&&location.hash!=="#"+v){try{history.replaceState(null,"","#"+v)}catch(e){}}
  if(v==="clients")renderClients();
  if(v==="homes"&&window.renderHomes)window.renderHomes();
+ if(v==="kik"&&window.loadKikInbox)window.loadKikInbox();
 }
 function mv(m){mview=m;document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));["inv","exp","books"].forEach(x=>$("m-"+x).hidden=x!==m)}
 
@@ -2474,6 +2480,22 @@ document.addEventListener("change",e=>{
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.aid){d.open?OPEN.add(d.dataset.aid):OPEN.delete(d.dataset.aid)}},true);
 // Fill the home card's "need you" count once signed in.
 window.claude.use("db").then(async()=>{try{await load();renderNeed()}catch(e){}});
+})();
+</script>
+<script>
+(function(){
+const el=id=>document.getElementById(id),esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day=d=>new Date(d).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+const ST={new:"New",contacted:"I reached out",said_yes:"They said yes to the film",said_no:"Not for the film"};
+const card=(r,text,pick)=>`<details class="box"><summary><b>${esc(r.name||"No name")}</b> · ${day(r.created_at)}</summary><p style="white-space:pre-wrap">${esc(text)}</p><p class="note">Reach them: ${esc(r.contact||"no contact left")}</p>${pick||""}</details>`;
+async function load(){
+ try{const db=await window.claude.use("db"),d=await db.kikInbox();
+  el("kikStories").innerHTML=d.stories.map(r=>card(r,r.story,`<label>Where it stands <select data-kst="${+r.id}">${Object.keys(ST).map(k=>`<option value="${k}"${k===r.status?" selected":""}>${ST[k]}</option>`).join("")}</select></label>`)).join("")||'<p class="note">None yet.</p>';
+  el("kikIdeas").innerHTML=d.ideas.map(r=>card(r,r.idea)).join("")||'<p class="note">None yet.</p>';
+ }catch(e){el("kikStories").innerHTML=el("kikIdeas").innerHTML='<p class="note">Couldn\'t load these. Refresh to try again.</p>'}
+}
+document.addEventListener("change",async e=>{const p=e.target.closest("[data-kst]");if(!p)return;try{const db=await window.claude.use("db");await db.kikStoryStatus(+p.dataset.kst,p.value)}catch(x){alert("That didn't save. Check your connection and try again.");load()}});
+window.loadKikInbox=load;if(location.hash==="#kik")load();
 })();
 </script>
 </body>
